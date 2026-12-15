@@ -1,0 +1,42 @@
+# Prioridades ante encharcamientos · CDMX
+
+Herramienta de apoyo para priorizar la limpieza de coladeras, el desazolve y la vigilancia en temporada de lluvias en la Ciudad de México. Es un proyecto aparte, derivado de [«¿Dónde se encharca la CDMX?»](https://mikemagg22-hash.github.io/Proyecto-final-inundacion-cdmx/) (proyecto final de Web Mapping, MIIGAiK · IPN ESIA Ticomán).
+
+## Qué hace
+
+| Pestaña | Para qué sirve |
+| --- | --- |
+| **Resumen** | Cuánta área de susceptibilidad Alta o Muy alta hay en la ciudad o en cada alcaldía, y qué queda dentro: personas, viviendas, escuelas, hospitales, mercados, estaciones de transporte y pasos a desnivel. |
+| **Lista de prioridades** | Las celdas de 200 m a revisar primero, con colonia de referencia, AGEB, coordenadas y exposición. Se ordena por índice, por impacto (índice × personas) o por reportes previos, y se descarga en CSV. |
+| **Lluvia de hoy** | Cruza el pronóstico de lluvia de Open-Meteo por alcaldía (hoy, mañana, pasado mañana) con el índice y marca las celdas a vigilar. Incluye un simulador para demostrarlo en época de secas. |
+| **Fichas y descargas** | Ficha imprimible de una página por alcaldía (`ficha.html?a=Iztacalco`) y datos para SIG: GeoPackage, Shapefile, CSV y GeoJSON en EPSG:6369. |
+
+## Cómo se calcula
+
+`procesamiento/01_prioridades.py` (Python, geopandas):
+
+1. Toma las celdas con su índice de susceptibilidad y la confianza del modelo.
+2. Reparte por área los indicadores por AGEB del Atlas de Riesgos (población, viviendas, escuelas, hospitales, mercados, población con discapacidad, vulnerabilidad social).
+3. Ubica las estaciones de Metro, Metrobús, Tren Ligero, Trolebús, Cablebús y Suburbano (GTFS de la CDMX) y los pasos a desnivel dentro de cada celda.
+4. Asigna la colonia del reporte histórico más cercano (máximo 800 m).
+5. Calcula el impacto = índice × log(1 + población), en escala de 0 a 100.
+6. Exporta las capas del sitio y las descargas.
+
+Para volver a calcular: `python procesamiento/01_prioridades.py` desde la carpeta del proyecto.
+
+## Advertencias
+
+- El índice ordena celdas de menor a mayor susceptibilidad; **no es una probabilidad**.
+- La exposición por AGEB es una estimación por área, no un conteo exacto.
+- El modo «Lluvia de hoy» es una ayuda para planear cuadrillas, **no una alerta oficial**. Los avisos los emite la SGIRPC y el pronóstico oficial es del SMN. Los umbrales (5, 20 y 40 mm en 24 h) son una propuesta para calibrar con los registros del Operativo Tlaloque.
+- El modelo no incluye el estado de coladeras, la basura ni la red de drenaje; con esos datos la lista mejoraría.
+
+## Fuentes
+
+- Índice de susceptibilidad: proyecto «¿Dónde se encharca la CDMX?» (Random Forest, 16 variables, validación espacial por bloques).
+- Indicadores por AGEB, encharcamientos 2016–2018 y alcaldías: Atlas de Riesgos de la Ciudad de México.
+- Estaciones: GTFS de transporte de la CDMX (copia en el repositorio público galigaribaldi/apimetro).
+- Pasos a desnivel: OpenStreetMap.
+- Pronóstico: Open-Meteo (consulta en vivo desde el navegador).
+
+Elaboró: Miguel Ángel González García · Ingeniería Topográfica y Fotogramétrica, IPN ESIA Ticomán · 2026.

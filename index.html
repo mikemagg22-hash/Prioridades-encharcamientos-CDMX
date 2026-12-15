@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prioridades ante encharcamientos · CDMX</title>
+<meta name="description" content="Herramienta de apoyo para priorizar el mantenimiento del drenaje y la vigilancia en temporada de lluvias en la Ciudad de México, a partir de un índice de susceptibilidad estimado con inteligencia artificial.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="css/estilo.css?v=1">
+</head>
+<body>
+<header id="barra">
+  <div class="marca"><img src="assets/logo_magg.png" alt="MÁGG"><div><b>Prioridades ante encharcamientos</b><span>Ciudad de México · herramienta de apoyo para drenaje y protección civil</span></div></div>
+  <label class="ambito">Ámbito <select id="selAlc"><option value="">Toda la ciudad</option></select></label>
+</header>
+<nav id="pestanas" role="tablist">
+  <button role="tab" data-p="resumen" class="activa">Resumen</button>
+  <button role="tab" data-p="lista">Lista de prioridades</button>
+  <button role="tab" data-p="lluvia">Lluvia de hoy</button>
+  <button role="tab" data-p="descargas">Fichas y descargas</button>
+</nav>
+<div id="cuerpo">
+  <section id="panel">
+    <div class="vista activa" id="v-resumen">
+      <h1 id="tituloResumen">Dónde se concentra el riesgo</h1>
+      <p class="lead" id="leadResumen">Celdas de 200 m con susceptibilidad <b>Alta</b> o <b>Muy alta</b> (el 10 % del área urbana más susceptible) y lo que hay dentro de ellas.</p>
+      <div class="cifras" id="cifras"></div>
+      <h2>Alcaldías con más área de alta susceptibilidad</h2>
+      <div id="barrasAlc" class="barras"></div>
+      <p class="nota">La población, las viviendas, las escuelas, los hospitales y los mercados se estiman repartiendo los indicadores por AGEB del Atlas de Riesgos según el área de cada celda; son aproximaciones. Las estaciones y los pasos a desnivel se cuentan directamente.</p>
+    </div>
+
+    <div class="vista" id="v-lista">
+      <h1>Lista de prioridades</h1>
+      <p class="lead">Las celdas a revisar primero: limpieza de coladeras, desazolve y vigilancia. Haz clic en una fila para verla en el mapa.</p>
+      <div class="controles">
+        <label>Ordenar por <select id="selOrden">
+          <option value="p">Índice de susceptibilidad</option>
+          <option value="imp">Impacto (índice × personas)</option>
+          <option value="n">Reportes previos</option>
+        </select></label>
+        <label>Clases <select id="selClase">
+          <option value="4">Alta y Muy alta</option>
+          <option value="5">Solo Muy alta</option>
+          <option value="3">Media o más</option>
+        </select></label>
+        <label>Mostrar <select id="selN"><option>25</option><option selected>50</option><option>100</option><option>250</option></select></label>
+        <button id="btnCsv" class="sec">Descargar esta lista (CSV)</button>
+      </div>
+      <div class="scroll"><table id="tabla" class="stack"><thead><tr><th>#</th><th>Colonia de referencia</th><th>Alcaldía</th><th>Índice</th><th>Personas</th><th>Exposición</th><th>Reportes</th><th>Confianza</th></tr></thead><tbody></tbody></table></div>
+      <p class="nota"><b>Impacto</b> = índice × logaritmo de la población estimada de la celda, en escala de 0 a 100; sube las celdas habitadas sobre las que están en parques o zonas sin vivienda. La colonia es la del reporte histórico más cercano (máx. 800 m): sirve para ubicarse, no es un límite oficial.</p>
+    </div>
+
+    <div class="vista" id="v-lluvia">
+      <h1>Lluvia de hoy: dónde vigilar</h1>
+      <p class="lead">Cruza el pronóstico de lluvia de cada alcaldía con el índice de susceptibilidad. Cuanto más llueve, más clases se marcan para vigilancia.</p>
+      <div class="controles">
+        <div class="seg" id="segDia"><button data-d="0" class="on">Hoy</button><button data-d="1">Mañana</button><button data-d="2">Pasado mañana</button></div>
+        <label class="sim"><input type="checkbox" id="chkSim"> Simular lluvia en toda la ciudad</label>
+        <label class="rango" id="rangoSim" hidden><input type="range" id="mmSim" min="0" max="80" step="5" value="30"><span id="mmSimTxt">30 mm</span></label>
+      </div>
+      <div id="estadoLluvia" class="aviso">Consultando el pronóstico…</div>
+      <div class="cifras" id="cifrasLluvia"></div>
+      <table class="reglas"><thead><tr><th>Lluvia en 24 h</th><th>Nivel</th><th>Se marca para vigilancia</th></tr></thead><tbody>
+        <tr><td>menos de 5 mm</td><td><i class="n0"></i>Sin lluvia relevante</td><td>Nada</td></tr>
+        <tr><td>5 a 20 mm</td><td><i class="n1"></i>Moderada</td><td>Celdas Muy alta</td></tr>
+        <tr><td>20 a 40 mm</td><td><i class="n2"></i>Fuerte</td><td>Celdas Alta y Muy alta</td></tr>
+        <tr><td>40 mm o más</td><td><i class="n3"></i>Muy fuerte</td><td>Celdas Media, Alta y Muy alta</td></tr>
+      </tbody></table>
+      <h2>Pronóstico por alcaldía</h2>
+      <div id="tablaLluvia" class="barras"></div>
+      <p class="nota">Pronóstico de Open-Meteo (modelos meteorológicos globales y regionales) en un punto central de cada alcaldía. Es una ayuda para planear cuadrillas, <b>no una alerta oficial</b>: los avisos y alertas los emite la Secretaría de Gestión Integral de Riesgos y Protección Civil, y el pronóstico oficial es del Servicio Meteorológico Nacional. Los umbrales son una propuesta para calibrar con los datos del Operativo Tlaloque.</p>
+    </div>
+
+    <div class="vista" id="v-descargas">
+      <h1>Fichas y descargas</h1>
+      <p class="lead">Para llevar a una reunión o abrir en QGIS / ArcGIS.</p>
+      <h2>Ficha imprimible</h2>
+      <p>Una página tamaño carta con el mapa, las cifras y las 15 celdas prioritarias del ámbito elegido arriba.</p>
+      <p><a id="lnkFicha" class="boton" href="ficha.html" target="_blank" rel="noopener">Abrir ficha de Toda la ciudad</a></p>
+      <h2>Datos para SIG</h2>
+      <ul class="descargas">
+        <li><a href="data/descargas/prioridades_encharcamientos_cdmx.gpkg" download>GeoPackage</a> <span>capas <i>celdas</i> y <i>estaciones</i> · EPSG:6369 · 5.4 MB</span></li>
+        <li><a href="data/descargas/prioridades_celdas_shp.zip" download>Shapefile (ZIP)</a> <span>celdas con todos los campos · EPSG:6369 · 1.9 MB</span></li>
+        <li><a href="data/descargas/prioridades_celdas.csv" download>CSV</a> <span>una fila por celda con latitud y longitud · 1.9 MB</span></li>
+        <li><a href="data/celdas_prioridad.geojson" download>GeoJSON</a> <span>celdas Media o más · WGS84 · 1.8 MB</span></li>
+      </ul>
+      <h2>Campos</h2>
+      <div class="scroll"><table class="campos"><tbody id="tablaCampos"></tbody></table></div>
+      <h2>Fuentes y método</h2>
+      <p>El índice de susceptibilidad (0–100) viene del proyecto <a href="https://mikemagg22-hash.github.io/Proyecto-final-inundacion-cdmx/" target="_blank" rel="noopener">«¿Dónde se encharca la CDMX?»</a>: un Random Forest con 16 variables de relieve, agua, suelo y ciudad, validado por bloques espaciales (AUC 0.74). Es un índice para ordenar celdas, no una probabilidad. Exposición: indicadores por AGEB del Atlas de Riesgos de la CDMX, GTFS de transporte de la CDMX (Metro, Metrobús, Tren Ligero, Trolebús, Cablebús y Suburbano) y pasos a desnivel de OpenStreetMap. Reportes: encharcamientos 2016–2018 del Atlas de Riesgos.</p>
+      <p class="nota">Elaboró: Miguel Ángel González García · Ingeniería Topográfica y Fotogramétrica, IPN ESIA Ticomán. Versión de prueba, diciembre de 2026.</p>
+    </div>
+  </section>
+  <main id="mapa" aria-label="Mapa"></main>
+</div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="js/app.js?v=1"></script>
+</body>
+</html>
