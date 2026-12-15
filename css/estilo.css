@@ -87,3 +87,14 @@ td { border-bottom: 1px solid var(--linea); padding: 7px 6px; vertical-align: to
   .stack td::before { content: attr(data-l); float: inline-start; width: 7.5em; margin-inline-start: -8em; color: var(--suave); }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+#tablaZ tbody tr, #tablaA tbody tr { cursor: pointer; }
+#tablaZ tbody tr:hover, #tablaZ tbody tr.sel, #tablaA tbody tr:hover, #tablaA tbody tr.sel { background: #fff4ec; }
+.zona-num { display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 4px; border-radius: 11px; background: var(--acento); color: #fff; font-size: 11.5px; font-weight: 700; }
+.etq-zona { background: none; border: 0; }
+.etq-zona span { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--acento); color: #fff; font: 700 11px Inter, sans-serif; border: 1.5px solid #fff; box-shadow: 0 1px 3px rgba(0,0,0,.35); }
+.horas { border-collapse: separate; border-spacing: 2px; font-size: 11.5px; }
+.horas td, .horas th { border: 0; padding: 0; text-align: center; }
+.horas th { font-weight: 500; color: var(--suave); }
+.horas td.a { text-align: left; padding-right: 6px; white-space: nowrap; font-size: 12.5px; }
+.horas td.h { width: 18px; height: 18px; border-radius: 3px; }

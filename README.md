@@ -7,8 +7,10 @@ Herramienta de apoyo para priorizar la limpieza de coladeras, el desazolve y la 
 | Pestaña | Para qué sirve |
 | --- | --- |
 | **Resumen** | Cuánta área de susceptibilidad Alta o Muy alta hay en la ciudad o en cada alcaldía, y qué queda dentro: personas, viviendas, escuelas, hospitales, mercados, estaciones de transporte y pasos a desnivel. |
-| **Lista de prioridades** | Las celdas de 200 m a revisar primero, con colonia de referencia, AGEB, coordenadas y exposición. Se ordena por índice, por impacto (índice × personas) o por reportes previos, y se descarga en CSV. |
-| **Lluvia de hoy** | Cruza el pronóstico de lluvia de Open-Meteo por alcaldía (hoy, mañana, pasado mañana) con el índice y marca las celdas a vigilar. Incluye un simulador para demostrarlo en época de secas. |
+| **Zonas críticas** | 116 grupos de celdas Alta y Muy alta que se tocan, de hasta ~1 km² (lo que una cuadrilla recorre en una jornada), con nombre por colonias, personas, estaciones, desniveles, reportes y una prioridad de 0 a 100. |
+| **Avenidas a vigilar** | 365 vialidades primarias (RNC 2025) con los km que cruzan celdas Alta o Muy alta, tramos deprimidos, pasos a desnivel y las zonas críticas que atraviesan. Buscador y descarga en CSV. |
+| **Celdas** | Las celdas de 200 m a revisar primero, con colonia de referencia, AGEB, coordenadas y exposición. Se ordena por índice, por impacto (índice × personas) o por reportes previos, y se descarga en CSV. |
+| **Lluvia de hoy** | Cruza el pronóstico de lluvia de Open-Meteo por alcaldía (hoy, mañana, pasado mañana) con el índice y marca las celdas a vigilar; muestra la lluvia hora por hora y la hora pico en cada alcaldía. Incluye un simulador para demostrarlo en época de secas. |
 | **Fichas y descargas** | Ficha imprimible de una página por alcaldía (`ficha.html?a=Iztacalco`) y datos para SIG: GeoPackage, Shapefile, CSV y GeoJSON en EPSG:6369. |
 
 ## Cómo se calcula
@@ -22,7 +24,13 @@ Herramienta de apoyo para priorizar la limpieza de coladeras, el desazolve y la 
 5. Calcula el impacto = índice × log(1 + población), en escala de 0 a 100.
 6. Exporta las capas del sitio y las descargas.
 
-Para volver a calcular: `python procesamiento/01_prioridades.py` desde la carpeta del proyecto.
+`procesamiento/02_zonas_y_avenidas.py`:
+
+1. Une las celdas Alta y Muy alta que se tocan (también en diagonal); los grupos grandes se parten con k-medias en zonas de ~25 celdas (1 km²). Quedan como zona crítica los grupos de 3 celdas o más.
+2. Prioridad de zona = suma del impacto de sus celdas, en escala 0–100.
+3. Corta las vialidades primarias de la Red Nacional de Caminos 2025 (INEGI) con las celdas Alta y Muy alta y suma km por vialidad.
+
+Para volver a calcular, desde la carpeta del proyecto: `python procesamiento/01_prioridades.py` y después `python procesamiento/02_zonas_y_avenidas.py`.
 
 ## Advertencias
 
@@ -36,7 +44,8 @@ Para volver a calcular: `python procesamiento/01_prioridades.py` desde la carpet
 - Índice de susceptibilidad: proyecto «¿Dónde se encharca la CDMX?» (Random Forest, 16 variables, validación espacial por bloques).
 - Indicadores por AGEB, encharcamientos 2016–2018 y alcaldías: Atlas de Riesgos de la Ciudad de México.
 - Estaciones: GTFS de transporte de la CDMX (copia en el repositorio público galigaribaldi/apimetro).
-- Pasos a desnivel: OpenStreetMap.
+- Pasos a desnivel: OpenStreetMap (cobertura parcial).
+- Vialidades primarias: Red Nacional de Caminos 2025, INEGI (extracto de la CDMX en `fuentes/vias_rnc_cdmx.csv`).
 - Pronóstico: Open-Meteo (consulta en vivo desde el navegador).
 
 Elaboró: Miguel Ángel González García · Ingeniería Topográfica y Fotogramétrica, IPN ESIA Ticomán · 2026.

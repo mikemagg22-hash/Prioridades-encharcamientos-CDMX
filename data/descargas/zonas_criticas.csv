@@ -1,0 +1,117 @@
+﻿nombre,alcaldia,alcaldias,celdas,muy_alta,km2,pob,viv,esc,hos,mer,dis,est,est_nom,des,rep,idx_max,idx_med,vul,puntaje,id,lat,lon
+Agricola Pantitlan – Agricola Oriental,Iztacalco,"Iztacalco, Venustiano Carranza",40,17,1.6,22232,7206,28.7,0.5,1.4,1226,7,Agrícola Oriental (Metro); Calzada Ignacio Zaragoza (Trolebús); Pantitlán (Metro); Pantitlán (Trolebús); Puebla (Metro); Puebla (Trolebús); Zaragoza (Metro),3,18,83.2,65.4,5,100.0,1,19.41425,-99.069
+Miravalle – Portales,Benito Juárez,"Benito Juárez, Coyoacán",41,15,1.64,20071,8014,34.6,0.4,0.2,852,7,Ajusco (Trolebús); Balboa (Trolebús); Eje Central (Metro); Ermita (Metro); General Anaya (Metro); Melchor Ocampo (Trolebús); Popocatépetl (Trolebús),5,15,89.4,64.8,0,99.0,2,19.36001,-99.1423
+Moctezuma 2da. sección – Federal,Venustiano Carranza,Venustiano Carranza,38,20,1.52,16617,5618,20.4,0.1,1.0,734,10,Boulevard Puerto Aéreo (Metro); Boulevard Puerto Aéreo (Trolebús); Gómez Farías (Metro); Metro Boulevard Puerto Aéreo (Trolebús); Norte 13 (Trolebús); Norte 17 (Trolebús); Norte 25 (Trolebús); Plaza Aeropuerto (Trolebús); Terminal Aérea (Metro); Terminal Aérea (Trolebús),2,32,85.5,68.7,0,92.9,3,19.4179,-99.09565
+Escandon – Roma Sur,Benito Juárez,"Benito Juárez, Cuauhtémoc, Miguel Hidalgo",32,9,1.28,19662,9176,48.1,2.1,0.3,1163,5,Amores (Metrobús); Chilpancingo (Metro); La Piedad (Metrobús); Nuevo León (Metrobús); Viaducto (Metrobús),2,10,78.7,63.2,0,78.8,4,19.4015,-99.1671
+San Ignacio – Ex Hacienda Coapa,Tlalpan,"Tlalpan, Coyoacán",34,11,1.36,11245,3608,23.5,0.3,1.1,569,3,El Vergel (Tren Ligero); Estadio Azteca (Tren Ligero); Huipulco (Tren Ligero),0,10,85.4,63.2,0,74.9,5,19.2967,-99.1537
+Narvarte Poniente – Roma Sur,Benito Juárez,"Benito Juárez, Cuauhtémoc",30,10,1.2,19098,8481,28.2,1.3,0.7,670,8,Centro Médico (Metro); Centro Médico (Metrobús); Centro SCOP (Metrobús); Centro SCOP (Trolebús); Cumbres de Acultzingo (Trolebús); Doctor Vértiz (Metrobús); Dr. Vértiz (Trolebús); Obrero Mundial (Metrobús),0,12,82.9,63.6,0,74.5,6,19.4034,-99.15375
+Pensador Mexicano – Moctezuma 2da. sección,Venustiano Carranza,"Venustiano Carranza, Gustavo A. Madero",26,15,1.04,17112,5459,16.6,0.1,0.7,790,7,Av. 535 (Trolebús); Calle 525 (Trolebús); Formosa (Trolebús); Oceanía (Metro); Pekín (Trolebús); Ricardo Flores Magón (Metro); Romero Rubio (Metro),5,15,84.3,69.0,5,70.8,7,19.4504,-99.10045
+Santa Martha Acatitla – Lomas de Zaragoza,Iztapalapa,Iztapalapa,29,12,1.16,12891,3502,16.7,0.0,0.0,644,1,Acatitla (Metro),0,46,82.2,65.7,24,70.5,8,19.3564,-99.00425
+Roma Norte – Juarez,Cuauhtémoc,Cuauhtémoc,30,11,1.2,10958,5404,73.6,0.8,0.8,430,11,Durango (Metrobús); El Ángel (Metrobús); Glorieta Insurgentes (Metrobús); Insurgentes (Metro); Monterrey (Trolebús); Parque EspaNa (Trolebús); Querétaro (Trolebús); Sonora (Metrobús); Tonalá (Trolebús); Álvaro Obregón (Metrobús); Álvaro Obregón (Trolebús),6,9,85.1,64.8,0,69.4,9,19.4196,-99.1671
+Residencial Coapa – Residencial Villa Coapa,Xochimilco,"Xochimilco, Tlalpan",30,9,1.2,14261,4686,25.3,0.2,0.0,689,0,,0,17,76.5,62.1,7,68.9,10,19.285,-99.1289
+Vallejo Poniente – Peralvillo,Gustavo A. Madero,"Gustavo A. Madero, Cuauhtémoc, Azcapotzalco",26,15,1.04,16739,5791,16.7,0.7,1.1,880,7,Circuito (Metrobús); Felipe Villanueva (Trolebús); La Raza (Metrobús); La Raza (Trolebús); Misterios (Metro); Misterios (Metrobús); Poniente 112 (Trolebús),6,5,87.2,66.8,0,68.2,11,19.4648,-99.1386
+Condesa – San Miguel Chapultepec 1ra. sección,Cuauhtémoc,"Cuauhtémoc, Miguel Hidalgo",30,14,1.2,11591,5792,41.7,2.1,0.8,511,7,Chapultepec  (Metro); Chapultepec (Trolebús); De La Salle (Metrobús); Durango (Trolebús); Juanacatlán (Metro); Sevilla (Metro); Sonora (Trolebús),1,14,86.6,65.1,0,67.6,12,19.4214,-99.1747
+Obrera – Centro,Cuauhtémoc,Cuauhtémoc,26,11,1.04,17935,6475,21.1,1.2,1.1,962,7,Bolívar (Trolebús); Isabel la Católica (Trolebús); Manuel J. Othon (Trolebús); Pino Suárez (Metro); Pino Suárez Sur (Metrobús); San Antonio Abad (Metro); San Pablo (Metrobús),12,13,86.2,65.5,2,67.3,13,19.4106,-99.13565
+Alamos – Viaducto Piedad,Benito Juárez,"Benito Juárez, Cuauhtémoc, Iztacalco",23,13,0.92,15887,6513,32.6,0.0,0.5,692,6,Alamos (Metrobús); Tlalpan (Trolebús); Viaducto (Metro); Viaducto (Trolebús); Xola (Metro); Xola (Metrobús),2,15,79.6,66.4,0,60.8,14,19.3988,-99.1366
+Gabriel Ramos Millan – Barrio Santa Barbara,Iztapalapa,"Iztapalapa, Iztacalco",22,7,0.88,15006,4515,16.3,0.0,0.2,766,5,Aculco (Metro); Apatlaco (Trolebús); Churubusco Oriente (Metrobús); Girasol (Trolebús); Río Churubusco (Trolebús),0,1,79.6,64.4,11,55.9,15,19.369,-99.1137
+Unidad Modelo – Ampliacion Sinatel,Iztapalapa,"Iztapalapa, Coyoacán",22,12,0.88,10530,3714,17.2,0.0,0.3,584,0,,0,10,78.3,67.7,0,55.8,16,19.369,-99.1204
+La Cruz – Viaducto Piedad,Venustiano Carranza,"Venustiano Carranza, Iztacalco, Cuauhtémoc",19,14,0.76,13747,4722,15.9,0.6,1.5,755,5,Avenida del Taller (Metrobús); Hospital General Troncoso (Metrobús); Mixiuhca (Metro); Mixiuhca (Metrobús); Mixiuhca (Trolebús),0,5,85.2,71.3,3,54.0,17,19.4106,-99.11285
+Credito Constructor – Mixcoac,Benito Juárez,"Benito Juárez, Álvaro Obregón",21,11,0.84,8815,3818,29.5,0.5,0.4,421,5,Mixcoac (Metro); Mixcoac Sur (Trolebús); Patriotismo (Trolebús); Río Churubusco (Metrobús); Teatro de los Insurgentes (Metrobús),11,8,82.1,67.0,0,51.4,18,19.3672,-99.1804
+San Miguel Chapultepec 1ra. sección – Observatorio,Miguel Hidalgo,"Miguel Hidalgo, Álvaro Obregón",22,7,0.88,12111,4467,29.1,2.5,1.0,574,2,Constituyentes (Metro); Los Pinos Constituyentes (Cablebús),12,10,87.2,62.3,0,51.1,19,19.4006,-99.19045
+Tlaxpana – Agricultura,Miguel Hidalgo,"Miguel Hidalgo, Cuauhtémoc",20,7,0.8,12853,5502,24.4,0.4,1.0,504,1,Normal (Metro),0,16,81.6,64.2,0,50.2,20,19.444,-99.16663
+Granjas México – Granjas Mexico,Iztacalco,"Iztacalco, Venustiano Carranza",23,10,0.92,8192,2552,13.7,0.0,0.5,401,5,Ciudad Deportiva (Metro); Ciudad Deportiva (Trolebús); ESEF (Trolebús); Goma (Metrobús); Velódromo (Metro),0,10,80.5,65.9,0,47.6,21,19.39255,-99.09945
+Felipe Angeles – La Malinche,Gustavo A. Madero,"Gustavo A. Madero, Venustiano Carranza",17,9,0.68,13775,4303,14.5,0.5,1.1,595,5,Consulado (Metro); Eduardo Molina (Metro); Río Consulado (Metrobús); Río Santa Coleta (Metrobús); Valle Gómez (Metro),2,5,83.5,67.9,0,47.1,22,19.4549,-99.11285
+Doctores – Juarez,Cuauhtémoc,Cuauhtémoc,19,8,0.76,10435,4296,30.1,1.8,1.6,525,8,Balderas (Metro); Cuauhtémoc (Metro); Cuauhtémoc (Metrobús); Fray Servando Teresa de Mier (Trolebús); Jardín Pushkin (Metrobús); Salto del Agua (Metro); Salto del Agua (Trolebús); Vizcaínas (Trolebús),0,6,78.3,64.6,0,46.8,23,19.42415,-99.14564
+Tepeyac Insurgentes – Santa Isabel Tola,Gustavo A. Madero,Gustavo A. Madero,17,12,0.68,5109,1791,23.2,0.3,0.5,199,5,Deportivo 18 de Marzo (Metro); Deportivo 18 de Marzo (Metrobús); Euzkaro (Metrobús); Potrero (Metro); Potrero (Metrobús),0,14,82.2,68.5,0,40.0,24,19.4901,-99.12145
+U. H. Aztlan – Arenal de Guadalupe,Tlalpan,"Tlalpan, Xochimilco",20,7,0.8,3692,1107,9.2,0.2,0.0,203,1,Periférico Participación Ciudadana (Tren Ligero),0,6,80.8,63.6,0,39.2,25,19.2841,-99.14505
+Juan Gonzalez Romero – CTM el Risco,Gustavo A. Madero,Gustavo A. Madero,15,7,0.6,8632,2515,11.9,0.0,0.8,329,0,,0,11,78.4,66.8,0,37.7,26,19.51,-99.09195
+Los Cipreses – Barrio San Lucas,Iztapalapa,Iztapalapa,17,3,0.68,6660,2074,11.0,0.7,0.5,301,2,Ermita Iztapalapa (Metrobús); Ganaderos (Metrobús),0,7,73.6,60.4,2,36.5,27,19.351,-99.10705
+Agricola Oriental – Juan Escutia,Iztapalapa,"Iztapalapa, Iztacalco",14,7,0.56,9413,3021,10.6,0.2,0.0,559,2,Canal de San Juan  (Metrobús); Canal de San Juan (Metro),0,4,78.2,66.1,5,36.5,28,19.3926,-99.049
+San Juan de Aragon – Pensador Mexicano,Gustavo A. Madero,"Gustavo A. Madero, Venustiano Carranza",15,3,0.6,7841,2216,5.8,0.0,0.2,430,1,Deportivo Oceanía (Metro),0,2,73.8,61.9,2,34.2,29,19.4468,-99.0681
+Jardin Balbuena – 7 de Julio,Venustiano Carranza,Venustiano Carranza,17,2,0.68,7876,2883,19.1,0.1,0.9,373,8,Balbuena (Metro); Moctezuma (Metro); Moctezuma (Metrobús); San Lázaro (Metrobús); San Lázaro Norte (Metrobús); San Lázaro Oriente (Metrobús); San Lázaro Sur (Metrobús); Venustiano Carranza (Metrobús),0,4,69.4,63.7,0,34.2,30,19.4233,-99.10232
+Emiliano Zapata Fraccionamiento Popular – San Andres Tomatlan,Iztapalapa,"Iztapalapa, Coyoacán",14,3,0.56,10062,2812,10.8,0.0,0.3,593,10,Agrario (Trolebús); Av. Tláhuac (Trolebús); Calzada Taxqueña (Metrobús); Culhuacán (Metro); Culhuacán (Trolebús); Educación Pública (Trolebús); Gobernación (Trolebús); Luis Galvani (Trolebús); San Andrés Tomatlán (Metro); San Andrés Tomatlán (Trolebús),0,6,81.9,60.3,2,33.8,31,19.3302,-99.10705
+Del Lago – Americas Unidas,Benito Juárez,Benito Juárez,13,4,0.52,8977,3446,14.7,0.0,0.9,394,3,Nativitas (Metro); Portales (Metro); Villa de Cortés (Metro),9,4,84.9,63.0,0,32.7,32,19.3781,-99.1404
+Lomas de Virreyes – Bosque de Chapultepec 3ra. sección,Miguel Hidalgo,Miguel Hidalgo,24,11,0.96,2229,980,9.2,0.0,0.0,40,1,Auditorio (Metro),20,13,86.0,67.5,0,31.9,33,19.4322,-99.209
+Juan Escutia – Chinampac de Juarez,Iztapalapa,Iztapalapa,11,10,0.44,6959,1986,10.6,0.9,0.3,334,3,Guelatao (Metro); Tepalcates (Metro); Tepalcates (Trolebús),0,7,80.3,72.3,9,31.2,34,19.38715,-99.03855
+Atlampa – Buenavista,Cuauhtémoc,Cuauhtémoc,13,2,0.52,8172,3031,13.6,0.1,0.2,352,4,Buenavista (Metro); Buenavista (Metrobús); Manuel González (Metrobús); San Simón (Metrobús),2,3,76.0,60.7,0,30.7,35,19.4449,-99.15475
+Carola – Santa Maria Nonoalco,Benito Juárez,"Benito Juárez, Álvaro Obregón",12,5,0.48,6165,2632,9.6,0.2,0.1,201,1,San Antonio (Metro),2,4,81.8,63.6,0,29.0,36,19.3852,-99.188
+Villa Coapa – Jardines del Pedregal,La Magdalena Contreras,"La Magdalena Contreras, Álvaro Obregón",15,0,0.6,4442,1328,10.2,0.3,0.1,159,0,,2,1,65.4,56.4,0,28.7,37,19.3165,-99.2346
+Heroes de Padierna – Lomas de Padierna,Tlalpan,Tlalpan,12,3,0.48,3983,1167,9.2,0.0,0.0,162,0,,0,19,68.7,60.5,0,25.6,38,19.284,-99.2184
+Atlampa – San Jose Insurgentes,Cuauhtémoc,"Cuauhtémoc, Azcapotzalco",11,5,0.44,3919,1335,5.8,0.0,0.5,152,0,,0,11,74.4,63.6,3,24.8,39,19.463,-99.15475
+Año de Juarez – U. H. Mirasoles,Iztapalapa,Iztapalapa,8,5,0.32,5910,1748,5.5,0.3,0.0,288,2,CETRAM Periférico (Trolebús); Periférico Oriente (Metro),2,2,78.7,66.8,2,21.4,40,19.31845,-99.0756
+Belisario Dominguez – Barrio del Niño Jesus,Tlalpan,Tlalpan,10,2,0.4,2799,861,15.9,0.0,0.6,129,0,,0,5,69.3,62.1,0,21.2,41,19.2841,-99.16225
+Tlalpan Centro – Barrio de la Fama,Tlalpan,Tlalpan,9,2,0.36,2847,965,11.6,0.2,0.1,102,1,Ayuntamiento (Metrobús),0,9,78.5,64.9,0,20.3,42,19.2949,-99.1765
+Lomas de Sotelo. – Periodista,Miguel Hidalgo,Miguel Hidalgo,9,3,0.36,1824,749,8.9,0.0,0.0,70,0,,6,3,83.4,67.2,0,17.2,43,19.44395,-99.2186
+Conjunto Residencial Pedregal – Popular Santa Teresa,Tlalpan,"Tlalpan, Álvaro Obregón, La Magdalena Contreras",9,1,0.36,2040,716,7.2,0.1,0.0,77,0,,0,20,73.4,58.9,0,16.8,44,19.3093,-99.2184
+Petrolera Taxqueña – Barrio Guadalupe Ticoman,Gustavo A. Madero,Gustavo A. Madero,8,0,0.32,3338,1015,11.6,0.0,0.1,195,0,,0,1,64.3,57.6,0,16.7,45,19.51905,-99.12815
+U. H. Vicente Guerrero,Iztapalapa,Iztapalapa,7,1,0.28,4962,1306,8.7,0.0,0.0,273,0,,0,7,69.1,58.2,6,16.3,46,19.3618,-99.0528
+Insurgentes Cuicuilco – Jardines del Pedregal,Tlalpan,"Tlalpan, Coyoacán",9,1,0.36,1072,355,3.1,0.0,0.0,24,0,,2,4,68.3,61.7,0,16.2,47,19.3021,-99.19365
+Centro – Tabacalera,Cuauhtémoc,Cuauhtémoc,7,3,0.28,2378,1065,7.8,1.3,0.1,123,8,Defensoría Pública (Metrobús); El Caballito (Metrobús); Hidalgo  (Metrobús); Hidalgo (Metro); Hidalgo (Metrobús); Metro Hidalgo (Trolebús); SAT (Trolebús); Vocacional 5 (Metrobús),0,4,78.3,66.6,0,16.1,48,19.4359,-99.15
+Tierra Nueva – Santa Maria Tepepan,Xochimilco,Xochimilco,8,1,0.32,2563,844,7.9,0.0,0.3,109,2,Huichapan (Tren Ligero); La Noria (Tren Ligero),0,2,68.4,57.0,0,16.1,49,19.2669,-99.12178
+Santa Cruz Acalpixca – Pueblo Santa Cruz Acalpixca,Xochimilco,Xochimilco,7,3,0.28,2475,638,2.9,0.0,0.3,81,0,,0,8,76.0,63.1,7,15.8,50,19.2471,-99.07465
+La Joya – Santa Ursula Xitla,Tlalpan,Tlalpan,6,3,0.24,2979,1044,2.7,0.1,0.0,152,1,La Joya (Metrobús),0,8,78.9,68.8,0,15.6,51,19.2804,-99.1708
+Tepeyac Insurgentes – Martin Carrera,Gustavo A. Madero,Gustavo A. Madero,7,2,0.28,2785,933,15.6,0.3,0.8,106,6,Calzada San Juan de Aragón (Trolebús); Garrido (Metrobús); Garrido (Trolebús); General Vicente Villada (Trolebús); Plaza Mariana (Trolebús); Ricarte (Trolebús),2,2,78.3,61.7,0,15.4,52,19.4838,-99.11855
+Atlantida – Country Club -Club de Golf,Coyoacán,Coyoacán,8,1,0.32,1564,580,9.9,0.2,0.2,66,1,Las Torres (Tren Ligero),4,6,69.8,59.8,0,15.3,53,19.3419,-99.1442
+Polanco – Anahuac,Miguel Hidalgo,Miguel Hidalgo,7,2,0.28,2356,1257,8.0,0.0,0.3,54,0,,0,0,70.9,61.3,0,15.2,54,19.4386,-99.19095
+Paseos de Churubusco – Cuchilla del Moral,Iztapalapa,Iztapalapa,6,2,0.24,3622,1091,2.4,0.0,0.1,134,1,Del Moral (Metrobús),0,5,77.1,63.5,5,14.8,55,19.3835,-99.07185
+Los Alpes – Merced Gomez,Benito Juárez,"Benito Juárez, Álvaro Obregón",6,3,0.24,1931,812,5.1,0.4,0.0,110,0,,2,3,85.4,70.3,0,14.8,56,19.3636,-99.19085
+San Jeronimo Lidice – Puente Sierra-Fracc,Álvaro Obregón,"Álvaro Obregón, La Magdalena Contreras",6,5,0.24,1442,494,3.3,0.1,0.0,67,0,,2,6,80.1,71.1,0,14.1,57,19.331,-99.2108
+San Juan de Aragon Iv sección – San Juan de Aragon Vi sección,Gustavo A. Madero,Gustavo A. Madero,7,5,0.28,1501,428,3.8,0.0,0.0,88,1,Villa de Aragón (Metro),2,3,73.0,65.6,4,13.8,58,19.4631,-99.0595
+Pedregal de San Nicolas – Pedregal de San Nicolas 2da. sección,Tlalpan,Tlalpan,6,0,0.24,2963,828,3.8,0.0,0.0,118,0,,0,9,65.5,59.7,0,13.6,59,19.2894,-99.23075
+Infonavit Ignacio Chavez – Granjas Coapa,Xochimilco,"Xochimilco, Tlalpan",6,5,0.24,1576,535,1.6,0.0,0.2,48,0,,0,3,75.7,70.0,1,13.6,60,19.2913,-99.1099
+Barrio San Miguel – Barrio San Lucas,Iztapalapa,Iztapalapa,6,1,0.24,3233,973,8.2,0.0,0.0,129,1,Cerro de la Estrella (Metro),0,4,70.0,58.6,0,13.5,61,19.3537,-99.08135
+Centro – Guerrero,Cuauhtémoc,Cuauhtémoc,5,2,0.2,5762,2139,2.6,0.2,0.7,236,2,Garibaldi (Metrobús); Garibaldi (Trolebús),2,0,76.4,61.5,0,13.2,62,19.4449,-99.1386
+Nueva Atzacoalco – San Felipe de Jesus,Gustavo A. Madero,Gustavo A. Madero,5,3,0.2,2592,741,0.8,0.0,0.0,169,0,,0,17,74.5,69.2,0,12.8,63,19.5037,-99.07713
+San Rafael – Juarez,Cuauhtémoc,Cuauhtémoc,6,2,0.24,1796,929,12.2,1.1,0.0,67,2,París (Metrobús); Reforma (Metrobús),0,3,71.9,64.3,0,12.8,64,19.42955,-99.16045
+San Francisco Culhuacan – Reforma Politica,Iztapalapa,Iztapalapa,5,2,0.2,2942,773,4.5,0.1,0.0,207,2,Meyehualco (Trolebús); Papalotl (Trolebús),0,1,71.8,63.4,5,12.3,65,19.3438,-99.0366
+Tres Estrellas,Gustavo A. Madero,Gustavo A. Madero,5,2,0.2,2289,746,2.4,0.2,0.2,127,1,Talismán (Metro),0,2,76.1,67.3,0,12.2,66,19.4739,-99.1081
+Jardines En la Montaña – Ardines En la Montaña,Tlalpan,"Tlalpan, Álvaro Obregón, Coyoacán",6,4,0.24,559,185,1.4,0.0,0.0,13,0,,2,7,83.4,69.5,0,11.5,67,19.3057,-99.20605
+Zacatenco – Pueblo San Francisco Tlaltenco,Tláhuac,Tláhuac,5,2,0.2,1727,519,2.0,0.2,0.1,82,0,,0,10,76.8,63.5,4,11.3,68,19.2986,-99.0242
+Nueva Vallejo,Gustavo A. Madero,Gustavo A. Madero,5,0,0.2,2801,1072,2.7,0.0,0.2,142,2,Lindavista - Vallejo (Metrobús); Otavalo (Trolebús),0,0,63.4,59.1,0,11.3,69,19.491,-99.14525
+Javier Negrete – Nueva Industrial Vallejo,Gustavo A. Madero,Gustavo A. Madero,5,0,0.2,2661,804,5.6,0.0,0.0,119,0,,0,0,58.5,55.3,0,10.5,70,19.5208,-99.14818
+Jardines del Pedregal – Tizapan – Pueblo,Álvaro Obregón,Álvaro Obregón,4,1,0.16,2138,723,4.6,0.0,0.0,117,0,,0,1,68.9,65.7,0,10.0,71,19.3364,-99.207
+Miguel Hidalgo 3A Secc. – Miguel Hidalgo,Tlalpan,Tlalpan,5,0,0.2,1875,549,1.4,0.0,0.0,61,0,,0,2,61.0,55.2,0,9.9,72,19.2849,-99.2089
+Nueva Industrial Vallejo – Cuautepec de Madero,Gustavo A. Madero,Gustavo A. Madero,5,1,0.2,1326,446,1.5,0.0,0.0,47,0,,0,4,68.8,59.5,0,9.8,73,19.51,-99.15295
+Santa Fe – Peña Blanca,Álvaro Obregón,Álvaro Obregón,7,0,0.28,563,166,8.4,0.0,0.0,18,0,,0,2,57.7,55.0,0,9.7,74,19.377,-99.25423
+Narvarte Poniente – Narvarte Oriente,Benito Juárez,Benito Juárez,4,0,0.16,2631,1137,3.3,0.0,0.0,113,3,Eugenia (Metro); Eugenia (Metrobús); Luz Saviñón (Metrobús),0,5,65.0,59.9,0,9.5,75,19.388,-99.15665
+Culhuacan CTM sección Ix-A – CTM. Culhuacan,Coyoacán,Coyoacán,4,0,0.16,2873,889,2.6,0.0,0.0,178,0,,0,2,66.7,59.5,0,9.5,76,19.3076,-99.1023
+San Pedro el Chico,Gustavo A. Madero,Gustavo A. Madero,4,1,0.16,2826,922,3.6,0.0,0.0,114,4,Casas Alemán (Metrobús); Gran Canal (Trolebús); Puerto de Cozumel (Trolebús); Puerto de Cádiz (Trolebús),0,1,72.6,59.4,0,9.5,77,19.4739,-99.08805
+Narvarte Poniente – Portales,Benito Juárez,Benito Juárez,4,0,0.16,2029,849,5.5,0.2,0.0,63,2,División del Norte (Metro); División del Norte (Metrobús),0,0,66.1,59.5,0,9.0,78,19.38075,-99.15855
+El Retoño,Coyoacán,Coyoacán,4,0,0.16,2772,983,1.7,0.0,0.0,99,0,,0,1,58.9,55.0,0,8.8,79,19.34645,-99.12035
+Defensores de la República – La Raza,Gustavo A. Madero,"Gustavo A. Madero, Azcapotzalco",4,0,0.16,2571,825,3.5,0.0,0.0,82,3,C. Vallejo (Trolebús); Cuitláhuac (Metrobús); Héroe de Nacozari (Metrobús),0,0,63.4,55.6,0,8.8,80,19.47205,-99.14525
+Zona sin reporte cercano,Gustavo A. Madero,Gustavo A. Madero,5,0,0.2,1331,584,1.2,0.0,0.0,47,0,,0,0,58.5,55.1,0,8.7,81,19.5317,-99.1739
+San Angel – 8va. Ampl. de San Miguel,Álvaro Obregón,Álvaro Obregón,5,0,0.2,673,260,5.3,0.0,0.2,34,2,Altavista (Metrobús); La Bombilla (Metrobús),0,0,66.9,59.4,0,8.7,82,19.3491,-99.1861
+Zona sin reporte cercano,Azcapotzalco,Azcapotzalco,4,0,0.16,2004,693,3.5,0.0,0.0,78,3,Av. Cuitláhuac (Trolebús); Glorieta de Camarones (Trolebús); Salónica (Trolebús),0,0,62.3,56.0,0,8.5,83,19.4693,-99.1767
+Arboledas del Sur – Villa Prados Coapa,Tlalpan,Tlalpan,4,0,0.16,1829,614,3.5,0.0,0.0,53,0,,0,5,58.4,55.6,0,8.3,84,19.2877,-99.1346
+Cuautepec de Madero,Gustavo A. Madero,Gustavo A. Madero,4,0,0.16,1471,455,1.0,0.0,0.0,89,1,Tres Anegas (Metrobús),0,0,60.6,57.3,0,8.0,85,19.5127,-99.16055
+Pueblo San Gregorio Atlapulco,Xochimilco,Xochimilco,4,0,0.16,984,247,1.1,0.0,0.0,40,0,,0,1,60.8,58.4,0,7.8,86,19.2552,-99.0528
+Olimpica,Coyoacán,"Coyoacán, Tlalpan",3,2,0.12,1324,404,2.6,0.0,0.0,72,0,,0,4,78.3,69.0,0,7.7,87,19.3021,-99.16795
+2da. Ampliacion Santiago Acahualtepec – Santiago Acahualtepec,Iztapalapa,Iztapalapa,3,1,0.12,2225,597,1.7,0.2,0.0,117,1,Tecoloxtitlán (Trolebús),0,16,75.8,64.0,3,7.7,88,19.3528,-99.0147
+Zona sin reporte cercano,Gustavo A. Madero,Gustavo A. Madero,4,0,0.16,1082,313,1.0,0.0,0.1,69,0,,0,0,64.6,61.8,0,7.7,89,19.5281,-99.16245
+Morelos,Cuauhtémoc,Cuauhtémoc,3,0,0.12,3002,680,3.8,0.4,0.0,106,2,Flores Magón (Trolebús); Glorieta Cuitláhuac (Metrobús),0,0,62.8,61.0,1,7.7,90,19.4486,-99.13475
+Santa Ana Centro – La Conchita Zapotitlan,Tláhuac,Tláhuac,3,2,0.12,1266,395,1.2,0.0,0.1,62,1,Zapotitlán (Metro),0,4,71.8,69.2,1,7.6,91,19.2968,-99.03655
+Tablas de San Agustin – Martires de Rio Blanco,Gustavo A. Madero,Gustavo A. Madero,3,0,0.12,2478,779,2.3,0.0,0.3,130,1,Norte 58 (Trolebús),0,3,65.3,61.1,0,7.5,92,19.4621,-99.11285
+Vertiz Narvarte – Americas Unidas,Benito Juárez,Benito Juárez,3,1,0.12,2167,830,1.7,0.0,0.0,50,1,Eugenia (Trolebús),0,2,67.9,62.4,0,7.5,93,19.3835,-99.1461
+Pedregal de Santa Ursula – Bosque de Tetlameya,Coyoacán,Coyoacán,3,1,0.12,1854,527,1.7,0.0,0.1,88,0,,0,2,68.6,64.4,0,7.4,94,19.3058,-99.1518
+Arenal 4ta. sección,Venustiano Carranza,Venustiano Carranza,4,0,0.16,1453,384,1.6,0.0,0.2,65,0,,0,0,60.0,57.3,4,7.4,95,19.4278,-99.05375
+Jardines de Coyoacan – Los Girasoles,Coyoacán,Coyoacán,3,2,0.12,1051,355,1.0,0.0,0.0,34,0,,0,4,76.0,68.1,0,7.3,96,19.3112,-99.12415
+Santa Maria Aztahuacan,Iztapalapa,Iztapalapa,3,1,0.12,1935,520,1.0,0.1,0.1,103,0,,0,1,68.9,61.7,2,7.3,97,19.3465,-99.01945
+Pedregal de San Nicolas – Heroes de Padierna,Tlalpan,Tlalpan,4,0,0.16,765,234,1.4,0.0,0.0,25,0,,0,3,60.2,57.4,0,7.0,98,19.2948,-99.2146
+Doctores – U. H. Centro Urbano Benito Juarez,Cuauhtémoc,Cuauhtémoc,3,0,0.12,1787,796,3.2,0.2,0.0,81,2,16 de Septiembre (Trolebús); Hospital General (Metrobús),0,0,63.4,60.3,0,7.0,99,19.4142,-99.15475
+San Angel,Álvaro Obregón,Álvaro Obregón,4,0,0.16,775,295,3.0,0.1,0.0,48,0,,0,0,56.7,53.0,0,6.8,100,19.3527,-99.19085
+8 de Agosto,Benito Juárez,Benito Juárez,3,0,0.12,1801,856,3.8,0.3,0.2,63,0,,0,0,60.2,57.6,0,6.7,101,19.3907,-99.18135
+Pueblo Tacuba – Torre Blanca,Miguel Hidalgo,Miguel Hidalgo,3,1,0.12,1571,688,5.6,0.0,0.4,70,0,,0,1,68.7,58.4,0,6.7,102,19.45755,-99.18905
+El Rodeo,Iztacalco,Iztacalco,3,0,0.12,2091,615,4.0,0.0,0.4,100,0,,0,2,57.1,55.9,1,6.7,103,19.3907,-99.08615
+Popotla – Anahuac,Miguel Hidalgo,Miguel Hidalgo,3,0,0.12,2327,900,2.3,0.0,0.0,154,1,Felipe Carrillo Puerto (Trolebús),0,3,56.6,54.2,0,6.6,104,19.4521,-99.1843
+Fraccionamiento los Girasoles – Girasoles,Coyoacán,"Coyoacán, Tlalpan",3,1,0.12,1087,410,2.5,0.0,0.0,31,0,,0,2,78.8,61.5,0,6.6,105,19.304,-99.1251
+Guadalupe Tepeyac – La Joyita,Gustavo A. Madero,Gustavo A. Madero,3,1,0.12,968,328,1.6,0.0,0.1,51,1,F. C. Hidalgo (Trolebús),0,1,69.4,62.4,0,6.3,106,19.4657,-99.11855
+Las Campanas – Popular Emiliano Zapata,Coyoacán,Coyoacán,3,0,0.12,1217,390,1.8,0.0,0.1,22,1,Las Bombas (Metrobús),0,0,65.5,56.6,0,6.2,107,19.3112,-99.11275
+Santa Maria la Ribera,Cuauhtémoc,Cuauhtémoc,3,0,0.12,1215,522,7.8,0.4,0.0,51,2,Revolución (Metro); Revolución (Metrobús),0,0,61.3,57.0,0,6.1,108,19.4395,-99.1557
+Campestre Churubusco,Coyoacán,Coyoacán,3,0,0.12,788,300,4.4,0.1,0.0,25,1,Canal de Miramontes (Trolebús),0,0,65.3,60.4,0,6.1,109,19.3437,-99.13755
+U. H. Nativitas,Xochimilco,Xochimilco,3,0,0.12,1064,331,2.2,0.1,0.1,41,0,,0,1,59.0,56.3,1,6.0,110,19.24975,-99.106
+Pueblo San Luis Tlaxialtemalco,Xochimilco,Xochimilco,3,0,0.12,574,158,0.7,0.0,0.0,21,0,,0,0,63.4,58.9,3,5.7,111,19.257,-99.0375
+Barrio la Asuncion – Barrio Calyequita,Tláhuac,Tláhuac,3,0,0.12,909,261,6.1,0.0,0.6,23,0,,0,3,56.3,54.9,3,5.7,112,19.2724,-99.00615
+Irrigacion,Miguel Hidalgo,Miguel Hidalgo,3,0,0.12,808,375,1.6,0.0,0.0,18,0,,0,0,58.0,55.0,0,5.6,113,19.4395,-99.2033
+Lomas de Zaragoza,Iztapalapa,Iztapalapa,3,0,0.12,609,161,0.8,0.0,0.0,23,0,,0,0,66.0,60.2,2,5.5,114,19.3718,-99.08045
+Copilco Universidad – Barrio la Otra Banda,Coyoacán,"Coyoacán, Álvaro Obregón",3,0,0.12,336,135,1.7,0.0,0.0,13,1,Ciudad Universitaria - Estadio C.U. (Trolebús),0,6,65.3,60.4,0,5.0,115,19.33825,-99.19085
+Nueva Vallejo,Gustavo A. Madero,"Gustavo A. Madero, Azcapotzalco",3,0,0.12,142,43,0.9,0.0,0.0,5,1,Poniente 134 (Metrobús),0,1,61.1,59.7,1,4.1,116,19.4955,-99.15483

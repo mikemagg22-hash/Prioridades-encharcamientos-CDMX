@@ -10,7 +10,7 @@ const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&a
 const $ = id => document.getElementById(id);
 const getJSON = u => fetch(u).then(r => { if (!r.ok) throw new Error(u); return r.json(); });
 
-let CEL = [], RES = null, ALC = '', CAPA = {}, LLUVIA = null, DIA = 0, VISTA = 'resumen';
+let CEL = [], ZON = [], AV = [], RES = null, ALC = '', CAPA = {}, LLUVIA = null, DIA = 0, VISTA = 'resumen';
 
 // ---------- Mapa ----------
 const map = L.map('mapa', { preferCanvas: true, zoomControl: true }).setView([19.39, -99.13], 11);
@@ -53,6 +53,8 @@ function leyenda() {
 function pintarLeyenda() {
   const d = $('leyenda'); if (!d) return;
   let h = '<b>Susceptibilidad</b>' + [5, 4, 3].map(k => '<i style="background:' + CL[k][1] + '"></i>' + CL[k][0]).join('<br>');
+  if (map.hasLayer(CAPA.zon)) h += '<br><i style="background:none;border:2px solid #c2410c"></i>Zona crítica';
+  if (map.hasLayer(CAPA.av)) h += '<br><i style="background:#b4123a;height:4px"></i>Avenida en Muy alta<br><i style="background:#e8590c;height:4px"></i>Avenida en Alta';
   if (VISTA === 'lluvia') h += '<br><b style="margin-top:6px">Vigilancia</b>' + NIVEL.slice(1).map(n => '<i style="background:' + n[1] + '"></i>' + n[0]).join('<br>');
   if (map.hasLayer(CAPA.est)) h += '<br><b style="margin-top:6px">Estaciones</b>' + Object.keys(SIS_COL).map(k => '<i style="background:' + SIS_COL[k] + ';border-radius:50%"></i>' + k).join('<br>');
   d.innerHTML = h;
@@ -60,16 +62,24 @@ function pintarLeyenda() {
 
 // ---------- Datos ----------
 Promise.all([getJSON('data/celdas_prioridad.geojson'), getJSON('data/resumen.json'), getJSON('data/alcaldias.geojson'),
-  getJSON('data/estaciones.geojson'), getJSON('data/desniveles.geojson'), getJSON('data/centros.json')])
-.then(([cel, res, alc, est, des, centros]) => {
-  CEL = cel.features; RES = res;
+  getJSON('data/estaciones.geojson'), getJSON('data/desniveles.geojson'), getJSON('data/centros.json'),
+  getJSON('data/zonas_criticas.geojson'), getJSON('data/avenidas.json'), getJSON('data/avenidas_criticas.geojson')])
+.then(([cel, res, alc, est, des, centros, zon, av, avg]) => {
+  CEL = cel.features; RES = res; ZON = zon.features; AV = av;
   CAPA.cel = L.geoJSON(cel, { style: estiloCelda, onEachFeature: (f, l) => l.bindPopup(() => popupCelda(f.properties), { maxWidth: 320 }) }).addTo(map);
   CAPA.alc = L.geoJSON(alc, { style: f => ({ color: '#14202b', weight: ALC === f.properties.nombre ? 3 : 1, opacity: ALC && ALC !== f.properties.nombre ? 0.35 : 0.8, fill: false, dashArray: ALC === f.properties.nombre ? null : '4 3' }), interactive: false }).addTo(map);
   CAPA.des = L.geoJSON(des, { style: { color: '#c2410c', weight: 4, opacity: 0.9 } });
   CAPA.est = L.geoJSON(est, { pointToLayer: (f, ll) => L.circleMarker(ll, { radius: 4, color: '#fff', weight: 1, fillColor: SIS_COL[f.properties.sistema] || '#333', fillOpacity: 1 }),
     onEachFeature: (f, l) => l.bindPopup('<b>' + esc(f.properties.stop_name) + '</b><br>' + esc(f.properties.sistema) + ' · línea ' + esc(f.properties.linea) + '<br>' + (f.properties.clase ? 'Celda de susceptibilidad ' + ['', 'Muy baja', 'Baja', 'Media', 'Alta', 'Muy alta'][f.properties.clase] + ' (' + f.properties.indice + ')' : 'Fuera de la zona urbana analizada')) });
+  CAPA.zon = L.geoJSON(zon, { style: estiloZona, onEachFeature: (f, l) => l.bindPopup(() => popupZona(f.properties), { maxWidth: 330 }) }).addTo(map);
+  CAPA.zonEtq = L.layerGroup(zon.features.map(f => L.marker([f.properties.lat, f.properties.lon], { icon: L.divIcon({ className: 'etq-zona', html: '<span>' + f.properties.id + '</span>', iconSize: [22, 22] }), keyboard: false })
+    .on('click', () => irAZona(f.properties)))).addTo(map);
+  CAPA.av = L.geoJSON(avg, { style: f => ({ color: f.properties.clase === 'Muy alta' ? '#b4123a' : '#e8590c', weight: 5, opacity: 0.9, lineCap: 'round' }),
+    onEachFeature: (f, l) => l.bindPopup(() => popupAv(AV.find(a => a.id === f.properties.id_via))) });
+  CAPA.zonBounds = {}; CAPA.zon.eachLayer(l => CAPA.zonBounds[l.feature.properties.id] = l.getBounds());
+  CAPA.avCapas = {}; CAPA.av.eachLayer(l => (CAPA.avCapas[l.feature.properties.id_via] = CAPA.avCapas[l.feature.properties.id_via] || []).push(l));
   CAPA.vig = L.geoJSON(null, { style: f => ({ stroke: true, color: f.properties._col, weight: 1, fillColor: f.properties._col, fillOpacity: 0.75 }), onEachFeature: (f, l) => l.bindPopup(() => popupCelda(f.properties), { maxWidth: 320 }) });
-  L.control.layers(bases, { 'Celdas de susceptibilidad': CAPA.cel, 'Límites de alcaldía': CAPA.alc, 'Estaciones de transporte': CAPA.est, 'Pasos a desnivel': CAPA.des }, { collapsed: true }).addTo(map);
+  L.control.layers(bases, { 'Celdas de susceptibilidad': CAPA.cel, 'Zonas críticas': CAPA.zon, 'Número de zona': CAPA.zonEtq, 'Avenidas a vigilar': CAPA.av, 'Límites de alcaldía': CAPA.alc, 'Estaciones de transporte': CAPA.est, 'Pasos a desnivel': CAPA.des }, { collapsed: true }).addTo(map);
   map.on('overlayadd overlayremove', pintarLeyenda);
   leyenda();
   CAPA.alcBounds = {}; CAPA.alc.eachLayer(l => CAPA.alcBounds[l.feature.properties.nombre] = l.getBounds());
@@ -87,7 +97,9 @@ function enAmbito(p) { return !ALC || p.a === ALC; }
 function pintarTodo() {
   if (!RES) return;
   CAPA.cel.setStyle(estiloCelda); CAPA.alc.setStyle(CAPA.alc.options.style);
-  pintarResumen(); pintarLista();
+  pintarResumen(); pintarLista(); pintarZonas(); pintarAvenidas();
+  CAPA.zon.setStyle(estiloZona);
+  CAPA.zonEtq.eachLayer(m => { const z = ZON.find(f => f.properties.lat === m.getLatLng().lat && f.properties.lon === m.getLatLng().lng); m.setOpacity(!ALC || (z && z.properties.alcaldia === ALC) ? 1 : 0.25); });
   if (VISTA === 'lluvia') pintarLluvia();
   const lf = $('lnkFicha'); lf.href = 'ficha.html' + (ALC ? '?a=' + encodeURIComponent(ALC) : ''); lf.textContent = 'Abrir ficha de ' + (ALC || 'Toda la ciudad');
 }
@@ -107,7 +119,9 @@ function pintarResumen() {
     ['', fmt(r.mer_alta), 'mercados públicos (est.)'],
     ['', fmt(r.est_alta), 'estaciones de Metro, Metrobús y otros'],
     ['', fmt(r.des_alta), 'pasos a desnivel'],
-    ['', fmt(r.dis_alta), 'personas con discapacidad (est.)']
+    ['', fmt(r.dis_alta), 'personas con discapacidad (est.)'],
+    ['', fmt(ALC ? r.zonas : RES.ciudad.zonas), 'zonas críticas'],
+    ['', fmt(ALC ? r.avenidas : RES.ciudad.avenidas), 'avenidas y ejes con tramos expuestos']
   ];
   $('cifras').innerHTML = c.map(x => '<div class="cifra ' + x[0] + '"><b>' + x[1] + '</b><span>' + esc(x[2]) + '</span></div>').join('');
   const arr = Object.entries(RES.alcaldias).sort((a, b) => b[1].km2_alta - a[1].km2_alta);
@@ -162,11 +176,11 @@ function cargarLluvia() {
   if (LLUVIA) return Promise.resolve(LLUVIA);
   const c = window.CENTROS;
   const u = 'https://api.open-meteo.com/v1/forecast?latitude=' + c.map(x => x.lat).join(',') + '&longitude=' + c.map(x => x.lon).join(',') +
-    '&daily=precipitation_sum,precipitation_probability_max&timezone=America%2FMexico_City&forecast_days=3';
+    '&daily=precipitation_sum,precipitation_probability_max&hourly=precipitation&timezone=America%2FMexico_City&forecast_days=3';
   return getJSON(u).then(j => {
     const arr = Array.isArray(j) ? j : [j];
     LLUVIA = { fechas: arr[0].daily.time, alc: {} };
-    c.forEach((x, i) => LLUVIA.alc[x.a] = { mm: arr[i].daily.precipitation_sum, prob: arr[i].daily.precipitation_probability_max });
+    c.forEach((x, i) => LLUVIA.alc[x.a] = { mm: arr[i].daily.precipitation_sum, prob: arr[i].daily.precipitation_probability_max, h: (arr[i].hourly && arr[i].hourly.precipitation) || [] });
     return LLUVIA;
   });
 }
@@ -191,6 +205,7 @@ function pintarLluvia() {
     const max = Math.max(40, ...lista.map(x => x[1]));
     $('tablaLluvia').innerHTML = lista.map(([a, mm, pr]) => { const nv = nivelDe(mm);
       return '<div class="fila" data-a="' + esc(a) + '"><span class="nom">' + esc(a) + '</span><span class="riel"><i style="width:' + (100 * mm / max) + '%;background:' + (nv ? NIVEL[nv][1] : '#c9d1d7') + '"></i></span><span class="val">' + fmt1(mm) + ' mm' + (pr != null ? '<span class="sub">' + pr + ' % prob.</span>' : '') + '</span></div>'; }).join('');
+    pintarHoras(lista.map(x => x[0]), sim);
   };
   if (sim) { seguir(); return; }
   if (!window.CENTROS) return;
@@ -204,6 +219,104 @@ $('segDia').addEventListener('click', e => { const b = e.target.closest('button'
 $('chkSim').addEventListener('change', pintarLluvia);
 $('mmSim').addEventListener('input', pintarLluvia);
 $('tablaLluvia').addEventListener('click', e => { const f = e.target.closest('.fila'); if (f) cambiarAmbito(f.dataset.a); });
+
+function pintarHoras(alcs, sim) {
+  const box = $('horas');
+  if (sim || !LLUVIA) { box.innerHTML = '<p class="nota">' + (sim ? 'En simulación no hay pronóstico por hora.' : 'Sin pronóstico disponible.') + '</p>'; return; }
+  const col = mm => mm <= 0 ? '#eef1f3' : mm < 1 ? '#cfe3f3' : mm < 3 ? '#8fbfe6' : mm < 6 ? '#f6c343' : mm < 10 ? '#f08a24' : '#d7301f';
+  let h = '<table class="horas"><thead><tr><th></th>' + Array.from({ length: 24 }, (_, i) => '<th>' + (i % 3 === 0 ? i : '') + '</th>').join('') + '<th>Pico</th></tr></thead><tbody>';
+  alcs.forEach(a => {
+    const v = (LLUVIA.alc[a].h || []).slice(DIA * 24, DIA * 24 + 24);
+    const max = Math.max(0, ...v), ip = v.indexOf(max);
+    h += '<tr><td class="a">' + esc(a) + '</td>' + v.map((x, i) => '<td class="h" title="' + i + ':00 · ' + fmt1(x) + ' mm" style="background:' + col(x) + (i === ip && max > 0 ? ';outline:2px solid #14202b' : '') + '"></td>').join('') +
+      '<td class="a" style="padding-left:6px">' + (max > 0 ? ip + ':00 · ' + fmt1(max) + ' mm' : '—') + '</td></tr>';
+  });
+  box.innerHTML = h + '</tbody></table>';
+}
+
+// ---------- Zonas críticas ----------
+function estiloZona(f) { const fuera = ALC && f.properties.alcaldia !== ALC; return { color: '#c2410c', weight: fuera ? 1 : 2, opacity: fuera ? 0.35 : 0.95, fill: true, fillOpacity: 0, dashArray: null }; }
+function textoExpuesto(p) {
+  return [p.est ? p.est + ' estaciones' : '', p.des ? p.des + ' desniveles' : '', p.esc >= 1 ? fmt(p.esc) + ' escuelas' : '', p.hos >= 0.5 ? fmt1(p.hos) + ' hospitales' : ''].filter(Boolean).join(' · ') || '—';
+}
+function popupZona(p) {
+  const avs = AV.filter(a => a.zonas.includes(p.id)).slice(0, 5).map(a => esc(a.via));
+  return '<div class="ficha-pop"><h3><span class="zona-num">' + p.id + '</span> ' + esc(p.nombre) + '</h3>' +
+    'Prioridad <b>' + p.puntaje + '</b> / 100 · ' + p.celdas + ' celdas (' + fmt1(p.km2) + ' km²), ' + p.muy_alta + ' Muy alta' +
+    '<table><tr><td>Alcaldía</td><td>' + esc(p.alcaldias) + '</td></tr>' +
+    '<tr><td>Personas (est.)</td><td>' + fmt(p.pob) + ' · ' + fmt(p.viv) + ' viviendas</td></tr>' +
+    '<tr><td>Reportes 2016–18</td><td>' + p.rep + '</td></tr>' +
+    '<tr><td>Índice</td><td>máx. ' + p.idx_max + ' · medio ' + p.idx_med + '</td></tr>' +
+    '<tr><td>Expuesto</td><td>' + textoExpuesto(p) + '</td></tr>' +
+    (p.est_nom ? '<tr><td>Estaciones</td><td>' + esc(p.est_nom) + '</td></tr>' : '') +
+    (avs.length ? '<tr><td>Vialidades</td><td>' + avs.join('<br>') + '</td></tr>' : '') +
+    '<tr><td>Ubicación</td><td><a href="https://www.google.com/maps?q=' + p.lat + ',' + p.lon + '" target="_blank" rel="noopener">Abrir en Google Maps</a></td></tr></table></div>';
+}
+let LZ = [];
+function pintarZonas() {
+  const orden = $('selOrdenZ').value;
+  LZ = ZON.map(f => f.properties).filter(p => !ALC || p.alcaldias.split(', ').includes(ALC)).sort((a, b) => b[orden] - a[orden] || b.puntaje - a.puntaje);
+  const t = LZ.reduce((a, p) => { a.pob += p.pob; a.km += p.km2; a.est += p.est; a.rep += p.rep; return a; }, { pob: 0, km: 0, est: 0, rep: 0 });
+  $('cifrasZonas').innerHTML = [['fuerte', fmt(LZ.length), 'zonas críticas'], ['', fmt1(t.km) + ' km²', 'de superficie'], ['', fmt(t.pob), 'personas (est.)'], ['', fmt(t.rep), 'reportes 2016–18']]
+    .map(x => '<div class="cifra ' + x[0] + '"><b>' + x[1] + '</b><span>' + x[2] + '</span></div>').join('');
+  $('tablaZ').querySelector('tbody').innerHTML = LZ.map((p, i) => '<tr data-i="' + i + '"><td data-l="#"><span class="zona-num">' + p.id + '</span></td><td data-l="Zona">' + esc(p.nombre) + '<span class="sub">' + esc(p.alcaldias) + '</span></td>' +
+    '<td data-l="Área" class="num">' + fmt1(p.km2) + ' km²<span class="sub">' + p.celdas + ' celdas</span></td><td data-l="Personas" class="num">' + fmt(p.pob) + '</td><td data-l="Expuesto">' + textoExpuesto(p) + '</td>' +
+    '<td data-l="Reportes" class="num">' + p.rep + '</td><td data-l="Prioridad" class="num"><b>' + p.puntaje + '</b></td></tr>').join('') || '<tr><td colspan="7">No hay zonas críticas en este ámbito.</td></tr>';
+}
+function irAZona(p) {
+  const b = CAPA.zonBounds[p.id]; if (!b) return;
+  map.flyToBounds(b, { padding: [30, 30], maxZoom: 16, duration: 0.8 });
+  map.once('moveend', () => L.popup({ maxWidth: 330 }).setLatLng([p.lat, p.lon]).setContent(popupZona(p)).openOn(map));
+  if (window.innerWidth <= 900) $('mapa').scrollIntoView({ behavior: 'smooth' });
+}
+$('selOrdenZ').addEventListener('change', pintarZonas);
+$('tablaZ').addEventListener('click', e => { const tr = e.target.closest('tr[data-i]'); if (!tr) return; document.querySelectorAll('#tablaZ tr.sel').forEach(x => x.classList.remove('sel')); tr.classList.add('sel'); irAZona(LZ[+tr.dataset.i]); });
+
+// ---------- Avenidas a vigilar ----------
+function popupAv(a) {
+  if (!a) return '';
+  return '<div class="ficha-pop"><h3>' + esc(a.via) + '</h3><table>' +
+    '<tr><td>Km en Muy alta</td><td>' + fmt1(a.km_muy_alta) + '</td></tr><tr><td>Km en Alta o más</td><td>' + fmt1(a.km) + '</td></tr>' +
+    '<tr><td>Km deprimidos</td><td>' + fmt1(a.km_deprimido) + '</td></tr><tr><td>Pasos a desnivel</td><td>' + a.desniveles + '</td></tr>' +
+    '<tr><td>Alcaldías</td><td>' + esc(a.alcaldias) + '</td></tr>' +
+    (a.zonas.length ? '<tr><td>Zonas críticas</td><td>' + a.zonas.map(z => '<span class="zona-num">' + z + '</span>').join(' ') + '</td></tr>' : '') + '</table></div>';
+}
+let LA = [];
+function pintarAvenidas() {
+  const orden = $('selOrdenA').value, q = norm($('buscaAv').value);
+  LA = AV.filter(a => (!ALC || a.alcaldias.split(', ').includes(ALC)) && (!q || norm(a.via).includes(q))).sort((a, b) => b[orden] - a[orden] || b.km - a.km);
+  const t = LA.reduce((s, a) => { s.km += a.km; s.mu += a.km_muy_alta; s.d += a.desniveles; return s; }, { km: 0, mu: 0, d: 0 });
+  $('cifrasAv').innerHTML = [['fuerte', fmt(LA.length), 'vialidades'], ['', fmt(t.mu) + ' km', 'en Muy alta'], ['', fmt(t.km) + ' km', 'en Alta o Muy alta'], ['', fmt(t.d), 'pasos a desnivel en esos tramos']]
+    .map(x => '<div class="cifra ' + x[0] + '"><b>' + x[1] + '</b><span>' + x[2] + '</span></div>').join('');
+  $('tablaA').querySelector('tbody').innerHTML = LA.slice(0, 150).map((a, i) => '<tr data-i="' + i + '"><td data-l="#" class="num">' + (i + 1) + '</td><td data-l="Vialidad">' + esc(a.via) + '<span class="sub">' + esc(a.alcaldias) + '</span></td>' +
+    '<td data-l="Km Muy alta" class="num"><b>' + fmt1(a.km_muy_alta) + '</b></td><td data-l="Km Alta o más" class="num">' + fmt1(a.km) + '</td><td data-l="Desniveles" class="num">' + a.desniveles + '</td>' +
+    '<td data-l="Zonas">' + (a.zonas.slice(0, 6).map(z => '<span class="zona-num">' + z + '</span>').join(' ') + (a.zonas.length > 6 ? ' …' : '') || '—') + '</td></tr>').join('') || '<tr><td colspan="6">Sin resultados.</td></tr>';
+}
+function norm(t) { return String(t || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim(); }
+function irAAvenida(a) {
+  const ls = CAPA.avCapas[a.id]; if (!ls) return;
+  CAPA.av.addTo(map); pintarLeyenda();
+  CAPA.av.setStyle(f => ({ color: f.properties.clase === 'Muy alta' ? '#b4123a' : '#e8590c', weight: f.properties.id_via === a.id ? 8 : 3, opacity: f.properties.id_via === a.id ? 1 : 0.35, lineCap: 'round' }));
+  const b = L.featureGroup(ls).getBounds();
+  map.flyToBounds(b, { padding: [30, 30], maxZoom: 16, duration: 0.8 });
+  map.once('moveend', () => L.popup().setLatLng(b.getCenter()).setContent(popupAv(a)).openOn(map));
+  if (window.innerWidth <= 900) $('mapa').scrollIntoView({ behavior: 'smooth' });
+}
+['selOrdenA', 'buscaAv'].forEach(id => $(id).addEventListener('input', pintarAvenidas));
+$('tablaA').addEventListener('click', e => { const tr = e.target.closest('tr[data-i]'); if (!tr) return; document.querySelectorAll('#tablaA tr.sel').forEach(x => x.classList.remove('sel')); tr.classList.add('sel'); irAAvenida(LA[+tr.dataset.i]); });
+
+function descargarCSV(nombre, cab, filas) {
+  const q = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
+  const blob = new Blob(['﻿' + cab.join(',') + '\n' + filas.map(f => f.map(q).join(',')).join('\n')], { type: 'text/csv;charset=utf-8' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = nombre; document.body.appendChild(a); a.click(); a.remove();
+}
+const sufijo = () => (ALC || 'CDMX').replace(/[^\wáéíóúñÁÉÍÓÚÑ]+/g, '_');
+$('btnCsvZ').addEventListener('click', () => descargarCSV('zonas_criticas_' + sufijo() + '.csv',
+  ['zona', 'nombre', 'alcaldias', 'prioridad', 'celdas', 'km2', 'muy_alta', 'personas_est', 'viviendas_est', 'escuelas_est', 'hospitales_est', 'estaciones', 'desniveles', 'reportes', 'indice_max', 'lat', 'lon'],
+  LZ.map(p => [p.id, p.nombre, p.alcaldias, p.puntaje, p.celdas, p.km2, p.muy_alta, p.pob, p.viv, p.esc, p.hos, p.est_nom || p.est, p.des, p.rep, p.idx_max, p.lat, p.lon])));
+$('btnCsvA').addEventListener('click', () => descargarCSV('avenidas_a_vigilar_' + sufijo() + '.csv',
+  ['vialidad', 'km_muy_alta', 'km_alta_o_mas', 'km_deprimido', 'desniveles', 'zonas', 'alcaldias'],
+  LA.map(a => [a.via, a.km_muy_alta, a.km, a.km_deprimido, a.desniveles, a.zonas.join(' '), a.alcaldias])));
 
 // ---------- Campos de las descargas ----------
 function pintarCampos() {
@@ -222,11 +335,13 @@ function mostrarVista(v) {
   document.querySelectorAll('.vista').forEach(s => s.classList.toggle('activa', s.id === 'v-' + v));
   if (!CAPA.vig) return;
   if (v === 'lluvia') { CAPA.vig.addTo(map); pintarLluvia(); } else map.removeLayer(CAPA.vig);
+  if (v === 'avenidas') CAPA.av.addTo(map);
+  else CAPA.av.setStyle(f => ({ color: f.properties.clase === 'Muy alta' ? '#b4123a' : '#e8590c', weight: 5, opacity: 0.9, lineCap: 'round' }));
   CAPA.cel.setStyle(estiloCelda);
   pintarLeyenda();
 }
 document.getElementById('pestanas').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; mostrarVista(b.dataset.p); escribirHash(); });
 function escribirHash() { const h = VISTA === 'resumen' ? '' : VISTA; try { history.replaceState(null, '', h ? '#' + h : location.pathname + location.search); } catch (e) {} }
-function desdeHash() { const h = location.hash.slice(1); if (['lista', 'lluvia', 'descargas'].includes(h)) mostrarVista(h); }
+function desdeHash() { const h = location.hash.slice(1); if (['zonas', 'avenidas', 'lista', 'lluvia', 'descargas'].includes(h)) mostrarVista(h); }
 window.addEventListener('hashchange', desdeHash);
 }
