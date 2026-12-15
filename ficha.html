@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ficha de prioridades · encharcamientos CDMX</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+@page { size: letter; margin: 12mm; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 11.5px/1.4 Inter, system-ui, sans-serif; color: #14202b; background: #e9edf0; }
+.hoja { width: 216mm; min-height: 279mm; margin: 16px auto; background: #fff; padding: 12mm; box-shadow: 0 2px 12px rgba(0,0,0,.15); }
+.barra { display: flex; gap: 8px; justify-content: center; margin-top: 14px; flex-wrap: wrap; }
+.barra button, .barra select { font: 14px Inter, sans-serif; padding: 9px 14px; border-radius: 6px; border: 1px solid #14202b; background: #fff; min-height: 40px; cursor: pointer; }
+.barra button.p { background: #14202b; color: #fff; }
+header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2px solid #14202b; padding-bottom: 6px; }
+header h1 { font-size: 22px; margin: 0; line-height: 1.1; }
+header p { margin: 2px 0 0; color: #56636f; }
+header img { height: 34px; }
+.arriba { display: grid; grid-template-columns: 1.15fr 1fr; gap: 10px; margin-top: 10px; }
+svg { width: 100%; height: auto; border: 1px solid #dfe4e8; border-radius: 4px; background: #fafbfc; }
+.cifras { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; align-content: start; }
+.cifra { background: #f3f5f7; border-radius: 5px; padding: 6px 8px; }
+.cifra b { display: block; font-size: 17px; }
+.cifra span { color: #56636f; font-size: 10.5px; }
+.cifra.f { background: #14202b; color: #fff; } .cifra.f span { color: #c9d3dc; }
+.ley { font-size: 10px; color: #56636f; margin-top: 4px; } .ley i { display: inline-block; width: 9px; height: 9px; margin: 0 3px 0 8px; vertical-align: -1px; }
+h2 { font-size: 13px; margin: 12px 0 4px; }
+table { width: 100%; border-collapse: collapse; font-size: 10.5px; }
+th { text-align: left; color: #56636f; border-bottom: 1px solid #14202b; padding: 3px 4px; }
+td { border-bottom: 1px solid #e3e7ea; padding: 3px 4px; }
+td.n { text-align: right; font-variant-numeric: tabular-nums; }
+.nota { font-size: 9.5px; color: #56636f; margin-top: 8px; }
+@media print { body { background: #fff; } .hoja { margin: 0; box-shadow: none; width: auto; min-height: 0; padding: 0; } .barra { display: none; } }
+@media screen and (max-width: 860px) { .hoja { width: auto; margin: 8px; padding: 14px; } .arriba { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="barra"><select id="sel" aria-label="Ámbito"><option value="">Toda la ciudad</option></select><button class="p" id="imp">Imprimir o guardar PDF</button></div>
+<div class="hoja">
+  <header><div><h1 id="tit">Prioridades ante encharcamientos</h1><p id="sub">Ciudad de México</p></div><img src="assets/logo_magg.png" alt="MÁGG"></header>
+  <div class="arriba">
+    <div><svg id="svg" viewBox="0 0 600 520" role="img" aria-label="Mapa de celdas de susceptibilidad"></svg>
+      <div class="ley">Susceptibilidad<i style="background:#253494"></i>Muy alta<i style="background:#2c7fb8"></i>Alta<i style="background:#41b6c4"></i>Media<i style="background:#e2571e;border-radius:50%"></i>prioridades 1–15</div></div>
+    <div class="cifras" id="cifras"></div>
+  </div>
+  <h2>Las 15 celdas a revisar primero (por impacto: índice × personas expuestas)</h2>
+  <table><thead><tr><th>#</th><th>Colonia de referencia</th><th id="thAlc">Alcaldía</th><th>AGEB</th><th class="n">Índice</th><th class="n">Personas</th><th class="n">Reportes</th><th>Expuesto</th><th>Coordenadas</th></tr></thead><tbody id="tb"></tbody></table>
+  <p class="nota"><b>Cómo leerla.</b> Cada celda mide 200 × 200 m. El índice (0–100) ordena las celdas de menor a mayor susceptibilidad a encharcarse según un modelo de inteligencia artificial (Random Forest, 16 variables de relieve, agua, suelo y ciudad, validación espacial AUC 0.74); no es una probabilidad. Alta y Muy alta son el 10 % del área urbana más susceptible. Población, viviendas y escuelas se estiman con los indicadores por AGEB del Atlas de Riesgos repartidos por área. La colonia es la del reporte histórico más cercano (máx. 800 m). El modelo no incluye el estado de coladeras ni la basura: con esos datos la lista mejoraría.</p>
+  <p class="nota" id="pie">Fuente: «¿Dónde se encharca la CDMX?», M. Á. González García, IPN ESIA Ticomán, 2026.</p>
+</div>
+<script>
+{
+const fmt = n => Math.round(n).toLocaleString('es-MX');
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const COL = { 3: '#41b6c4', 4: '#2c7fb8', 5: '#253494' };
+const A = new URLSearchParams(location.search).get('a') || '';
+const J = u => fetch(u).then(r => r.json());
+Promise.all([J('data/celdas_prioridad.geojson'), J('data/resumen.json'), J('data/alcaldias.geojson')]).then(([cel, res, alc]) => {
+  const sel = document.getElementById('sel');
+  Object.keys(res.alcaldias).sort((a, b) => a.localeCompare(b, 'es')).forEach(a => { const o = document.createElement('option'); o.value = a; o.textContent = a; sel.appendChild(o); });
+  sel.value = A;
+  sel.onchange = () => location.search = sel.value ? '?a=' + encodeURIComponent(sel.value) : '';
+  document.getElementById('imp').onclick = () => window.print();
+  const r = A ? res.alcaldias[A] : res.ciudad;
+  if (!r) return;
+  document.title = 'Ficha · ' + (A || 'Ciudad de México') + ' · encharcamientos';
+  document.getElementById('tit').textContent = A || 'Ciudad de México';
+  document.getElementById('sub').textContent = 'Prioridades de mantenimiento y vigilancia ante encharcamientos · ficha del ' + new Date().toLocaleDateString('es-MX', { day: 'numeric', month: 'long', year: 'numeric' });
+  if (A) { document.getElementById('thAlc').remove(); }
+  const pct = r.rep_total ? Math.round(100 * r.rep_alta / r.rep_total) : 0;
+  document.getElementById('cifras').innerHTML = [['f', (Math.round(r.km2_alta * 10) / 10).toLocaleString('es-MX') + ' km²', 'de susceptibilidad Alta o Muy alta (' + fmt(r.celdas_alta) + ' celdas)'], ['f', fmt(r.pob_alta), 'personas viven ahí (est.)'],
+    ['', pct + ' %', 'de los reportes 2016–18 cayeron ahí'], ['', fmt(r.viv_alta), 'viviendas (est.)'], ['', fmt(r.esc_alta), 'escuelas (est.)'], ['', fmt(r.hos_alta), 'hospitales (est.)'],
+    ['', fmt(r.est_alta), 'estaciones de transporte'], ['', fmt(r.des_alta), 'pasos a desnivel'], ['', fmt(r.mer_alta), 'mercados (est.)'], ['', fmt(r.vul_alta), 'celdas con vulnerabilidad social alta']]
+    .map(x => '<div class="cifra ' + x[0] + '"><b>' + x[1] + '</b><span>' + x[2] + '</span></div>').join('');
+  const cs = cel.features.filter(f => !A || f.properties.a === A);
+  const top = cs.filter(f => f.properties.c >= 4).sort((a, b) => b.properties.imp - a.properties.imp || b.properties.p - a.properties.p).slice(0, 15).map(f => f.properties);
+  // Mapa en SVG: proyección equirectangular con corrección por latitud
+  const al = alc.features.filter(f => !A || f.properties.nombre === A);
+  let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+  const recorre = (g, fn) => { const c = g.type === 'Polygon' ? [g.coordinates] : g.coordinates; c.forEach(p => p.forEach(ring => ring.forEach(fn))); };
+  al.forEach(f => recorre(f.geometry, ([x, y]) => { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }));
+  const k = Math.cos((y0 + y1) / 2 * Math.PI / 180), W = 600, H = 520, m = 12;
+  const s = Math.min((W - 2 * m) / ((x1 - x0) * k), (H - 2 * m) / (y1 - y0));
+  const ox = (W - (x1 - x0) * k * s) / 2, oy = (H - (y1 - y0) * s) / 2;
+  const P = ([x, y]) => ((x - x0) * k * s + ox).toFixed(1) + ',' + ((y1 - y) * s + oy).toFixed(1);
+  const path = g => { const c = g.type === 'Polygon' ? [g.coordinates] : g.coordinates; return c.map(p => p.map(r => 'M' + r.map(P).join('L') + 'Z').join('')).join(''); };
+  let svg = '';
+  const todos = A ? alc.features : al;
+  todos.forEach(f => { if (A && f.properties.nombre !== A) svg += '<path d="' + path(f.geometry) + '" fill="#eef1f3" stroke="#c9d1d7" stroke-width=".6"/>'; });
+  al.forEach(f => svg += '<path d="' + path(f.geometry) + '" fill="#fff" stroke="none"/>');
+  [3, 4, 5].forEach(c => { const d = cs.filter(f => f.properties.c === c).map(f => path(f.geometry)).join(''); svg += '<path d="' + d + '" fill="' + COL[c] + '" fill-opacity="' + (c === 3 ? .5 : .9) + '"/>'; });
+  al.forEach(f => svg += '<path d="' + path(f.geometry) + '" fill="none" stroke="#14202b" stroke-width="' + (A ? 1.4 : .6) + '"/>');
+  top.forEach((p, i) => { const [x, y] = P([p.lon, p.lat]).split(',').map(Number); svg += '<circle cx="' + x + '" cy="' + y + '" r="7" fill="#e2571e" stroke="#fff" stroke-width="1"/><text x="' + x + '" y="' + (y + 3) + '" font-size="8" font-weight="700" fill="#fff" text-anchor="middle">' + (i + 1) + '</text>'; });
+  const svgEl = document.getElementById('svg');
+  svgEl.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+  svgEl.innerHTML = '<defs><clipPath id="cp"><rect width="' + W + '" height="' + H + '"/></clipPath></defs><g clip-path="url(#cp)">' + svg + '</g>';
+  document.getElementById('tb').innerHTML = top.map((p, i) => {
+    const e = [p.est ? p.est + ' est.' : '', p.des ? p.des + ' desn.' : '', p.esc >= .5 ? (Math.round(p.esc * 10) / 10) + ' esc.' : ''].filter(Boolean).join(' · ') || '—';
+    return '<tr><td>' + (i + 1) + '</td><td>' + (esc(p.col) || '—') + '</td>' + (A ? '' : '<td>' + esc(p.a) + '</td>') + '<td>' + esc(p.CVEGEO) + '</td><td class="n">' + p.p + '</td><td class="n">' + fmt(p.pob) + '</td><td class="n">' + p.n + '</td><td>' + e + '</td><td>' + p.lat + ', ' + p.lon + '</td></tr>';
+  }).join('');
+});
+}
+</script>
+</body>
+</html>
