@@ -41,12 +41,14 @@ td.n { text-align: right; font-variant-numeric: tabular-nums; }
   <header><div><h1 id="tit">Prioridades ante encharcamientos</h1><p id="sub">Ciudad de México</p></div><img src="assets/logo_magg.png" alt="MÁGG"></header>
   <div class="arriba">
     <div><svg id="svg" viewBox="0 0 600 520" role="img" aria-label="Mapa de celdas de susceptibilidad"></svg>
-      <div class="ley">Susceptibilidad<i style="background:#253494"></i>Muy alta<i style="background:#2c7fb8"></i>Alta<i style="background:#41b6c4"></i>Media<i style="background:#e2571e;border-radius:50%"></i>prioridades 1–15</div></div>
+      <div class="ley">Susceptibilidad<i style="background:#253494"></i>Muy alta<i style="background:#2c7fb8"></i>Alta<i style="background:#41b6c4"></i>Media<i style="background:#c2410c;border-radius:50%"></i>zona crítica (número)</div></div>
     <div class="cifras" id="cifras"></div>
   </div>
-  <h2>Las 15 celdas a revisar primero (por impacto: índice × personas expuestas)</h2>
-  <table><thead><tr><th>#</th><th>Colonia de referencia</th><th id="thAlc">Alcaldía</th><th>AGEB</th><th class="n">Índice</th><th class="n">Personas</th><th class="n">Reportes</th><th>Expuesto</th><th>Coordenadas</th></tr></thead><tbody id="tb"></tbody></table>
-  <p class="nota"><b>Cómo leerla.</b> Cada celda mide 200 × 200 m. El índice (0–100) ordena las celdas de menor a mayor susceptibilidad a encharcarse según un modelo de inteligencia artificial (Random Forest, 16 variables de relieve, agua, suelo y ciudad, validación espacial AUC 0.74); no es una probabilidad. Alta y Muy alta son el 10 % del área urbana más susceptible. Población, viviendas y escuelas se estiman con los indicadores por AGEB del Atlas de Riesgos repartidos por área. La colonia es la del reporte histórico más cercano (máx. 800 m). El modelo no incluye el estado de coladeras ni la basura: con esos datos la lista mejoraría.</p>
+  <h2>Zonas críticas a atender primero</h2>
+  <table><thead><tr><th>Zona</th><th>Colonias de referencia</th><th id="thAlc">Alcaldía</th><th class="n">km²</th><th class="n">Personas</th><th class="n">Reportes</th><th>Expuesto</th><th class="n">Prioridad</th></tr></thead><tbody id="tb"></tbody></table>
+  <h2>Avenidas a vigilar cuando llueve fuerte</h2>
+  <table><thead><tr><th>Vialidad</th><th class="n">Km en Muy alta</th><th class="n">Km en Alta o más</th><th class="n">Desniveles</th><th>Zonas críticas</th></tr></thead><tbody id="tbA"></tbody></table>
+  <p class="nota"><b>Cómo leerla.</b> Zona crítica: celdas de 200 m de susceptibilidad Alta o Muy alta que se tocan (hasta ~1 km²); su prioridad (0–100) suma índice × personas. El índice viene de un modelo de IA (Random Forest, 16 variables, validación espacial AUC 0.74) y ordena celdas; no es una probabilidad. Personas y escuelas: estimación con los indicadores por AGEB del Atlas de Riesgos. Vialidades: RNC 2025 (INEGI); los km cuentan cada sentido. El modelo no incluye coladeras ni basura.</p>
   <p class="nota" id="pie">Fuente: «¿Dónde se encharca la CDMX?», M. Á. González García, IPN ESIA Ticomán, 2026.</p>
 </div>
 <script>
@@ -56,7 +58,7 @@ const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&a
 const COL = { 3: '#41b6c4', 4: '#2c7fb8', 5: '#253494' };
 const A = new URLSearchParams(location.search).get('a') || '';
 const J = u => fetch(u).then(r => r.json());
-Promise.all([J('data/celdas_prioridad.geojson'), J('data/resumen.json'), J('data/alcaldias.geojson')]).then(([cel, res, alc]) => {
+Promise.all([J('data/celdas_prioridad.geojson'), J('data/resumen.json'), J('data/alcaldias.geojson'), J('data/zonas_criticas.geojson'), J('data/avenidas.json')]).then(([cel, res, alc, zon, av]) => {
   const sel = document.getElementById('sel');
   Object.keys(res.alcaldias).sort((a, b) => a.localeCompare(b, 'es')).forEach(a => { const o = document.createElement('option'); o.value = a; o.textContent = a; sel.appendChild(o); });
   sel.value = A;
@@ -71,16 +73,17 @@ Promise.all([J('data/celdas_prioridad.geojson'), J('data/resumen.json'), J('data
   const pct = r.rep_total ? Math.round(100 * r.rep_alta / r.rep_total) : 0;
   document.getElementById('cifras').innerHTML = [['f', (Math.round(r.km2_alta * 10) / 10).toLocaleString('es-MX') + ' km²', 'de susceptibilidad Alta o Muy alta (' + fmt(r.celdas_alta) + ' celdas)'], ['f', fmt(r.pob_alta), 'personas viven ahí (est.)'],
     ['', pct + ' %', 'de los reportes 2016–18 cayeron ahí'], ['', fmt(r.viv_alta), 'viviendas (est.)'], ['', fmt(r.esc_alta), 'escuelas (est.)'], ['', fmt(r.hos_alta), 'hospitales (est.)'],
-    ['', fmt(r.est_alta), 'estaciones de transporte'], ['', fmt(r.des_alta), 'pasos a desnivel'], ['', fmt(r.mer_alta), 'mercados (est.)'], ['', fmt(r.vul_alta), 'celdas con vulnerabilidad social alta']]
+    ['', fmt(r.est_alta), 'estaciones de transporte'], ['', fmt(r.des_alta), 'pasos a desnivel'], ['', fmt(r.zonas), 'zonas críticas'], ['', fmt(r.avenidas), 'avenidas y ejes con tramos expuestos']]
     .map(x => '<div class="cifra ' + x[0] + '"><b>' + x[1] + '</b><span>' + x[2] + '</span></div>').join('');
   const cs = cel.features.filter(f => !A || f.properties.a === A);
-  const top = cs.filter(f => f.properties.c >= 4).sort((a, b) => b.properties.imp - a.properties.imp || b.properties.p - a.properties.p).slice(0, 15).map(f => f.properties);
+  const top = zon.features.map(f => f.properties).filter(p => !A || p.alcaldias.split(', ').includes(A)).slice(0, 10);
+  const avs = av.filter(a => !A || a.alcaldias.split(', ').includes(A)).slice(0, 6);
   // Mapa en SVG: proyección equirectangular con corrección por latitud
   const al = alc.features.filter(f => !A || f.properties.nombre === A);
   let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
   const recorre = (g, fn) => { const c = g.type === 'Polygon' ? [g.coordinates] : g.coordinates; c.forEach(p => p.forEach(ring => ring.forEach(fn))); };
   al.forEach(f => recorre(f.geometry, ([x, y]) => { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }));
-  const k = Math.cos((y0 + y1) / 2 * Math.PI / 180), W = 600, H = 520, m = 12;
+  const k = Math.cos((y0 + y1) / 2 * Math.PI / 180), W = 600, H = 470, m = 12;
   const s = Math.min((W - 2 * m) / ((x1 - x0) * k), (H - 2 * m) / (y1 - y0));
   const ox = (W - (x1 - x0) * k * s) / 2, oy = (H - (y1 - y0) * s) / 2;
   const P = ([x, y]) => ((x - x0) * k * s + ox).toFixed(1) + ',' + ((y1 - y) * s + oy).toFixed(1);
@@ -91,14 +94,15 @@ Promise.all([J('data/celdas_prioridad.geojson'), J('data/resumen.json'), J('data
   al.forEach(f => svg += '<path d="' + path(f.geometry) + '" fill="#fff" stroke="none"/>');
   [3, 4, 5].forEach(c => { const d = cs.filter(f => f.properties.c === c).map(f => path(f.geometry)).join(''); svg += '<path d="' + d + '" fill="' + COL[c] + '" fill-opacity="' + (c === 3 ? .5 : .9) + '"/>'; });
   al.forEach(f => svg += '<path d="' + path(f.geometry) + '" fill="none" stroke="#14202b" stroke-width="' + (A ? 1.4 : .6) + '"/>');
-  top.forEach((p, i) => { const [x, y] = P([p.lon, p.lat]).split(',').map(Number); svg += '<circle cx="' + x + '" cy="' + y + '" r="7" fill="#e2571e" stroke="#fff" stroke-width="1"/><text x="' + x + '" y="' + (y + 3) + '" font-size="8" font-weight="700" fill="#fff" text-anchor="middle">' + (i + 1) + '</text>'; });
+  top.forEach((p, i) => { const [x, y] = P([p.lon, p.lat]).split(',').map(Number); svg += '<circle cx="' + x + '" cy="' + y + '" r="8" fill="#c2410c" stroke="#fff" stroke-width="1"/><text x="' + x + '" y="' + (y + 3) + '" font-size="8" font-weight="700" fill="#fff" text-anchor="middle">' + p.id + '</text>'; });
   const svgEl = document.getElementById('svg');
   svgEl.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
   svgEl.innerHTML = '<defs><clipPath id="cp"><rect width="' + W + '" height="' + H + '"/></clipPath></defs><g clip-path="url(#cp)">' + svg + '</g>';
-  document.getElementById('tb').innerHTML = top.map((p, i) => {
-    const e = [p.est ? p.est + ' est.' : '', p.des ? p.des + ' desn.' : '', p.esc >= .5 ? (Math.round(p.esc * 10) / 10) + ' esc.' : ''].filter(Boolean).join(' · ') || '—';
-    return '<tr><td>' + (i + 1) + '</td><td>' + (esc(p.col) || '—') + '</td>' + (A ? '' : '<td>' + esc(p.a) + '</td>') + '<td>' + esc(p.CVEGEO) + '</td><td class="n">' + p.p + '</td><td class="n">' + fmt(p.pob) + '</td><td class="n">' + p.n + '</td><td>' + e + '</td><td>' + p.lat + ', ' + p.lon + '</td></tr>';
-  }).join('');
+  document.getElementById('tb').innerHTML = top.map(p => {
+    const e = [p.est ? p.est + ' est.' : '', p.des ? p.des + ' desn.' : '', p.esc >= 1 ? Math.round(p.esc) + ' esc.' : ''].filter(Boolean).join(' · ') || '—';
+    return '<tr><td><b>' + p.id + '</b></td><td>' + esc(p.nombre) + '</td>' + (A ? '' : '<td>' + esc(p.alcaldia) + '</td>') + '<td class="n">' + p.km2.toFixed(2) + '</td><td class="n">' + fmt(p.pob) + '</td><td class="n">' + p.rep + '</td><td>' + e + '</td><td class="n"><b>' + p.puntaje + '</b></td></tr>';
+  }).join('') || '<tr><td colspan="8">Sin zonas críticas en esta alcaldía.</td></tr>';
+  document.getElementById('tbA').innerHTML = avs.map(a => '<tr><td>' + esc(a.via) + '</td><td class="n">' + a.km_muy_alta.toFixed(1) + '</td><td class="n">' + a.km.toFixed(1) + '</td><td class="n">' + a.desniveles + '</td><td>' + (a.zonas.slice(0, 8).join(', ') || '—') + '</td></tr>').join('') || '<tr><td colspan="5">—</td></tr>';
 });
 }
 </script>

@@ -14,7 +14,10 @@
   "des_alta": 142,
   "rep_alta": 862,
   "rep_total": 1109,
-  "vul_alta": 216
+  "vul_alta": 216,
+  "zonas": 116,
+  "avenidas": 365,
+  "km_avenidas": 915.5
  },
  "alcaldias": {
   "Azcapotzalco": {
@@ -32,7 +35,9 @@
    "des_alta": 0,
    "rep_alta": 7,
    "rep_total": 20,
-   "vul_alta": 3
+   "vul_alta": 3,
+   "zonas": 1,
+   "avenidas": 18
   },
   "Benito Juárez": {
    "celdas": 671,
@@ -49,7 +54,9 @@
    "des_alta": 31,
    "rep_alta": 84,
    "rep_total": 89,
-   "vul_alta": 0
+   "vul_alta": 0,
+   "zonas": 12,
+   "avenidas": 60
   },
   "Coyoacán": {
    "celdas": 1347,
@@ -66,7 +73,9 @@
    "des_alta": 4,
    "rep_alta": 60,
    "rep_total": 80,
-   "vul_alta": 4
+   "vul_alta": 4,
+   "zonas": 10,
+   "avenidas": 43
   },
   "Cuajimalpa de Morelos": {
    "celdas": 429,
@@ -83,7 +92,9 @@
    "des_alta": 0,
    "rep_alta": 7,
    "rep_total": 11,
-   "vul_alta": 0
+   "vul_alta": 0,
+   "zonas": 0,
+   "avenidas": 3
   },
   "Cuauhtémoc": {
    "celdas": 811,
@@ -100,7 +111,9 @@
    "des_alta": 22,
    "rep_alta": 74,
    "rep_total": 90,
-   "vul_alta": 7
+   "vul_alta": 7,
+   "zonas": 12,
+   "avenidas": 79
   },
   "Gustavo A. Madero": {
    "celdas": 1901,
@@ -117,7 +130,9 @@
    "des_alta": 11,
    "rep_alta": 77,
    "rep_total": 114,
-   "vul_alta": 12
+   "vul_alta": 12,
+   "zonas": 21,
+   "avenidas": 54
   },
   "Iztacalco": {
    "celdas": 572,
@@ -134,7 +149,9 @@
    "des_alta": 3,
    "rep_alta": 41,
    "rep_total": 48,
-   "vul_alta": 10
+   "vul_alta": 10,
+   "zonas": 3,
+   "avenidas": 36
   },
   "Iztapalapa": {
    "celdas": 2547,
@@ -151,7 +168,9 @@
    "des_alta": 2,
    "rep_alta": 153,
    "rep_total": 200,
-   "vul_alta": 102
+   "vul_alta": 102,
+   "zonas": 15,
+   "avenidas": 63
   },
   "La Magdalena Contreras": {
    "celdas": 335,
@@ -168,7 +187,9 @@
    "des_alta": 6,
    "rep_alta": 14,
    "rep_total": 23,
-   "vul_alta": 0
+   "vul_alta": 0,
+   "zonas": 1,
+   "avenidas": 12
   },
   "Miguel Hidalgo": {
    "celdas": 1159,
@@ -185,7 +206,9 @@
    "des_alta": 35,
    "rep_alta": 61,
    "rep_total": 81,
-   "vul_alta": 0
+   "vul_alta": 0,
+   "zonas": 8,
+   "avenidas": 52
   },
   "Tlalpan": {
    "celdas": 1194,
@@ -202,7 +225,9 @@
    "des_alta": 4,
    "rep_alta": 106,
    "rep_total": 120,
-   "vul_alta": 2
+   "vul_alta": 2,
+   "zonas": 13,
+   "avenidas": 28
   },
   "Tláhuac": {
    "celdas": 502,
@@ -219,7 +244,9 @@
    "des_alta": 0,
    "rep_alta": 24,
    "rep_total": 30,
-   "vul_alta": 16
+   "vul_alta": 16,
+   "zonas": 3,
+   "avenidas": 3
   },
   "Venustiano Carranza": {
    "celdas": 848,
@@ -236,7 +263,9 @@
    "des_alta": 8,
    "rep_alta": 70,
    "rep_total": 87,
-   "vul_alta": 18
+   "vul_alta": 18,
+   "zonas": 5,
+   "avenidas": 45
   },
   "Xochimilco": {
    "celdas": 576,
@@ -253,7 +282,9 @@
    "des_alta": 0,
    "rep_alta": 45,
    "rep_total": 51,
-   "vul_alta": 34
+   "vul_alta": 34,
+   "zonas": 7,
+   "avenidas": 19
   },
   "Álvaro Obregón": {
    "celdas": 1521,
@@ -270,7 +301,9 @@
    "des_alta": 15,
    "rep_alta": 27,
    "rep_total": 49,
-   "vul_alta": 0
+   "vul_alta": 0,
+   "zonas": 5,
+   "avenidas": 36
   }
  }
 }

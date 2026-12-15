@@ -1,0 +1,366 @@
+﻿via,km,km_muy_alta,km_deprimido,desniveles,zonas,alcaldias,id
+Calzada Ignacio Zaragoza,45.65,31.24,0.0,0,"1, 3, 8, 28, 30, 34","Iztapalapa, Venustiano Carranza, Iztacalco",1
+Circuito Interior Río Churubusco,47.05,22.57,0.78,4,"2, 15, 16, 18, 21","Iztapalapa, Iztacalco, Benito Juárez, Coyoacán, Álvaro Obregón",2
+Periférico Adolfo Ruiz Cortines,45.79,21.59,1.4,4,"5, 10, 25, 37, 44, 47, 60, 67, 87","Tlalpan, Xochimilco, La Magdalena Contreras, Coyoacán, Álvaro Obregón",3
+Circuito Interior Río Consulado,28.61,17.61,2.28,3,"7, 11, 20, 22, 39","Gustavo A. Madero, Cuauhtémoc, Venustiano Carranza, Azcapotzalco, Miguel Hidalgo",4
+Viaducto Miguel Alemán,20.82,14.04,7.78,6,"4, 6, 14, 19","Benito Juárez, Miguel Hidalgo, Cuauhtémoc, Álvaro Obregón",5
+Viaducto Río de la Piedad,19.5,13.04,4.06,0,"1, 14, 17, 21","Iztacalco, Venustiano Carranza, Cuauhtémoc",6
+Avenida Insurgentes Norte,19.71,12.68,2.83,4,"11, 24, 35, 108","Gustavo A. Madero, Cuauhtémoc",7
+Calzada de Tlalpan,23.01,10.14,2.1,13,"2, 5, 14, 32, 41, 51, 53","Benito Juárez, Coyoacán, Tlalpan, Cuauhtémoc",8
+Periférico Boulevard Adolfo López Mateos,21.12,9.99,3.63,14,"18, 19, 33, 36, 56, 71","Miguel Hidalgo, Álvaro Obregón, Benito Juárez",9
+Circuito Interior Puerto Aéreo,8.95,6.31,0.6,2,"3, 7",Venustiano Carranza,10
+Eje 3 Oriente Francisco del Paso y Troncoso,9.43,6.13,0.0,0,"15, 17, 30","Venustiano Carranza, Iztacalco, Iztapalapa",11
+Avenida Insurgentes Sur,15.84,6.09,0.0,7,"4, 9, 18, 42, 51, 64, 82, 115","Cuauhtémoc, Tlalpan, Benito Juárez, Álvaro Obregón, Coyoacán, Miguel Hidalgo",12
+Eje 1 Sur Chapultepec,8.83,5.99,2.12,2,"9, 12, 23","Cuauhtémoc, Miguel Hidalgo",13
+Eje 8 Sur Ermita Iztapalapa,16.39,5.94,0.0,0,"8, 27, 61, 65, 88, 97",Iztapalapa,14
+Avenida Paseo de la Reforma,13.05,5.56,0.0,3,"9, 12, 33, 48, 62, 64, 90","Cuauhtémoc, Miguel Hidalgo",15
+Circuito Interior Melchor Ocampo,8.7,5.12,0.99,0,"12, 20","Miguel Hidalgo, Cuauhtémoc",16
+Avenida Oceanía,9.15,5.07,0.78,2,7,"Venustiano Carranza, Gustavo A. Madero",17
+Eje Central Lázaro Cárdenas,15.27,4.17,0.79,5,"2, 6, 11, 13, 14, 23, 62, 69, 73, 89, 90, 93","Gustavo A. Madero, Cuauhtémoc, Benito Juárez",18
+Avenida Tláhuac,12.31,4.03,0.0,2,"27, 31, 40, 68, 91, 112","Iztapalapa, Tláhuac",19
+Viaducto Tlalpan,13.48,3.95,0.09,0,"5, 25, 41, 51","Tlalpan, Coyoacán",20
+Circuito Interior José Vasconcelos,6.43,3.86,0.47,0,12,"Miguel Hidalgo, Cuauhtémoc",21
+Periférico Boulevard Manuel Ávila Camacho,8.39,3.62,1.88,7,"33, 43",Miguel Hidalgo,22
+Eje 2 Oriente Honorable Congreso de la Unión,6.95,3.28,0.74,2,"17, 22, 66, 92","Venustiano Carranza, Gustavo A. Madero, Iztacalco",23
+Eje 1 Sur Fray Servando Teresa de Mier,6.77,3.17,0.96,2,"3, 13, 23, 30","Venustiano Carranza, Cuauhtémoc",24
+Periférico Adolfo López Mateos,4.74,3.15,0.78,2,"37, 57, 71","Álvaro Obregón, La Magdalena Contreras",25
+Calzada San Antonio Abad,4.36,3.15,0.5,8,"13, 14","Cuauhtémoc, Benito Juárez",26
+Eje 5 Sur San Antonio,5.08,2.6,0.55,2,36,"Benito Juárez, Álvaro Obregón",27
+Eje 4 Oriente Río Churubusco,8.91,2.54,0.86,3,"1, 15, 103","Iztacalco, Venustiano Carranza, Iztapalapa",28
+Circuito Interior Instituto Técnico Industrial,5.18,2.44,0.0,0,20,"Miguel Hidalgo, Cuauhtémoc",29
+Avenida 602,9.26,2.34,0.0,0,29,"Gustavo A. Madero, Venustiano Carranza",30
+Eje 4 Sur Plutarco Elías Calles,4.07,2.34,0.0,0,21,Iztacalco,31
+Eje 1 Poniente Cuauhtémoc,7.92,2.25,0.0,0,"6, 23, 75, 78, 99","Benito Juárez, Cuauhtémoc",32
+Periférico Río de los Remedios,5.46,2.23,0.0,0,"26, 45, 63, 70",Gustavo A. Madero,33
+Eje 1 Oriente Andrés Molina Enríquez,4.52,2.2,0.0,0,"14, 16","Iztapalapa, Iztacalco, Cuauhtémoc, Coyoacán",34
+Periférico Canal de Garay,3.74,2.15,0.0,0,40,Iztapalapa,35
+Viaducto Puente Vehicular Galindo y Villa,3.99,2.04,0.0,0,"3, 21","Venustiano Carranza, Iztacalco",36
+Eje 4 Sur Xola,4.08,1.93,0.62,2,"4, 6, 14",Benito Juárez,37
+Eje 9 Sur Taxqueña,3.85,1.85,0.0,0,"31, 53, 109","Coyoacán, Iztapalapa",38
+Calzada Obrero Mundial,3.9,1.81,0.0,0,"4, 6, 14","Benito Juárez, Cuauhtémoc",39
+Avenida Río San Joaquín,4.29,1.75,0.0,0,54,Miguel Hidalgo,40
+Eje 3 Oriente Eduardo Molina,4.48,1.66,0.0,0,"22, 30","Venustiano Carranza, Gustavo A. Madero",41
+Avenida 608,1.83,1.66,0.0,2,"29, 58",Gustavo A. Madero,42
+Eje 1 Oriente Ferrocarril Hidalgo,3.87,1.62,0.0,0,"22, 66, 106","Gustavo A. Madero, Venustiano Carranza",43
+Eje 2 Sur del Taller,2.64,1.56,0.15,2,"13, 17, 21","Venustiano Carranza, Cuauhtémoc",44
+Calzada Chivatito,3.31,1.53,1.54,3,33,Miguel Hidalgo,45
+Circuito Interior Revolución,2.59,1.48,0.0,0,"12, 18, 19, 36","Benito Juárez, Miguel Hidalgo",46
+Eje 4 Norte Talismán,1.8,1.41,0.0,0,66,Gustavo A. Madero,47
+Eje 1 Norte Fuerza Aérea Mexicana,3.22,1.3,0.36,2,"1, 3",Venustiano Carranza,48
+Circuito Desnivel Mixcoac Insurgentes,2.24,1.29,2.22,4,18,Benito Juárez,49
+Eje 3 Norte Alfredo Robles Domínguez,1.99,1.29,0.0,0,11,Gustavo A. Madero,50
+Eje 1 Sur Francisco Morazán,2.07,1.26,0.0,0,"1, 3","Venustiano Carranza, Iztacalco",51
+Avenida Gran Canal del Desagüe,3.94,1.21,0.0,0,"63, 77",Gustavo A. Madero,52
+Avenida Ricardo Flores Magón,2.45,1.2,0.0,1,"20, 35, 90","Cuauhtémoc, Miguel Hidalgo",53
+Avenida Carlos Hank González,1.22,1.18,0.0,0,58,Gustavo A. Madero,54
+Avenida Canal de Tezontle,2.72,1.17,0.0,0,"15, 55","Iztapalapa, Iztacalco",55
+Eje 1 Sur Río de la Loza,1.92,1.15,0.0,0,23,Cuauhtémoc,56
+Avenida Nuevo León,2.48,1.11,0.0,2,"4, 9, 12","Cuauhtémoc, Miguel Hidalgo, Benito Juárez",57
+Avenida México,1.92,1.11,0.0,0,"15, 34, 37, 44, 49, 50, 71","Xochimilco, Álvaro Obregón, La Magdalena Contreras, Iztapalapa",58
+Eje 2 Poniente Monterrey,1.81,1.11,0.0,0,"6, 9","Cuauhtémoc, Benito Juárez",59
+Viaducto Puente Vehicular Periférico - Canal Nacional,1.11,1.11,0.0,0,60,"Xochimilco, Tlalpan",60
+Eje 5 Oriente Javier Rojo Gómez,3.76,1.08,0.0,0,"1, 55, 61, 114","Iztapalapa, Iztacalco",61
+Eje 8 Sur Popocatépetl,1.26,1.06,0.35,2,2,Benito Juárez,62
+Avenida División del Norte,9.73,1.02,0.0,1,"2, 4, 5, 10, 78","Benito Juárez, Tlalpan, Coyoacán, Xochimilco",63
+Circuito Interior Jesús Galindo y Villa,2.33,1.02,0.0,0,"3, 21","Venustiano Carranza, Iztacalco",64
+Avenida Plutarco Elías Calles,4.82,1.01,0.0,0,"2, 16","Benito Juárez, Iztapalapa, Iztacalco, Coyoacán",65
+Periférico Canal de San Juan,3.18,0.99,0.0,0,"28, 46","Iztapalapa, Iztacalco",66
+Avenida Dr. José María Vértiz,4.74,0.98,0.0,0,6,"Benito Juárez, Cuauhtémoc",67
+Circuito Interior Paseo de las Jacarandas,1.42,0.98,0.0,0,"11, 39","Cuauhtémoc, Azcapotzalco, Gustavo A. Madero",68
+Eje 1 Oriente Canal de Miramontes,5.24,0.97,0.0,0,"10, 16, 96, 105, 109","Coyoacán, Tlalpan",69
+Eje 5 Oriente Central,2.08,0.97,0.0,0,1,Iztacalco,70
+Avenida Aquiles Serdán,2.7,0.96,0.0,0,102,"Azcapotzalco, Miguel Hidalgo",71
+Calzada de Guadalupe,2.34,0.94,0.0,1,"5, 22, 52","Gustavo A. Madero, Cuauhtémoc, Tlalpan",72
+Avenida Renato Leduc,0.92,0.92,0.16,0,5,Tlalpan,73
+Eje 2 Oriente Calzada de la Viga,2.4,0.9,0.0,0,"16, 79","Iztapalapa, Coyoacán",74
+Eje 5 Norte Montevideo,1.78,0.9,0.0,0,"24, 52, 69, 116","Gustavo A. Madero, Azcapotzalco",75
+Avenida Paseo de las Palmas,0.89,0.88,0.0,1,33,Miguel Hidalgo,76
+Eje 4 Poniente Revolución,2.73,0.87,0.0,0,"18, 56, 100","Álvaro Obregón, Benito Juárez",77
+Eje 9 Sur Miguel Ángel de Quevedo,2.51,0.86,0.0,0,"53, 82","Coyoacán, Álvaro Obregón",78
+Avenida Constituyentes,1.43,0.86,0.91,4,"12, 19","Miguel Hidalgo, Cuauhtémoc",79
+Calzada de los Misterios,1.87,0.84,0.0,0,"11, 52","Gustavo A. Madero, Cuauhtémoc",80
+Eje 2 Poniente Universidad,1.11,0.84,0.0,0,18,"Coyoacán, Benito Juárez, Álvaro Obregón",81
+Calzada de las Bombas,5.0,0.83,0.0,0,"5, 76, 96, 107","Coyoacán, Tlalpan",82
+Avenida Texcoco,4.79,0.82,0.0,0,,Iztapalapa,83
+Avenida Barranca del Muerto,2.8,0.82,0.39,5,"18, 56","Benito Juárez, Álvaro Obregón",84
+Prolongación División del Norte,2.22,0.82,0.0,0,10,Xochimilco,85
+Avenida Río de Tacubaya,1.02,0.81,0.59,1,19,Álvaro Obregón,86
+Avenida Guelatao,2.02,0.8,0.0,0,,Iztapalapa,87
+Avenida Gran Canal,1.94,0.79,0.0,0,"7, 77",Gustavo A. Madero,88
+Eje 8 Sur Calzada Ermita Iztapalapa,1.47,0.79,0.29,2,"2, 16","Benito Juárez, Iztapalapa, Coyoacán",89
+Periférico Anillo Periférico,1.23,0.79,0.0,0,63,Gustavo A. Madero,90
+Circuito Interior (Boulevard Puerto Aéreo),1.77,0.76,0.0,2,"3, 7",Venustiano Carranza,91
+Avenida Economía,1.62,0.73,0.0,0,3,Venustiano Carranza,92
+Eje 1 Norte Talleres Gráficos,1.45,0.72,0.0,3,1,Iztacalco,93
+Eje 6 Sur Tintoreto,1.4,0.72,0.0,0,36,Benito Juárez,94
+Calzada Mariano Escobedo,1.5,0.69,0.0,0,"12, 104",Miguel Hidalgo,95
+Avenida Iztaccíhuatl,1.37,0.69,0.0,0,"3, 7, 30",Venustiano Carranza,96
+Avenida Ferrocarril Industrial,1.28,0.69,0.0,0,7,Venustiano Carranza,97
+Avenida Adolfo López Mateos,1.13,0.69,0.0,0,1,"Venustiano Carranza, Azcapotzalco",98
+Avenida 661,1.11,0.68,0.0,0,"29, 58",Gustavo A. Madero,99
+Avenida 20 de Noviembre,2.16,0.67,0.0,1,"13, 49","Xochimilco, Cuauhtémoc",100
+Circuito Interior Río Mixcoac,1.96,0.67,0.0,4,18,Benito Juárez,101
+Eje 7 Sur Municipio Libre,1.07,0.66,0.0,1,"2, 16, 32","Benito Juárez, Iztapalapa",102
+Eje 6 Sur Luis Méndez,2.04,0.65,0.0,0,"15, 46, 114",Iztapalapa,103
+Avenida Centenario,1.3,0.64,0.0,4,26,"Gustavo A. Madero, Álvaro Obregón",104
+Viaducto Río Becerra,5.71,0.63,0.46,0,"4, 36, 101","Benito Juárez, Miguel Hidalgo",105
+Eje 5 Norte San Juan de Aragón,2.67,0.63,0.0,0,"52, 77",Gustavo A. Madero,106
+Avenida Río de los Remedios,1.22,0.63,0.0,0,"26, 63",Gustavo A. Madero,107
+Eje 6 Norte Ticomán,1.47,0.62,0.0,0,24,Gustavo A. Madero,108
+Eje 7A Sur Emiliano Zapata,3.32,0.61,0.0,2,2,Benito Juárez,109
+Avenida Sonora,1.5,0.61,0.0,0,"9, 12",Cuauhtémoc,110
+Eje 4 Sur Canal de Tezontle,1.46,0.59,0.0,0,55,"Iztapalapa, Iztacalco",111
+Eje 3 Norte Cuitláhuac,2.39,0.58,0.0,2,"11, 80, 83","Gustavo A. Madero, Azcapotzalco",112
+Avenida Oaxaca,1.57,0.58,0.0,1,9,Cuauhtémoc,113
+Avenida Niños Héroes,0.61,0.57,0.0,0,23,Cuauhtémoc,114
+Eje 1A Sur José María Izazaga,1.45,0.56,0.0,0,"13, 23",Cuauhtémoc,115
+Avenida Parque Lira,1.31,0.56,0.0,2,19,Miguel Hidalgo,116
+Eje 3 Sur Ferrocarril de Río Frío,1.13,0.56,0.0,0,"55, 103","Iztapalapa, Iztacalco",117
+Avenida Marina Nacional,3.3,0.55,0.0,0,"20, 102, 104",Miguel Hidalgo,118
+Circuito Interior Patriotismo,2.69,0.52,0.0,0,"4, 12, 18, 36, 101","Benito Juárez, Cuauhtémoc, Miguel Hidalgo",119
+Avenida Circunvalación,1.19,0.52,0.0,0,,Venustiano Carranza,120
+Eje 7 Sur Oriente 172,0.96,0.52,0.0,0,16,Iztapalapa,121
+Eje 10 Sur Avenida Copilco,0.95,0.51,0.0,0,,Coyoacán,122
+Eje 5 Norte 412,1.71,0.5,0.0,0,58,Gustavo A. Madero,123
+Avenida Canal de Miramontes,0.51,0.49,0.0,0,"2, 16",Coyoacán,124
+Boulevard Picacho - Ajusco,3.7,0.48,0.0,0,"38, 67, 98",Tlalpan,125
+Calzada México - Xochimilco,2.05,0.48,0.0,0,"5, 25","Tlalpan, Xochimilco",126
+Avenida República Federal del Norte,0.48,0.48,0.0,0,8,Iztapalapa,127
+Calzada Acoxpa,2.85,0.47,0.0,0,"5, 10","Tlalpan, Coyoacán",128
+Avenida Central,0.72,0.47,0.0,0,"28, 58, 80","Azcapotzalco, Gustavo A. Madero, Iztapalapa",129
+Eje 8 Sur José María Rico,0.69,0.47,0.0,2,18,Benito Juárez,130
+Periférico Calle 7,4.73,0.46,0.0,0,"28, 95","Venustiano Carranza, Iztacalco, Iztapalapa",131
+Eje 1 Oriente Centenario,0.91,0.46,0.0,0,26,Gustavo A. Madero,132
+Avenida Francisco J. Macín,0.9,0.46,0.0,0,26,Gustavo A. Madero,133
+Eje 3 Sur Baja California,0.8,0.45,0.0,0,"4, 6","Cuauhtémoc, Miguel Hidalgo",134
+Avenida Cerro del Agua,0.45,0.45,0.0,0,,Coyoacán,135
+Avenida José María Vértiz,1.71,0.44,0.0,0,23,Cuauhtémoc,136
+Calzada México Tacuba,1.31,0.44,0.0,0,"20, 102",Miguel Hidalgo,137
+Eje 2A Sur Manuel Payno,1.12,0.44,0.13,2,13,Cuauhtémoc,138
+Avenida Carretera Xochimilco - Tulyehualco,0.7,0.44,0.0,0,50,Xochimilco,139
+Calzada del Hueso,4.7,0.43,0.0,0,"5, 105","Coyoacán, Tlalpan",140
+Eje 3 Norte Ángel Albino Corzo,1.87,0.43,0.0,0,"92, 106",Gustavo A. Madero,141
+Avenida Insurgentes Centro,1.28,0.43,0.0,0,"64, 108",Cuauhtémoc,142
+Avenida Canal del Moral,1.1,0.43,0.0,0,114,Iztapalapa,143
+Periférico Boulevard Adolfo Ruiz Cortines,0.46,0.43,0.0,0,"37, 57","La Magdalena Contreras, Álvaro Obregón",144
+Eje 4 Sur Benjamín Franklin,0.9,0.42,0.0,0,"4, 12","Miguel Hidalgo, Cuauhtémoc",145
+Periférico Segundo Piso San Jerónimo San Antonio,0.52,0.42,0.0,2,57,"La Magdalena Contreras, Álvaro Obregón",146
+Avenida Universidad,3.57,0.41,0.0,0,"6, 75, 78",Benito Juárez,147
+Avenida Álvaro Obregón,2.66,0.41,0.0,0,"9, 23",Cuauhtémoc,148
+Eje 1 Poniente Guerrero,1.68,0.41,0.0,0,48,Cuauhtémoc,149
+Calzada de la Virgen,1.1,0.41,0.0,0,,Coyoacán,150
+Eje 5 Poniente Sur 122,0.41,0.41,0.0,1,,Álvaro Obregón,151
+Avenida Cumbres de Maltrata,2.14,0.4,0.0,2,"6, 32, 93",Benito Juárez,152
+Eje 1 Norte (Norte 17),1.6,0.39,0.29,0,"3, 7",Venustiano Carranza,153
+Eje 3 Oriente Carlota Armero,1.19,0.39,0.0,0,31,"Coyoacán, Iztapalapa",154
+Calzada de la Viga,1.1,0.39,0.0,0,17,"Iztacalco, Cuauhtémoc",155
+Avenida Contreras,0.53,0.39,0.0,0,"37, 57",La Magdalena Contreras,156
+Avenida Apatlaco,0.39,0.39,0.0,0,15,"Iztapalapa, Iztacalco",157
+Eje 5 Poniente Alta Tensión,1.07,0.38,0.0,4,,Álvaro Obregón,158
+Avenida José María Pino Suárez,0.56,0.37,0.0,2,13,Cuauhtémoc,159
+Viaducto Puente Vehicular Viaducto - Zaragoza,0.48,0.37,0.0,0,1,"Iztacalco, Venustiano Carranza",160
+Calzada Coyuya,0.45,0.37,0.0,0,17,Iztacalco,161
+Periférico Segundo Piso San Antonio San Jerónimo,0.37,0.37,0.0,0,57,La Magdalena Contreras,162
+Eje 1 Poniente Vallejo,8.97,0.36,0.0,0,"11, 80, 81, 85, 116","Gustavo A. Madero, Azcapotzalco, Cuauhtémoc",163
+Avenida Emperadores,0.58,0.36,0.0,0,"2, 16","Benito Juárez, Iztapalapa",164
+Eje 3 Poniente Salamanca,0.56,0.36,0.0,0,9,Cuauhtémoc,165
+Avenida San Fernando,2.97,0.35,0.0,0,"41, 42",Tlalpan,166
+Avenida Hidalgo,1.43,0.35,0.0,0,48,"Cuauhtémoc, Venustiano Carranza",167
+Eje 1 Norte Xochimilco,1.25,0.35,0.0,0,1,Iztacalco,168
+Eje 3 Sur Ignacio Morones Prieto,0.35,0.35,0.0,0,6,Cuauhtémoc,169
+Avenida Municipio Libre,0.55,0.34,0.0,0,16,Iztapalapa,170
+Eje 5 Sur Gabriel Ramos Millán,0.54,0.34,0.08,3,"32, 93",Benito Juárez,171
+Avenida Telecomunicaciones,0.34,0.34,0.0,0,34,Iztapalapa,172
+Eje 3 Oriente Arneses,1.85,0.33,0.0,0,"27, 31",Iztapalapa,173
+Avenida Ferrocarril de Cuernavaca,1.01,0.32,0.0,2,"33, 113","Miguel Hidalgo, Tlalpan",174
+Eje 4 Sur Coyoacán,0.32,0.31,0.0,0,4,Benito Juárez,175
+Eje 6 Norte Villa de Ayala,0.31,0.31,0.0,0,,Gustavo A. Madero,176
+Eje 6 Sur Cumbres de Maltrata,0.31,0.31,0.31,2,32,Benito Juárez,177
+Avenida Diagonal San Antonio,0.8,0.3,0.0,0,"6, 14",Benito Juárez,178
+Eje 10 Sur Pedro Henríquez Ureña,0.71,0.3,0.0,0,,Coyoacán,179
+Avenida Ingenieros Militares,0.53,0.3,0.0,0,43,Miguel Hidalgo,180
+Avenida Jalisco,0.81,0.29,0.09,1,"19, 114","Miguel Hidalgo, Iztapalapa",181
+Eje 3 Oriente Geógrafos,0.79,0.29,0.0,0,15,Iztapalapa,182
+Avenida Masaryk,0.61,0.29,0.0,0,33,Miguel Hidalgo,183
+Eje 3 Oriente Armada de México,0.59,0.29,0.0,0,107,Coyoacán,184
+Boulevard de la Luz,0.35,0.29,0.0,0,"37, 67",Álvaro Obregón,185
+Avenida San Francisco,0.31,0.29,0.0,0,4,Benito Juárez,186
+Eje 1A Sur Arcos de Belén,1.07,0.27,0.0,0,23,Cuauhtémoc,187
+Avenida Nevado,0.47,0.27,0.0,0,2,Benito Juárez,188
+Eje 6 Sur Playa Pie de la Cuesta,0.37,0.27,0.0,0,,"Iztapalapa, Benito Juárez",189
+Avenida de las Torres,1.03,0.26,0.0,0,"25, 53, 65, 84","Tlalpan, Coyoacán, Iztapalapa, Xochimilco",190
+Eje 2 Sur Juan Escutia,0.86,0.26,0.0,0,12,Cuauhtémoc,191
+Eje 10 Sur San Jerónimo,0.75,0.26,0.0,1,"57, 115","Álvaro Obregón, Coyoacán",192
+Eje 5 Sur Primero de Mayo,0.39,0.26,0.13,3,32,"Benito Juárez, Iztacalco",193
+Avenida Canal Nacional,1.54,0.25,0.0,0,"31, 60, 76, 79","Coyoacán, Iztapalapa, Tlalpan, Xochimilco",194
+Avenida del Conscripto,0.56,0.25,0.1,1,43,Miguel Hidalgo,195
+Eje 6 Sur de las Torres,2.08,0.24,0.0,0,88,Iztapalapa,196
+Eje 3 Poniente Medellín,0.68,0.24,0.0,0,"4, 9","Cuauhtémoc, Benito Juárez",197
+Eje 2 Poniente Avenida Universidad,0.5,0.24,0.0,0,,"Coyoacán, Álvaro Obregón",198
+Avenida Genaro García,0.32,0.24,0.0,0,21,Venustiano Carranza,199
+Avenida Pirineos,0.87,0.23,0.0,0,2,Benito Juárez,200
+Avenida Sinatel,0.63,0.23,0.0,0,16,Iztapalapa,201
+Eje 2 Sur Yucatán,0.45,0.23,0.0,0,9,Cuauhtémoc,202
+Eje 2 Poniente Florencia,0.74,0.22,0.0,0,9,Cuauhtémoc,203
+Eje 10 Sur Canoa,0.35,0.22,0.0,0,57,Álvaro Obregón,204
+Avenida Xola,0.69,0.21,0.0,0,4,Benito Juárez,205
+Avenida Minerva,0.64,0.21,0.0,0,18,Benito Juárez,206
+Circuito Estadio Azteca,0.61,0.21,0.0,0,"5, 94",Coyoacán,207
+Eje 5 Sur Circunvalación,0.58,0.21,0.0,0,,Iztapalapa,208
+Calzada Santa Anita,0.75,0.2,0.0,0,14,"Iztacalco, Benito Juárez",209
+Eje 2 Norte Eulalia Guzmán,0.54,0.2,0.0,1,"35, 39",Cuauhtémoc,210
+Eje 3 Sur Morelos,0.47,0.2,0.0,0,"17, 21",Venustiano Carranza,211
+Eje 3 Poniente Coyoacán,0.44,0.2,0.0,0,18,Benito Juárez,212
+Eje 5 Sur Santa María la Purísima,0.34,0.2,0.0,0,15,Iztapalapa,213
+Eje 3 Sur Añil,0.65,0.19,0.0,0,21,"Iztacalco, Venustiano Carranza",214
+Avenida Paseo del Pedregal,0.55,0.19,0.08,0,67,Álvaro Obregón,215
+Avenida Guadalupe I. Ramírez,3.27,0.18,0.0,0,"25, 49","Xochimilco, Tlalpan",216
+Avenida Chapultepec,1.22,0.18,0.33,0,"12, 23, 86","Miguel Hidalgo, Xochimilco, Cuauhtémoc",217
+Eje 2 Sur José T. Cuellar,0.32,0.18,0.12,2,13,Cuauhtémoc,218
+Avenida Año de Juárez,1.49,0.17,0.0,0,"15, 27, 111","Iztapalapa, Xochimilco",219
+Avenida Repúblicas,0.86,0.17,0.0,0,2,Benito Juárez,220
+Avenida Altavilla,0.51,0.17,0.0,0,26,,221
+Avenida Domingo Arellano de Ramírez,0.41,0.15,0.0,0,34,Iztapalapa,222
+Avenida del Peñón,0.37,0.15,0.0,0,7,Venustiano Carranza,223
+Avenida Observatorio,1.72,0.14,0.83,3,19,"Álvaro Obregón, Miguel Hidalgo",224
+Avenida Genaro Estrada,0.87,0.14,0.0,0,46,Iztapalapa,225
+Eje 3 Oriente Avenida 5,0.52,0.14,0.0,0,"15, 27",Iztapalapa,226
+Eje 3 Oriente Cafetales,1.03,0.13,0.0,0,"10, 107","Coyoacán, Tlalpan, Xochimilco",227
+Avenida Norte,0.33,0.12,0.0,0,1,"Iztacalco, Venustiano Carranza",228
+Eje 1 Norte Ignacio López Rayón,0.32,0.12,0.0,1,62,Cuauhtémoc,229
+Eje 4 Sur San Rafael Atlixco,0.71,0.11,0.0,0,"55, 103","Iztacalco, Iztapalapa",230
+Eje 1 Norte Manuel Lebrija,1.17,0.1,0.0,3,1,"Venustiano Carranza, Iztacalco",231
+Eje 4 Sur Chilpancingo,0.59,0.1,0.0,0,4,"Cuauhtémoc, Benito Juárez",232
+Avenida Camino Real a San Lorenzo,0.56,0.1,0.0,0,61,Iztapalapa,233
+Avenida Pedro Antonio de los Santos,1.0,0.09,0.0,0,12,"Miguel Hidalgo, Cuauhtémoc",234
+Avenida Río Churubusco,0.74,0.09,0.0,0,"1, 79","Iztacalco, Venustiano Carranza, Coyoacán",235
+Eje 1 Norte Mosqueta,0.62,0.09,0.0,0,"35, 62",Cuauhtémoc,236
+Avenida Ribera de San Cosme,0.4,0.09,0.0,0,"20, 108","Cuauhtémoc, Miguel Hidalgo",237
+Eje 3 Poniente Amores,0.57,0.08,0.0,0,4,Benito Juárez,238
+Eje 1 Norte Albañiles,0.49,0.07,0.0,0,7,Venustiano Carranza,239
+Avenida Morelos,0.48,0.07,0.0,0,"8, 48","Iztapalapa, Cuauhtémoc",240
+Avenida Tamaulipas,0.44,0.07,0.0,0,12,Cuauhtémoc,241
+Avenida Santa Ana,1.89,0.06,0.0,0,31,"Coyoacán, Iztapalapa",242
+Eje 5 Sur Leyes de Reforma,0.6,0.06,0.0,0,,"Iztapalapa, Iztacalco",243
+Eje 5 Sur Eugenia,0.47,0.06,0.0,0,"75, 93",Benito Juárez,244
+Avenida Ferrocarril San Rafael Atlixco,0.85,0.05,0.0,0,"68, 112",Tláhuac,245
+Avenida Lomas de Sotelo,0.53,0.05,0.0,0,43,Miguel Hidalgo,246
+Calzada Legaria,0.53,0.05,0.0,0,102,Miguel Hidalgo,247
+Avenida San Bernabé,0.39,0.05,0.0,2,71,"Álvaro Obregón, La Magdalena Contreras",248
+Avenida Candelaria,0.32,0.05,0.0,0,53,Coyoacán,249
+Avenida Ferrocarril Hidalgo,1.1,0.04,0.0,0,"22, 26","Gustavo A. Madero, Venustiano Carranza",250
+Avenida Camino a Santa Teresa,0.91,0.04,0.0,0,"44, 47","La Magdalena Contreras, Tlalpan, Coyoacán, Álvaro Obregón",251
+Avenida Ferrocarriles Nacionales,0.6,0.04,0.0,0,,"Azcapotzalco, Miguel Hidalgo",252
+Eje 2 Sur Manuel José Othón,0.54,0.04,0.0,0,13,Cuauhtémoc,253
+Avenida Jardín,1.32,0.03,0.09,0,"20, 39","Azcapotzalco, Cuauhtémoc, Miguel Hidalgo",254
+Eje 2 Norte Canal del Norte,1.05,0.03,0.0,0,,"Venustiano Carranza, Cuauhtémoc",255
+Eje 2A Sur Balmis,0.49,0.03,0.0,0,"13, 99",Cuauhtémoc,256
+Avenida Liga de Carreteras,0.35,0.03,0.0,0,"7, 30",Venustiano Carranza,257
+Avenida Instituto Politécnico Nacional,2.06,0.02,0.0,0,11,Gustavo A. Madero,258
+Eje 1 Poniente Bucareli,0.65,0.02,0.0,0,"23, 48",Cuauhtémoc,259
+Eje 2 Poniente Río Tíber,0.53,0.02,0.0,0,20,"Cuauhtémoc, Miguel Hidalgo",260
+Eje 4 Norte Fortuna,0.44,0.02,0.0,0,24,Gustavo A. Madero,261
+Eje 4 Canal de Tezontle,0.78,0.01,0.0,0,55,Iztapalapa,262
+Avenida de los Montes,0.39,0.01,0.0,0,2,Benito Juárez,263
+Avenida Luis Cabrera,4.32,0.0,0.0,2,37,La Magdalena Contreras,264
+Avenida Acueducto,2.84,0.0,0.0,0,"5, 25, 45, 70, 89","Gustavo A. Madero, Tlalpan",265
+Eje 2 Oriente Heroica Escuela Naval Militar,2.81,0.0,0.0,0,79,Coyoacán,266
+Avenida Acueducto Tenayuca,2.77,0.0,0.0,0,"81, 89",Gustavo A. Madero,267
+Avenida Ejército Nacional Mexicano,2.63,0.0,0.1,3,"43, 54, 113",Miguel Hidalgo,268
+Avenida de las Granjas,2.22,0.0,0.0,0,83,Azcapotzalco,269
+Avenida Prolongación Paseo de la Reforma,1.35,0.0,0.0,0,74,"Álvaro Obregón, Cuajimalpa de Morelos",270
+Avenida Antonio Delfín Madrigal,1.32,0.0,0.0,0,,Coyoacán,271
+Avenida 16 de Septiembre,1.29,0.0,0.0,0,"25, 110","Xochimilco, Miguel Hidalgo",272
+Eje 5 Norte Poniente 140,1.21,0.0,0.0,0,116,Azcapotzalco,273
+Avenida Molino del Rey,1.12,0.0,0.0,2,19,Miguel Hidalgo,274
+Avenida Mazatlán,1.1,0.0,0.0,0,12,Cuauhtémoc,275
+Boulevard Miguel de Cervantes Saavedra,1.1,0.0,0.0,0,"43, 54, 113",Miguel Hidalgo,276
+Avenida Acueducto de Guadalupe,1.0,0.0,0.0,0,"45, 70, 89",Gustavo A. Madero,277
+Avenida Belisario Domínguez,0.97,0.0,0.0,0,86,Xochimilco,278
+Avenida Vasco de Quiroga,0.94,0.0,0.0,0,74,Álvaro Obregón,279
+Avenida Gómez Farías,0.91,0.0,0.0,0,74,"Álvaro Obregón, Cuajimalpa de Morelos",280
+Avenida Ejército Nacional,0.89,0.0,0.0,0,54,Miguel Hidalgo,281
+Avenida Guerra de Reforma,0.89,0.0,0.0,0,55,Iztapalapa,282
+Eje 2 Norte Manuel González,0.87,0.0,0.15,1,35,Cuauhtémoc,283
+Eje 2 Norte 5 de Mayo,0.82,0.0,0.0,0,,"Miguel Hidalgo, Azcapotzalco",284
+Avenida 602 Vía Tapo,0.8,0.0,0.0,0,29,Gustavo A. Madero,285
+Avenida Maní,0.8,0.0,0.0,0,,Tlalpan,286
+Avenida Zacatépetl,0.8,0.0,0.31,2,47,Tlalpan,287
+Avenida la Morena,0.8,0.0,0.0,0,6,Benito Juárez,288
+Eje 10 Sur Santa Catarina,0.79,0.0,0.0,0,,Tláhuac,289
+Eje 1 Oriente Cerro de las Torres,0.77,0.0,0.0,0,109,Coyoacán,290
+Eje 4 Sur Té,0.76,0.0,0.0,0,"21, 103",Iztacalco,291
+Avenida Aztecas,0.75,0.0,0.0,0,,Coyoacán,292
+Avenida Tezozómoc,0.75,0.0,0.0,0,,Azcapotzalco,293
+Eje 3 Norte Noé,0.71,0.0,0.0,0,106,Gustavo A. Madero,294
+Eje 3 Sur Chabacano,0.71,0.0,0.0,0,13,Cuauhtémoc,295
+Avenida 5 de Mayo,0.7,0.0,0.0,0,111,"Xochimilco, Iztapalapa",296
+Avenida Luis Espinoza,0.7,0.0,0.0,0,,Gustavo A. Madero,297
+Avenida Vito Alessio Robles,0.7,0.0,0.0,0,82,Álvaro Obregón,298
+Eje 4 Sur Rafael Dondé,0.7,0.0,0.0,0,4,Benito Juárez,299
+Avenida Muyuguarda,0.69,0.0,0.0,0,,Xochimilco,300
+Eje 3 Norte Camarones,0.66,0.0,0.0,0,83,Azcapotzalco,301
+Eje 6 Norte Miguel Othón de Mendizábal Oriente,0.64,0.0,0.0,0,,Gustavo A. Madero,302
+Avenida México - Tenochtitlán,0.63,0.0,0.0,0,"48, 108",Cuauhtémoc,303
+Avenida Tlalnepantla Tenayuca,0.63,0.0,0.0,0,81,Gustavo A. Madero,304
+Eje 10 Sur Avenida Universidad,0.63,0.0,0.17,0,115,Coyoacán,305
+Avenida Principal,0.62,0.0,0.0,0,8,Iztapalapa,306
+Avenida Michoacán,0.6,0.0,0.0,0,12,Cuauhtémoc,307
+Avenida Tetíz,0.6,0.0,0.0,0,59,Tlalpan,308
+Eje 1 Oriente Ferrocarril Hidalgo (Mariano Arista),0.56,0.0,0.0,0,,Gustavo A. Madero,309
+Eje 5 Poniente Alfonso Caso Andrade,0.55,0.0,0.0,1,,Álvaro Obregón,310
+Avenida Calzada Legaria,0.54,0.0,0.0,2,43,Miguel Hidalgo,311
+Avenida Díaz Soto y Gama,0.54,0.0,0.0,0,46,Iztapalapa,312
+Circuito Universitario,0.53,0.0,0.0,0,,Coyoacán,313
+Eje 2 Sur Querétaro,0.53,0.0,0.0,0,"9, 99",Cuauhtémoc,314
+Eje 2 Poniente Gabriel Mancera,0.5,0.0,0.0,0,"4, 6",Benito Juárez,315
+Avenida Amsterdam,0.49,0.0,0.0,0,"9, 12",Cuauhtémoc,316
+Avenida Quetzalcóatl,0.49,0.0,0.33,0,,Venustiano Carranza,317
+Avenida Bordo de Xochiaca,0.48,0.0,0.0,0,95,Venustiano Carranza,318
+Avenida Vía Express Tapo,0.48,0.0,0.0,0,,Venustiano Carranza,319
+Viaducto Puente Vehicular Circuito Interior y Eje 6,0.48,0.0,0.0,0,15,Iztapalapa,320
+Avenida Chimalhuacán,0.47,0.0,0.0,0,,,321
+Calzada Tenayuca - Chalmita,0.46,0.0,0.0,0,,Gustavo A. Madero,322
+Avenida Fernando Alencastre,0.45,0.0,0.0,2,33,Miguel Hidalgo,323
+Avenida Oriente 172,0.45,0.0,0.0,0,3,Venustiano Carranza,324
+Avenida San Jerónimo,0.45,0.0,0.0,1,37,"Álvaro Obregón, La Magdalena Contreras",325
+Avenida Ceylán,0.42,0.0,0.0,0,,Azcapotzalco,326
+Avenida Santiago,0.42,0.0,0.0,0,"8, 14","Iztapalapa, Iztacalco, Benito Juárez",327
+Eje 1 Oriente Vía Láctea,0.42,0.0,0.0,0,16,Coyoacán,328
+Eje 4 Norte Poniente 128,0.42,0.0,0.0,0,,Gustavo A. Madero,329
+Eje 5 Sur Playa Villa del Mar,0.42,0.0,0.0,0,,"Iztacalco, Iztapalapa",330
+Eje 1 Oriente Anillo de Circunvalación,0.41,0.0,0.0,0,,"Cuauhtémoc, Venustiano Carranza",331
+Eje 4 Sur Tehuantepec,0.41,0.0,0.0,0,4,"Cuauhtémoc, Miguel Hidalgo",332
+Eje 6 Sur Ángel Urraza,0.41,0.0,0.0,0,78,Benito Juárez,333
+Avenida 604,0.4,0.0,0.0,0,29,"Gustavo A. Madero, Venustiano Carranza",334
+Avenida Cuitláhuac,0.4,0.0,0.0,0,83,Azcapotzalco,335
+Avenida Ex Hacienda Guadalupe,0.4,0.0,0.0,0,16,Iztapalapa,336
+Avenida Horacio,0.4,0.0,0.0,0,,Miguel Hidalgo,337
+Avenida José Loreto Fabela,0.4,0.0,0.0,0,,Gustavo A. Madero,338
+Avenida Uno,0.4,0.0,0.0,0,,Benito Juárez,339
+Avenida Valle de las Zapatas,0.4,0.0,0.0,0,,,340
+Calzada Ermita Iztapalapa,0.4,0.0,0.0,0,8,Iztapalapa,341
+Circuito Fuentes del Pedregal,0.4,0.0,0.0,0,44,"Tlalpan, La Magdalena Contreras",342
+Eje 2A Sur San Luis Potosí,0.4,0.0,0.0,0,"9, 99",Cuauhtémoc,343
+Avenida de la Paz,0.38,0.0,0.0,0,82,Álvaro Obregón,344
+Calzada San Simón,0.38,0.0,0.0,0,"32, 35","Cuauhtémoc, Benito Juárez",345
+Avenida Río Becerra,0.37,0.0,0.0,0,"4, 36","Álvaro Obregón, Miguel Hidalgo",346
+Avenida Xitla,0.37,0.0,0.0,0,95,Venustiano Carranza,347
+Avenida Miguel Bernard,0.36,0.0,0.0,0,70,Gustavo A. Madero,348
+Avenida Paseo de los Laureles,0.36,0.0,0.0,0,,Cuajimalpa de Morelos,349
+Prolongación Canal de Miramontes,0.36,0.0,0.0,0,10,Tlalpan,350
+Avenida Camino al Desierto de los Leones,0.35,0.0,0.0,0,82,Álvaro Obregón,351
+Avenida Tlalnepantla - Tenayuca,0.35,0.0,0.0,0,81,Gustavo A. Madero,352
+Eje 6 Norte Juan de Dios Bátiz,0.35,0.0,0.0,0,,Gustavo A. Madero,353
+Eje 6 Sur Trabajadoras Sociales,0.34,0.0,0.0,0,15,Iztapalapa,354
+Calzada Tlatilco,0.33,0.0,0.0,0,39,"Azcapotzalco, Cuauhtémoc",355
+Avenida 503,0.32,0.0,0.0,0,7,Gustavo A. Madero,356
+Avenida Francisco Villa,0.32,0.0,0.0,0,,,357
+Avenida Mar de la Tranquilidad,0.32,0.0,0.0,0,5,Coyoacán,358
+Avenida las Torres,0.32,0.0,0.0,0,,Coyoacán,359
+Avenida Puerto Mazatlán,0.31,0.0,0.0,0,,Gustavo A. Madero,360
+Avenida Toluca,0.31,0.0,0.14,0,71,Álvaro Obregón,361
+Avenida Bosque de la Reforma,0.3,0.0,0.0,0,,Miguel Hidalgo,362
+Avenida Cuauhtémoc,0.3,0.0,0.0,0,86,"Iztapalapa, Xochimilco",363
+Avenida Lago,0.3,0.0,0.0,0,32,Benito Juárez,364
+Avenida la Garita,0.3,0.0,0.0,0,10,Tlalpan,365
