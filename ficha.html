@@ -41,7 +41,7 @@ td.n { text-align: right; font-variant-numeric: tabular-nums; }
   <header><div><h1 id="tit">Prioridades ante encharcamientos</h1><p id="sub">Ciudad de México</p></div><img src="assets/logo_magg.png" alt="MÁGG"></header>
   <div class="arriba">
     <div><svg id="svg" viewBox="0 0 600 520" role="img" aria-label="Mapa de celdas de susceptibilidad"></svg>
-      <div class="ley">Susceptibilidad<i style="background:#253494"></i>Muy alta<i style="background:#2c7fb8"></i>Alta<i style="background:#41b6c4"></i>Media<i style="background:#c2410c;border-radius:50%"></i>zona crítica (número)</div></div>
+      <div class="ley">Prioridad de zona<i style="background:#a50026"></i>Urgente<i style="background:#e6461f"></i>Alta<i style="background:#fd8d3c"></i>Media<i style="background:#fecc5c"></i>Baja · Susceptibilidad de fondo<i style="background:#253494;opacity:.4"></i>Muy alta<i style="background:#2c7fb8;opacity:.4"></i>Alta</div></div>
     <div class="cifras" id="cifras"></div>
   </div>
   <h2>Zonas críticas a atender primero</h2>
@@ -56,6 +56,7 @@ td.n { text-align: right; font-variant-numeric: tabular-nums; }
 const fmt = n => Math.round(n).toLocaleString('es-MX');
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const COL = { 3: '#41b6c4', 4: '#2c7fb8', 5: '#253494' };
+const PRIO = ['#fecc5c', '#fd8d3c', '#e6461f', '#a50026'], nivelZ = id => id <= 12 ? 3 : id <= 35 ? 2 : id <= 70 ? 1 : 0;
 const A = new URLSearchParams(location.search).get('a') || '';
 const J = u => fetch(u).then(r => r.json());
 Promise.all([J('data/celdas_prioridad.geojson'), J('data/resumen.json'), J('data/alcaldias.geojson'), J('data/zonas_criticas.geojson'), J('data/avenidas.json')]).then(([cel, res, alc, zon, av]) => {
@@ -92,9 +93,10 @@ Promise.all([J('data/celdas_prioridad.geojson'), J('data/resumen.json'), J('data
   const todos = A ? alc.features : al;
   todos.forEach(f => { if (A && f.properties.nombre !== A) svg += '<path d="' + path(f.geometry) + '" fill="#eef1f3" stroke="#c9d1d7" stroke-width=".6"/>'; });
   al.forEach(f => svg += '<path d="' + path(f.geometry) + '" fill="#fff" stroke="none"/>');
-  [3, 4, 5].forEach(c => { const d = cs.filter(f => f.properties.c === c).map(f => path(f.geometry)).join(''); svg += '<path d="' + d + '" fill="' + COL[c] + '" fill-opacity="' + (c === 3 ? .5 : .9) + '"/>'; });
+  [3, 4, 5].forEach(c => { const d = cs.filter(f => f.properties.c === c).map(f => path(f.geometry)).join(''); svg += '<path d="' + d + '" fill="' + COL[c] + '" fill-opacity="' + (c === 3 ? .2 : .35) + '"/>'; });
+  zon.features.filter(f => !A || f.properties.alcaldias.split(', ').includes(A)).forEach(f => svg += '<path d="' + path(f.geometry) + '" fill="' + PRIO[nivelZ(f.properties.id)] + '" fill-opacity=".85" stroke="' + PRIO[nivelZ(f.properties.id)] + '" stroke-width=".6"/>');
   al.forEach(f => svg += '<path d="' + path(f.geometry) + '" fill="none" stroke="#14202b" stroke-width="' + (A ? 1.4 : .6) + '"/>');
-  top.forEach((p, i) => { const [x, y] = P([p.lon, p.lat]).split(',').map(Number); svg += '<circle cx="' + x + '" cy="' + y + '" r="8" fill="#c2410c" stroke="#fff" stroke-width="1"/><text x="' + x + '" y="' + (y + 3) + '" font-size="8" font-weight="700" fill="#fff" text-anchor="middle">' + p.id + '</text>'; });
+  top.forEach((p, i) => { const [x, y] = P([p.lon, p.lat]).split(',').map(Number); svg += '<circle cx="' + x + '" cy="' + y + '" r="8" fill="' + PRIO[nivelZ(p.id)] + '" stroke="#fff" stroke-width="1.2"/><text x="' + x + '" y="' + (y + 3) + '" font-size="8" font-weight="700" fill="' + (nivelZ(p.id) ? '#fff' : '#5a3d00') + '" text-anchor="middle">' + p.id + '</text>'; });
   const svgEl = document.getElementById('svg');
   svgEl.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
   svgEl.innerHTML = '<defs><clipPath id="cp"><rect width="' + W + '" height="' + H + '"/></clipPath></defs><g clip-path="url(#cp)">' + svg + '</g>';
