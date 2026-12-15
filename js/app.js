@@ -4,6 +4,11 @@
 const CL = { 3: ['Media', '#41b6c4'], 4: ['Alta', '#2c7fb8'], 5: ['Muy alta', '#253494'] };
 const SIS_COL = { 'Metro': '#e2571e', 'Metrobús': '#b0001e', 'Tren Ligero': '#0a7a3e', 'Trolebús': '#1d4f9c', 'Cablebús': '#6b3fa0', 'Suburbano': '#555' };
 const NIVEL = [['Sin lluvia relevante', '#e5e9ec', 99], ['Moderada', '#f6c343', 5], ['Fuerte', '#f08a24', 4], ['Muy fuerte', '#d7301f', 3]];
+// Prioridad de zona por lugar en la ciudad (el id de zona ya es su lugar): 1–12 Urgente, 13–35 Alta, 36–70 Media, 71+ Baja
+const PRIO = [['Baja', '#fecc5c', '#5a3d00'], ['Media', '#fd8d3c', '#fff'], ['Alta', '#e6461f', '#fff'], ['Urgente', '#a50026', '#fff']];
+const nivelZ = id => id <= 12 ? 3 : id <= 35 ? 2 : id <= 70 ? 1 : 0;
+const numZ = id => { const n = PRIO[nivelZ(id)]; return '<span class="zona-num" style="background:' + n[1] + ';color:' + n[2] + '">' + id + '</span>'; };
+const COL_AV = c => c === 'Muy alta' ? '#2d1e5e' : '#7b6fb0';
 const fmt = n => Math.round(n).toLocaleString('es-MX');
 const fmt1 = n => (Math.round(n * 10) / 10).toLocaleString('es-MX');
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -42,7 +47,8 @@ function popupCelda(p) {
 
 function estiloCelda(f) {
   const p = f.properties, fuera = ALC && p.a !== ALC;
-  return { stroke: false, fillColor: CL[p.c][1], fillOpacity: VISTA === 'lluvia' ? 0.12 : fuera ? 0.18 : (p.c === 3 ? 0.45 : 0.8) };
+  const fondo = VISTA !== 'lista';
+  return { stroke: false, fillColor: CL[p.c][1], fillOpacity: VISTA === 'lluvia' ? 0.12 : fuera ? 0.12 : fondo ? (p.c === 3 ? 0.18 : 0.32) : (p.c === 3 ? 0.45 : 0.8) };
 }
 
 function leyenda() {
@@ -52,9 +58,11 @@ function leyenda() {
 }
 function pintarLeyenda() {
   const d = $('leyenda'); if (!d) return;
-  let h = '<b>Susceptibilidad</b>' + [5, 4, 3].map(k => '<i style="background:' + CL[k][1] + '"></i>' + CL[k][0]).join('<br>');
-  if (map.hasLayer(CAPA.zon)) h += '<br><i style="background:none;border:2px solid #c2410c"></i>Zona crítica';
-  if (map.hasLayer(CAPA.av)) h += '<br><i style="background:#b4123a;height:4px"></i>Avenida en Muy alta<br><i style="background:#e8590c;height:4px"></i>Avenida en Alta';
+  let h = '';
+  if (map.hasLayer(CAPA.zon) && VISTA !== 'lista' && VISTA !== 'lluvia') h += '<b>Prioridad de zona</b>' + PRIO.slice().reverse().map(n => '<i style="background:' + n[1] + '"></i>' + n[0]).join('<br>') + '<br><b style="margin-top:6px">Susceptibilidad (fondo)</b>';
+  else h += '<b>Susceptibilidad</b>';
+  h += [5, 4, 3].map(k => '<i style="background:' + CL[k][1] + '"></i>' + CL[k][0]).join('<br>');
+  if (map.hasLayer(CAPA.av)) h += '<br><i style="background:#2d1e5e;height:4px"></i>Avenida en Muy alta<br><i style="background:#7b6fb0;height:4px"></i>Avenida en Alta';
   if (VISTA === 'lluvia') h += '<br><b style="margin-top:6px">Vigilancia</b>' + NIVEL.slice(1).map(n => '<i style="background:' + n[1] + '"></i>' + n[0]).join('<br>');
   if (map.hasLayer(CAPA.est)) h += '<br><b style="margin-top:6px">Estaciones</b>' + Object.keys(SIS_COL).map(k => '<i style="background:' + SIS_COL[k] + ';border-radius:50%"></i>' + k).join('<br>');
   d.innerHTML = h;
@@ -72,9 +80,9 @@ Promise.all([getJSON('data/celdas_prioridad.geojson'), getJSON('data/resumen.jso
   CAPA.est = L.geoJSON(est, { pointToLayer: (f, ll) => L.circleMarker(ll, { radius: 4, color: '#fff', weight: 1, fillColor: SIS_COL[f.properties.sistema] || '#333', fillOpacity: 1 }),
     onEachFeature: (f, l) => l.bindPopup('<b>' + esc(f.properties.stop_name) + '</b><br>' + esc(f.properties.sistema) + ' · línea ' + esc(f.properties.linea) + '<br>' + (f.properties.clase ? 'Celda de susceptibilidad ' + ['', 'Muy baja', 'Baja', 'Media', 'Alta', 'Muy alta'][f.properties.clase] + ' (' + f.properties.indice + ')' : 'Fuera de la zona urbana analizada')) });
   CAPA.zon = L.geoJSON(zon, { style: estiloZona, onEachFeature: (f, l) => l.bindPopup(() => popupZona(f.properties), { maxWidth: 330 }) }).addTo(map);
-  CAPA.zonEtq = L.layerGroup(zon.features.map(f => L.marker([f.properties.lat, f.properties.lon], { icon: L.divIcon({ className: 'etq-zona', html: '<span>' + f.properties.id + '</span>', iconSize: [22, 22] }), keyboard: false })
+  CAPA.zonEtq = L.layerGroup(zon.features.map(f => L.marker([f.properties.lat, f.properties.lon], { icon: L.divIcon({ className: 'etq-zona', html: '<span style="background:' + PRIO[nivelZ(f.properties.id)][1] + ';color:' + PRIO[nivelZ(f.properties.id)][2] + '">' + f.properties.id + '</span>', iconSize: [22, 22] }), keyboard: false })
     .on('click', () => irAZona(f.properties)))).addTo(map);
-  CAPA.av = L.geoJSON(avg, { style: f => ({ color: f.properties.clase === 'Muy alta' ? '#b4123a' : '#e8590c', weight: 5, opacity: 0.9, lineCap: 'round' }),
+  CAPA.av = L.geoJSON(avg, { style: f => ({ color: COL_AV(f.properties.clase), weight: 5, opacity: 0.9, lineCap: 'round' }),
     onEachFeature: (f, l) => l.bindPopup(() => popupAv(AV.find(a => a.id === f.properties.id_via))) });
   CAPA.zonBounds = {}; CAPA.zon.eachLayer(l => CAPA.zonBounds[l.feature.properties.id] = l.getBounds());
   CAPA.avCapas = {}; CAPA.av.eachLayer(l => (CAPA.avCapas[l.feature.properties.id_via] = CAPA.avCapas[l.feature.properties.id_via] || []).push(l));
@@ -235,14 +243,14 @@ function pintarHoras(alcs, sim) {
 }
 
 // ---------- Zonas críticas ----------
-function estiloZona(f) { const fuera = ALC && f.properties.alcaldia !== ALC; return { color: '#c2410c', weight: fuera ? 1 : 2, opacity: fuera ? 0.35 : 0.95, fill: true, fillOpacity: 0, dashArray: null }; }
+function estiloZona(f) { const fuera = ALC && !f.properties.alcaldias.split(', ').includes(ALC), n = PRIO[nivelZ(f.properties.id)]; const ver = VISTA !== 'lista' && VISTA !== 'lluvia'; return { color: n[1], weight: fuera ? 1 : 1.5, opacity: fuera ? 0.4 : 1, fill: true, fillColor: n[1], fillOpacity: !ver ? 0 : fuera ? 0.15 : 0.7 }; }
 function textoExpuesto(p) {
   return [p.est ? p.est + ' estaciones' : '', p.des ? p.des + ' desniveles' : '', p.esc >= 1 ? fmt(p.esc) + ' escuelas' : '', p.hos >= 0.5 ? fmt1(p.hos) + ' hospitales' : ''].filter(Boolean).join(' · ') || '—';
 }
 function popupZona(p) {
   const avs = AV.filter(a => a.zonas.includes(p.id)).slice(0, 5).map(a => esc(a.via));
   return '<div class="ficha-pop"><h3><span class="zona-num">' + p.id + '</span> ' + esc(p.nombre) + '</h3>' +
-    'Prioridad <b>' + p.puntaje + '</b> / 100 · ' + p.celdas + ' celdas (' + fmt1(p.km2) + ' km²), ' + p.muy_alta + ' Muy alta' +
+    'Prioridad <b>' + PRIO[nivelZ(p.id)][0].toLowerCase() + '</b> (' + p.puntaje + ' / 100) · ' + p.celdas + ' celdas (' + fmt1(p.km2) + ' km²), ' + p.muy_alta + ' Muy alta' +
     '<table><tr><td>Alcaldía</td><td>' + esc(p.alcaldias) + '</td></tr>' +
     '<tr><td>Personas (est.)</td><td>' + fmt(p.pob) + ' · ' + fmt(p.viv) + ' viviendas</td></tr>' +
     '<tr><td>Reportes 2016–18</td><td>' + p.rep + '</td></tr>' +
@@ -261,7 +269,7 @@ function pintarZonas() {
     .map(x => '<div class="cifra ' + x[0] + '"><b>' + x[1] + '</b><span>' + x[2] + '</span></div>').join('');
   $('tablaZ').querySelector('tbody').innerHTML = LZ.map((p, i) => '<tr data-i="' + i + '"><td data-l="#"><span class="zona-num">' + p.id + '</span></td><td data-l="Zona">' + esc(p.nombre) + '<span class="sub">' + esc(p.alcaldias) + '</span></td>' +
     '<td data-l="Área" class="num">' + fmt1(p.km2) + ' km²<span class="sub">' + p.celdas + ' celdas</span></td><td data-l="Personas" class="num">' + fmt(p.pob) + '</td><td data-l="Expuesto">' + textoExpuesto(p) + '</td>' +
-    '<td data-l="Reportes" class="num">' + p.rep + '</td><td data-l="Prioridad" class="num"><b>' + p.puntaje + '</b></td></tr>').join('') || '<tr><td colspan="7">No hay zonas críticas en este ámbito.</td></tr>';
+    '<td data-l="Reportes" class="num">' + p.rep + '</td><td data-l="Prioridad" class="num"><b>' + p.puntaje + '</b><span class="sub">' + PRIO[nivelZ(p.id)][0] + '</span></td></tr>').join('') || '<tr><td colspan="7">No hay zonas críticas en este ámbito.</td></tr>';
 }
 function irAZona(p) {
   const b = CAPA.zonBounds[p.id]; if (!b) return;
@@ -279,7 +287,7 @@ function popupAv(a) {
     '<tr><td>Km en Muy alta</td><td>' + fmt1(a.km_muy_alta) + '</td></tr><tr><td>Km en Alta o más</td><td>' + fmt1(a.km) + '</td></tr>' +
     '<tr><td>Km deprimidos</td><td>' + fmt1(a.km_deprimido) + '</td></tr><tr><td>Pasos a desnivel</td><td>' + a.desniveles + '</td></tr>' +
     '<tr><td>Alcaldías</td><td>' + esc(a.alcaldias) + '</td></tr>' +
-    (a.zonas.length ? '<tr><td>Zonas críticas</td><td>' + a.zonas.map(z => '<span class="zona-num">' + z + '</span>').join(' ') + '</td></tr>' : '') + '</table></div>';
+    (a.zonas.length ? '<tr><td>Zonas críticas</td><td>' + a.zonas.map(z => numZ(z)).join(' ') + '</td></tr>' : '') + '</table></div>';
 }
 let LA = [];
 function pintarAvenidas() {
@@ -290,13 +298,13 @@ function pintarAvenidas() {
     .map(x => '<div class="cifra ' + x[0] + '"><b>' + x[1] + '</b><span>' + x[2] + '</span></div>').join('');
   $('tablaA').querySelector('tbody').innerHTML = LA.slice(0, 150).map((a, i) => '<tr data-i="' + i + '"><td data-l="#" class="num">' + (i + 1) + '</td><td data-l="Vialidad">' + esc(a.via) + '<span class="sub">' + esc(a.alcaldias) + '</span></td>' +
     '<td data-l="Km Muy alta" class="num"><b>' + fmt1(a.km_muy_alta) + '</b></td><td data-l="Km Alta o más" class="num">' + fmt1(a.km) + '</td><td data-l="Desniveles" class="num">' + a.desniveles + '</td>' +
-    '<td data-l="Zonas">' + (a.zonas.slice(0, 6).map(z => '<span class="zona-num">' + z + '</span>').join(' ') + (a.zonas.length > 6 ? ' …' : '') || '—') + '</td></tr>').join('') || '<tr><td colspan="6">Sin resultados.</td></tr>';
+    '<td data-l="Zonas">' + (a.zonas.slice(0, 6).map(z => numZ(z)).join(' ') + (a.zonas.length > 6 ? ' …' : '') || '—') + '</td></tr>').join('') || '<tr><td colspan="6">Sin resultados.</td></tr>';
 }
 function norm(t) { return String(t || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim(); }
 function irAAvenida(a) {
   const ls = CAPA.avCapas[a.id]; if (!ls) return;
   CAPA.av.addTo(map); pintarLeyenda();
-  CAPA.av.setStyle(f => ({ color: f.properties.clase === 'Muy alta' ? '#b4123a' : '#e8590c', weight: f.properties.id_via === a.id ? 8 : 3, opacity: f.properties.id_via === a.id ? 1 : 0.35, lineCap: 'round' }));
+  CAPA.av.setStyle(f => ({ color: COL_AV(f.properties.clase), weight: f.properties.id_via === a.id ? 8 : 3, opacity: f.properties.id_via === a.id ? 1 : 0.35, lineCap: 'round' }));
   const b = L.featureGroup(ls).getBounds();
   map.flyToBounds(b, { padding: [30, 30], maxZoom: 16, duration: 0.8 });
   map.once('moveend', () => L.popup().setLatLng(b.getCenter()).setContent(popupAv(a)).openOn(map));
@@ -336,8 +344,8 @@ function mostrarVista(v) {
   if (!CAPA.vig) return;
   if (v === 'lluvia') { CAPA.vig.addTo(map); pintarLluvia(); } else map.removeLayer(CAPA.vig);
   if (v === 'avenidas') CAPA.av.addTo(map);
-  else CAPA.av.setStyle(f => ({ color: f.properties.clase === 'Muy alta' ? '#b4123a' : '#e8590c', weight: 5, opacity: 0.9, lineCap: 'round' }));
-  CAPA.cel.setStyle(estiloCelda);
+  else CAPA.av.setStyle(f => ({ color: COL_AV(f.properties.clase), weight: 5, opacity: 0.9, lineCap: 'round' }));
+  CAPA.cel.setStyle(estiloCelda); CAPA.zon.setStyle(estiloZona);
   pintarLeyenda();
 }
 document.getElementById('pestanas').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; mostrarVista(b.dataset.p); escribirHash(); });
