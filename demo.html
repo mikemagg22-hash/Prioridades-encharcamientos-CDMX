@@ -23,6 +23,27 @@
 .barrasA .riel { background: var(--gris); height: 16px; border-radius: 4px; overflow: hidden; } .barrasA .riel i { display: block; height: 100%; background: #253494; }
 .marca-sim { position: absolute; z-index: 500; left: 50%; top: 10px; transform: translateX(-50%); background: rgba(143,36,0,.9); color: #fff; font: 700 12px Inter, sans-serif; padding: 4px 10px; border-radius: 12px; pointer-events: none; }
 #mapa { position: relative; }
+.control-sim { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 10px 0 8px; }
+.reloj { background: #0b1520; color: #7cf0c5; font: 700 30px/1 ui-monospace, Menlo, monospace; padding: 8px 12px; border-radius: 8px; min-width: 128px; }
+.reloj small { display: block; font: 500 11px Inter, sans-serif; color: #9fb3c3; margin-top: 3px; }
+.vel { font-size: 13px; color: var(--suave); display: flex; flex-direction: column; }
+.progreso { height: 6px; background: var(--gris); border-radius: 3px; overflow: hidden; margin-bottom: 12px; } .progreso i { display: block; height: 100%; width: 0; background: #e6461f; transition: width .3s; }
+.feed { list-style: none; padding: 0; margin: 0; max-height: 300px; overflow-y: auto; border: 1px solid var(--linea); border-radius: 8px; }
+.feed li { display: grid; grid-template-columns: 46px 12px minmax(0,1fr); gap: 8px; align-items: start; padding: 7px 10px; border-bottom: 1px solid var(--linea); font-size: 13.5px; cursor: pointer; animation: entra .5s ease-out; }
+.feed li:hover { background: #fff4ec; } .feed li.vacio { display: block; color: var(--suave); cursor: default; }
+.feed time { font-variant-numeric: tabular-nums; color: var(--suave); font-size: 12.5px; }
+.feed i { width: 12px; height: 12px; border-radius: 50%; margin-top: 3px; }
+@keyframes entra { from { background: #ffe8d6; transform: translateX(-6px); } to { background: transparent; transform: none; } }
+
+.est-p b { position: absolute; left: 50%; top: 50%; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.35); transition: background .4s, transform .4s; }
+.est-p.a2 b::after, .est-p.a3 b::after { content: ""; position: absolute; inset: -6px; border-radius: 50%; border: 3px solid currentColor; animation: pulso 1.4s ease-out infinite; }
+.est-p.a3 b::after { animation-duration: .9s; }
+@keyframes pulso { from { transform: scale(.6); opacity: 1; } to { transform: scale(2.4); opacity: 0; } }
+.zona-roja { animation: parpadea 1.2s ease-in-out infinite; }
+@keyframes parpadea { 50% { fill-opacity: .35; } }
+.vivo-tag { position: absolute; z-index: 500; left: 10px; bottom: 26px; background: rgba(11,21,32,.85); color: #fff; padding: 8px 12px; border-radius: 8px; font: 600 13px Inter, sans-serif; pointer-events: none; }
+.vivo-tag span { display: block; font: 700 22px ui-monospace, monospace; color: #7cf0c5; }
+@media (prefers-reduced-motion: reduce) { .est-p b::after, .zona-roja { animation: none !important; } }
 </style>
 </head>
 <body>
@@ -34,7 +55,7 @@
   <button role="tab" data-p="datos" class="activa">Qué datos pedimos</button>
   <button role="tab" data-p="validacion">Validación 2019–2026</button>
   <button role="tab" data-p="coladeras">Coladeras y prioridad</button>
-  <button role="tab" data-p="tormenta">Tormenta en curso</button>
+  <button role="tab" data-p="tormenta">● Tormenta en vivo</button>
 </nav>
 <div id="cuerpo">
   <section id="panel">
@@ -83,17 +104,33 @@
     </div>
 
     <div class="vista" id="v-tormenta">
-      <h1>Tormenta en curso: a dónde mandar cuadrillas <span class="sello">SIMULADO</span></h1>
-      <p class="lead">Con la lluvia de los pluviómetros en tiempo real, la herramienta cruzaría cuánto está lloviendo en cada zona crítica con su prioridad, y propondría el orden de atención y el cárcamo más cercano.</p>
-      <div class="cifras" id="cifrasTor"></div>
-      <h2>Zonas a atender primero</h2>
-      <div class="scroll"><table id="tablaTor" class="stack"><thead><tr><th>#</th><th>Zona</th><th>Lluvia</th><th>Prioridad</th><th>Cárcamo más cercano</th></tr></thead><tbody></tbody></table></div>
-      <p class="nota">Atención = lluvia en la zona (interpolada de los pluviómetros) × prioridad ajustada. Tormenta, pluviómetros y cárcamos son inventados.</p>
+      <h1>Tormenta en vivo <span class="sello">SIMULADO</span></h1>
+      <p class="lead">Así se vería la herramienta conectada a los pluviómetros de SEGIAGUA: cada 5 minutos llegan lecturas, las estaciones que rebasan un umbral lanzan una alerta y las zonas críticas cambian de color según la lluvia acumulada.</p>
+      <div class="control-sim">
+        <div class="reloj"><span id="reloj">16:00</span><small id="relojSub">Listo para iniciar</small></div>
+        <button id="btnPlay" class="boton">▶ Iniciar</button>
+        <button id="btnReset" class="sec">Reiniciar</button>
+        <label class="vel">Velocidad <select id="selVel"><option value="1000">Normal</option><option value="450" selected>Rápida</option><option value="180">Muy rápida</option></select></label>
+      </div>
+      <div class="progreso"><i id="barraT"></i></div>
+      <div class="cifras" id="cifrasVivo"></div>
+      <h2>Lluvia promedio en la ciudad (mm/h)</h2>
+      <svg id="hieto" viewBox="0 0 600 110" preserveAspectRatio="none" role="img" aria-label="Lluvia promedio por intervalo"></svg>
+      <h2>Alertas</h2>
+      <ol id="feed" class="feed"><li class="vacio">Sin alertas todavía. Pulsa Iniciar.</li></ol>
+      <h2>Zonas a atender ahora</h2>
+      <div class="scroll"><table id="tablaTor" class="stack"><thead><tr><th>#</th><th>Zona</th><th>Acumulado</th><th>Nivel</th><th>Cárcamo más cercano</th></tr></thead><tbody></tbody></table></div>
+      <table class="reglas"><thead><tr><th>Nivel (ejemplo)</th><th>Pluviómetro: intensidad</th><th>Zona: lluvia acumulada</th></tr></thead><tbody>
+        <tr><td><i class="n1"></i>Amarilla</td><td>10 a 20 mm/h</td><td>10 a 20 mm</td></tr>
+        <tr><td><i class="n2"></i>Naranja</td><td>20 a 40 mm/h</td><td>20 a 40 mm</td></tr>
+        <tr><td><i class="n3"></i>Roja</td><td>40 mm/h o más</td><td>40 mm o más</td></tr>
+      </tbody></table>
+      <p class="nota">Tormenta, lecturas, alertas y cárcamos son inventados; las estaciones de transporte y las zonas críticas son las reales de la herramienta. Los umbrales son una propuesta para calibrar con la SGIRPC y SEGIAGUA; no sustituyen el Sistema de Alerta Temprana oficial.</p>
     </div>
   </section>
   <main id="mapa" aria-label="Mapa"><div class="marca-sim">DATOS SIMULADOS</div></main>
 </div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="js/demo.js?v=1"></script>
+<script src="js/demo.js?v=2"></script>
 </body>
 </html>
