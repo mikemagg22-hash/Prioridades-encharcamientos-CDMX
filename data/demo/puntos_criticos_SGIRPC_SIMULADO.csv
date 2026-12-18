@@ -1,0 +1,364 @@
+﻿id_punto,alcaldia,colonia,nivel,lat,lon
+PC-001,Iztapalapa,San Francisco Culhuacan,Alto,19.33731,-99.10894
+PC-002,Iztapalapa,Lomas de Zaragoza,Alto,19.37456,-99.07825
+PC-003,Iztacalco,El Rodeo,Alto,19.39028,-99.08534
+PC-004,Iztapalapa,Santiago Acahualtepec,Bajo,19.35115,-99.01265
+PC-005,Iztapalapa,San Andres Tomatlan,Medio,19.32757,-99.10137
+PC-006,Iztapalapa,8va. Ampliacion San Miguel,Medio,19.35524,-99.08448
+PC-007,Iztapalapa,Citlali,Alto,19.34426,-99.02139
+PC-008,Iztapalapa,Casa Blanca,Alto,19.31553,-99.06577
+PC-009,Gustavo A. Madero,Nueva Industrial Vallejo,Bajo,19.51461,-99.15448
+PC-010,Benito Juárez,Narvarte,Alto,19.40337,-99.15527
+PC-011,Iztapalapa,Santa Martha Acatitla,Alto,19.36075,-98.99967
+PC-012,Iztapalapa,Ampliacion Sinatel,Medio,19.36538,-99.13034
+PC-013,Iztapalapa,Francisco Villa,Medio,19.34037,-99.06258
+PC-014,Iztapalapa,Reforma Politica,Medio,19.3457,-99.02666
+PC-015,Gustavo A. Madero,Felipe Angeles,Bajo,19.45388,-99.10871
+PC-016,Iztapalapa,Ejercito de Agua Prieta,Alto,19.36942,-99.03482
+PC-017,Iztacalco,Agricola Oriental,Alto,19.3959,-99.07058
+PC-018,Iztapalapa,Juan Escutia,Medio,19.38465,-99.03586
+PC-019,Iztapalapa,Los Cipreses,Alto,19.35623,-99.10414
+PC-020,Tlalpan,,Bajo,19.26333,-99.1729
+PC-021,Iztapalapa,Lomas Estrella,Medio,19.32228,-99.09184
+PC-022,Coyoacán,,Alto,19.34867,-99.12924
+PC-023,Iztapalapa,Zona Urbana Ejidal Santa Martha Acatitla,Bajo,19.37287,-99.01526
+PC-024,Azcapotzalco,Defensores de la República,Medio,19.47564,-99.14649
+PC-025,Iztapalapa,Desarrollo Urbano Quetzalcoatl,Alto,19.32732,-99.0231
+PC-026,Venustiano Carranza,Cuatro Arboles,Medio,19.41303,-99.08168
+PC-027,Iztapalapa,Lomas de Zaragoza,Medio,19.35743,-98.99526
+PC-028,Iztapalapa,El Retoño,Medio,19.37066,-99.12184
+PC-029,Iztapalapa,El Triunfo,Medio,19.37566,-99.12161
+PC-030,Iztapalapa,Reforma Politica,Alto,19.34332,-99.03134
+PC-031,Iztapalapa,Sideral,Alto,19.37368,-99.05911
+PC-032,Tlalpan,Pedregal de San Nicolas 1ra. sección,Alto,19.29058,-99.23936
+PC-033,Iztapalapa,Ermita Iztapalapa,Alto,19.35093,-99.0727
+PC-034,Iztapalapa,,Bajo,19.34122,-99.04557
+PC-035,Gustavo A. Madero,Javier Negrete,Medio,19.52156,-99.14731
+PC-036,Iztapalapa,San Andres Tomatlan,Medio,19.32895,-99.10704
+PC-037,Iztapalapa,Barrio San Miguel,Alto,19.35535,-99.08144
+PC-038,Iztapalapa,Pueblo Santa Martha Acatitla,Medio,19.36201,-99.0031
+PC-039,Miguel Hidalgo,Lomas de Virreyes,Bajo,19.4322,-99.21071
+PC-040,Iztapalapa,Lomas Estrella 2da. sección,Medio,19.31799,-99.09723
+PC-041,Xochimilco,Residencial Coapa,Alto,19.28948,-99.11413
+PC-042,Cuauhtémoc,Doctores,Medio,19.41948,-99.14753
+PC-043,Iztapalapa,Banjidal,Medio,19.36755,-99.13834
+PC-044,Iztapalapa,Lomas Estrella,Alto,19.31938,-99.0876
+PC-045,Iztapalapa,Ejercito Constitucionalista-Uh,Alto,19.39223,-99.0498
+PC-046,Gustavo A. Madero,Residencial Zacatenco,Bajo,19.49011,-99.11943
+PC-047,Iztapalapa,Ejercito de Agua Prieta,Alto,19.36523,-99.03744
+PC-048,Iztapalapa,Barrio Santa Barbara,Medio,19.37207,-99.09968
+PC-049,Iztapalapa,Uh. Vicente Guerrero,Medio,19.36199,-99.05836
+PC-050,Iztapalapa,Pueblo San Lorenzo Xicotencatl,Alto,19.38433,-99.03274
+PC-051,Iztapalapa,Unidad Modelo,Medio,19.36127,-99.12912
+PC-052,Iztapalapa,Central de Abastos,Medio,19.37524,-99.09206
+PC-053,Miguel Hidalgo,Escandon I sección,Medio,19.40234,-99.17934
+PC-054,Iztapalapa,Uh. Vicente Guerrero,Medio,19.35336,-99.04944
+PC-055,Miguel Hidalgo,Irrigacion,Medio,19.44204,-99.21339
+PC-056,Iztapalapa,Francisco Villa,Alto,19.34224,-99.06084
+PC-057,Iztapalapa,Uh. Vicente Guerrero,Alto,19.35807,-99.0512
+PC-058,Álvaro Obregón,,Medio,19.37861,-99.20325
+PC-059,Iztapalapa,,Medio,19.37549,-99.09677
+PC-060,Xochimilco,Uh. Nativitas,Medio,19.25217,-99.10419
+PC-061,Iztapalapa,El Prado,Medio,19.35781,-99.1348
+PC-062,Iztapalapa,Los Cipreses,Medio,19.35639,-99.10903
+PC-063,Álvaro Obregón,San Angel,Bajo,19.34834,-99.19119
+PC-064,Iztapalapa,Santa Martha Acatitla,Bajo,19.36961,-99.01866
+PC-065,Miguel Hidalgo,Torre Blanca,Alto,19.4578,-99.19529
+PC-066,Iztapalapa,Santa Martha Acatitla,Alto,19.35993,-98.99971
+PC-067,Coyoacán,Olimpica,Medio,19.30494,-99.1613
+PC-068,Benito Juárez,Mixcoac,Alto,19.37321,-99.18678
+PC-069,Iztapalapa,El Triunfo,Medio,19.37664,-99.1225
+PC-070,Miguel Hidalgo,Pensil Sur,Alto,19.44273,-99.19275
+PC-071,Iztapalapa,Heroes de Churubusco,Medio,19.35913,-99.11644
+PC-072,Iztapalapa,El Rodeo,Medio,19.39105,-99.08377
+PC-073,Iztapalapa,,Alto,19.37316,-99.04571
+PC-074,Iztapalapa,Sector Popular,Medio,19.36864,-99.12125
+PC-075,Coyoacán,San Ignacio,Medio,19.30158,-99.14561
+PC-076,Coyoacán,Ejido Viejo Santa Ursula Coapa,Alto,19.30436,-99.14034
+PC-077,Iztapalapa,Año de Juarez,Medio,19.32,-99.0755
+PC-078,Iztapalapa,Barrio San Miguel,Medio,19.35448,-99.08285
+PC-079,Venustiano Carranza,Granjas México,Bajo,19.40943,-99.09897
+PC-080,Cuauhtémoc,Peralvillo,Medio,19.46463,-99.13856
+PC-081,Benito Juárez,Narvarte Poniente,Bajo,19.38586,-99.15691
+PC-082,Iztapalapa,San Lorenzo Xicotencatl,Alto,19.38213,-99.03388
+PC-083,Iztapalapa,Uh. Vicente Guerrero,Medio,19.35944,-99.05151
+PC-084,Iztapalapa,San Francisco Culhuacan,Alto,19.34312,-99.03829
+PC-085,Iztapalapa,Sector Popular,Medio,19.36817,-99.11722
+PC-086,Cuauhtémoc,Atlampa,Medio,19.45486,-99.15141
+PC-087,Iztapalapa,Paseos de Churubusco,Medio,19.38419,-99.07756
+PC-088,Iztapalapa,Emiliano Zapata Fraccionamiento Popular,Medio,19.34274,-99.11204
+PC-089,Iztapalapa,Barrio San Ignacio,Bajo,19.36734,-99.09731
+PC-090,Iztapalapa,Cuchilla del Moral,Alto,19.38273,-99.06635
+PC-091,Iztapalapa,Santa Martha Acatitla,Bajo,19.36339,-99.00343
+PC-092,Iztacalco,Granjas México,Medio,19.39543,-99.09447
+PC-093,Gustavo A. Madero,,Alto,19.52332,-99.14827
+PC-094,Iztapalapa,Agricola Oriental,Medio,19.39068,-99.05482
+PC-095,Iztapalapa,El Retoño,Medio,19.3666,-99.12746
+PC-096,Iztapalapa,Zona Urbana Ejidal Santa Martha Acatitla Norte,Medio,19.37724,-99.01059
+PC-097,Iztapalapa,Chinampac de Juarez,Bajo,19.3889,-99.04205
+PC-098,Iztapalapa,,Alto,19.34434,-99.0769
+PC-099,Iztapalapa,El Retoño,Medio,19.36632,-99.12722
+PC-100,Gustavo A. Madero,,Alto,19.50312,-99.13259
+PC-101,Benito Juárez,Portales Sur,Bajo,19.3658,-99.1462
+PC-102,Cuauhtémoc,Condesa,Medio,19.41038,-99.1769
+PC-103,Gustavo A. Madero,Nueva Atzacoalco,Bajo,19.50239,-99.0764
+PC-104,Gustavo A. Madero,Industrial,Medio,19.48279,-99.12742
+PC-105,Iztapalapa,Uh. Ejercito de Oriente Zona Peñon,Alto,19.36874,-99.02919
+PC-106,Iztapalapa,Lomas de Zaragoza,Medio,19.35911,-98.99444
+PC-107,Iztapalapa,Juan Escutia,Alto,19.3877,-99.03901
+PC-108,Iztapalapa,Santiago Acahualtepec,Alto,19.35054,-99.01203
+PC-109,Iztapalapa,Santa Martha Acatitla,Alto,19.36204,-98.99997
+PC-110,Coyoacán,Popular Emiliano Zapata,Bajo,19.31042,-99.1084
+PC-111,Iztapalapa,San Francisco Culhuacan,Medio,19.342,-99.03589
+PC-112,Iztapalapa,Año de Juarez,Bajo,19.31589,-99.07728
+PC-113,Iztapalapa,Barrio San Ignacio,Medio,19.3676,-99.09761
+PC-114,Iztapalapa,,Bajo,19.32906,-99.06781
+PC-115,Miguel Hidalgo,Tacubaya,Medio,19.39972,-99.18302
+PC-116,Iztapalapa,Barrio San Lucas,Medio,19.35697,-99.08621
+PC-117,Iztapalapa,Uh Mirasoles,Alto,19.32021,-99.07979
+PC-118,Iztapalapa,Los Cipreses,Medio,19.3527,-99.11048
+PC-119,Iztapalapa,El Triunfo,Medio,19.37479,-99.12296
+PC-120,Iztapalapa,Zona Urbana Ejidal Santa Maria Aztahuacan,Alto,19.36191,-99.03968
+PC-121,Gustavo A. Madero,Juan Gonzalez Romero,Alto,19.50576,-99.08391
+PC-122,Cuauhtémoc,Roma Norte,Alto,19.42073,-99.16915
+PC-123,Gustavo A. Madero,Lomas de la Palma,Alto,19.53589,-99.15768
+PC-124,Iztapalapa,Leyes de Reforma,Alto,19.38323,-99.07043
+PC-125,Iztapalapa,Pueblo Santa Martha Acatitla,Bajo,19.36875,-99.01166
+PC-126,Venustiano Carranza,La Cruz,Medio,19.40651,-99.11415
+PC-127,Iztapalapa,Citlali,Bajo,19.3432,-99.02122
+PC-128,Venustiano Carranza,4 Arboles,Alto,19.41855,-99.08336
+PC-129,Iztapalapa,Los Reyes Culhuacan,Medio,19.34398,-99.10701
+PC-130,Iztapalapa,Banjidal,Bajo,19.3633,-99.13391
+PC-131,Iztapalapa,Barrio Santa Barbara,Alto,19.36587,-99.10595
+PC-132,Iztapalapa,2da. Ampliacion Santiago Acahualtepec,Medio,19.35368,-99.01204
+PC-133,Benito Juárez,Portales Sur,Alto,19.36166,-99.15136
+PC-134,Iztapalapa,San Andres Tomatlan,Alto,19.32901,-99.10692
+PC-135,Tlalpan,La Joya,Alto,19.28212,-99.17418
+PC-136,Iztapalapa,Los Reyes Culhuacan,Medio,19.34167,-99.10638
+PC-137,Iztapalapa,Central de Abastos,Medio,19.37451,-99.08567
+PC-138,Iztapalapa,Los Cipreses,Medio,19.35925,-99.11045
+PC-139,La Magdalena Contreras,San Jeronimo Lidice,Medio,19.32437,-99.23947
+PC-140,Coyoacán,,Medio,19.32427,-99.17458
+PC-141,Benito Juárez,Alamos,Alto,19.39319,-99.1355
+PC-142,Iztapalapa,Barrio Santa Barbara,Medio,19.37324,-99.10401
+PC-143,Cuajimalpa de Morelos,Pueblo el Contadero,Medio,19.37917,-99.25785
+PC-144,,Nueva Industrial Vallejo,Medio,19.50376,-99.15831
+PC-145,Iztapalapa,Uh. Vicente Guerrero,Medio,19.36564,-99.0486
+PC-146,Venustiano Carranza,La Estacion,Medio,19.41641,-99.07262
+PC-147,Miguel Hidalgo,Cuauhtemoc.,Medio,19.42704,-99.17641
+PC-148,Iztapalapa,Juan Escutia,Bajo,19.38657,-99.03767
+PC-149,La Magdalena Contreras,Puente Sierra-Fracc,Bajo,19.32901,-99.21112
+PC-150,Venustiano Carranza,La Cruz,Medio,19.40743,-99.11301
+PC-151,Coyoacán,Los Reyes,Alto,19.33576,-99.15267
+PC-152,Coyoacán,,Medio,19.32503,-99.18933
+PC-153,Iztapalapa,Pueblo Santa Martha Acatitla,Medio,19.36121,-99.00255
+PC-154,Iztapalapa,Sector Popular,Medio,19.36834,-99.11977
+PC-155,Xochimilco,Barrio 18,Medio,19.28135,-99.11803
+PC-156,Álvaro Obregón,Fortin de Chimalistac - Fracc,Bajo,19.34682,-99.18202
+PC-157,Iztapalapa,Zona Urbana Ejidal Santa Maria Aztahuacan,Bajo,19.36129,-99.03973
+PC-158,Cuauhtémoc,San Miguel Chapultepec 1ra. sección,Medio,19.41297,-99.18134
+PC-159,Miguel Hidalgo,Bosque de Chapultepec Iii sección,Alto,19.42534,-99.18572
+PC-160,Venustiano Carranza,Pantitlan,Alto,19.42016,-99.09578
+PC-161,Iztapalapa,Los Reyes Culhuacan,Medio,19.34734,-99.10999
+PC-162,Iztapalapa,La Colmena,Alto,19.37059,-99.00011
+PC-163,Cuauhtémoc,Juarez,Medio,19.42465,-99.16562
+PC-164,Iztapalapa,Ampliacion Sinatel,Medio,19.36474,-99.12788
+PC-165,Iztapalapa,,Medio,19.34788,-99.05806
+PC-166,Venustiano Carranza,Merced Balbuena,Medio,19.43132,-99.12478
+PC-167,Coyoacán,Culhuacan Ctm. sección X,Medio,19.30918,-99.11083
+PC-168,Iztapalapa,Uh. Vicente Guerrero,Medio,19.35908,-99.05237
+PC-169,Iztapalapa,Zona Urbana Ejidal Santa Maria Aztahuacan,Medio,19.35576,-99.03926
+PC-170,Miguel Hidalgo,Mariano Escobedo,Medio,19.44352,-99.18023
+PC-171,Gustavo A. Madero,Granjas Modernas,Medio,19.47988,-99.10661
+PC-172,Iztapalapa,Juan Escutia,Medio,19.38469,-99.03411
+PC-173,Coyoacán,Fortin de Chimalistac - Fracc,Alto,19.34205,-99.18146
+PC-174,Coyoacán,Copilco Universidad,Bajo,19.33074,-99.17425
+PC-175,Benito Juárez,Actipan,Medio,19.36927,-99.1786
+PC-176,Cuauhtémoc,Centro,Alto,19.43241,-99.14763
+PC-177,Cuauhtémoc,Condesa,Medio,19.41749,-99.1759
+PC-178,Tlalpan,Fuentes del Pedregal,Medio,19.30373,-99.22307
+PC-179,Gustavo A. Madero,Guadalupe Tepeyac,Medio,19.46044,-99.12014
+PC-180,Iztapalapa,Zona Urbana Santa Maria Aztahuacan,Alto,19.35989,-99.03543
+PC-181,Iztapalapa,Lomas Estrella,Bajo,19.31943,-99.08786
+PC-182,,San Felipe de Jesus,Medio,19.50529,-99.07927
+PC-183,Gustavo A. Madero,Juan Gonzalez Romero,Bajo,19.50198,-99.09459
+PC-184,Tlalpan,Niño Jesus,Alto,19.28493,-99.16264
+PC-185,Coyoacán,Los Girasoles,Alto,19.3115,-99.1258
+PC-186,Iztapalapa,Ejercito Constitucionalista-Uh,Alto,19.39032,-99.04618
+PC-187,Iztapalapa,Gabriel Ramos Millan,Bajo,19.38052,-99.10108
+PC-188,Iztapalapa,Heroes de Churubusco,Alto,19.35857,-99.1184
+PC-189,Iztapalapa,Paseos de Churubusco,Medio,19.38236,-99.07643
+PC-190,Iztapalapa,San Andres Tetepilco,Alto,19.3723,-99.13263
+PC-191,Venustiano Carranza,Simon Bolivar,Alto,19.44012,-99.09704
+PC-192,Iztapalapa,Barrio San Lucas,Alto,19.35823,-99.09065
+PC-193,Iztapalapa,Ejercito de Agua Prieta,Medio,19.36488,-99.03811
+PC-194,Iztapalapa,Barrio San Lucas,Medio,19.35654,-99.09707
+PC-195,Iztapalapa,Granjas Cabrera,Medio,19.3029,-99.06941
+PC-196,Cuauhtémoc,Peralvillo,Alto,19.46394,-99.13414
+PC-197,Iztapalapa,Emiliano Zapata Fraccionamiento Popular,Medio,19.33909,-99.10966
+PC-198,Iztapalapa,Lomas Estrella 2da. sección,Bajo,19.32285,-99.09763
+PC-199,Iztapalapa,Banjidal,Medio,19.36673,-99.13702
+PC-200,Iztapalapa,,Medio,19.29465,-99.07924
+PC-201,Cuauhtémoc,Guerrero,Bajo,19.44228,-99.14152
+PC-202,Iztapalapa,Purisima 1,Alto,19.36804,-99.058
+PC-203,Iztapalapa,Unidad Modelo,Medio,19.36292,-99.12712
+PC-204,Iztapalapa,Ampliacion Sinatel,Medio,19.36534,-99.12894
+PC-205,Iztapalapa,El Triunfo,Alto,19.38076,-99.12207
+PC-206,Cuauhtémoc,Roma Sur,Medio,19.40333,-99.16288
+PC-207,Benito Juárez,Narvarte Poniente,Alto,19.39607,-99.15392
+PC-208,Gustavo A. Madero,Javier Negrete,Medio,19.52835,-99.14911
+PC-209,Iztapalapa,Carmen,Bajo,19.37577,-99.1357
+PC-210,Iztapalapa,Chinampac de Juarez,Medio,19.3898,-99.04381
+PC-211,Iztapalapa,Santa Martha Acatitla,Bajo,19.36183,-98.99973
+PC-212,Iztapalapa,San Andres Tomatlan,Alto,19.33054,-99.10666
+PC-213,Iztapalapa,Ejercito de Oriente,Medio,19.38993,-99.03586
+PC-214,Iztapalapa,Emiliano Zapata Fraccionamiento Popular,Alto,19.3386,-99.1127
+PC-215,Iztapalapa,Uh. Ejercito Constitucionalista,Bajo,19.38088,-99.05379
+PC-216,Iztapalapa,Uh Mirasoles,Medio,19.31994,-99.08101
+PC-217,Iztapalapa,Sector Popular,Medio,19.37079,-99.11691
+PC-218,Venustiano Carranza,Malinche,Bajo,19.44987,-99.10256
+PC-219,Iztapalapa,Lomas de Zaragoza,Medio,19.37188,-99.07468
+PC-220,Iztapalapa,Ampliacion Sinatel,Medio,19.36464,-99.1282
+PC-221,Iztapalapa,Uh. Vicente Guerrero,Alto,19.35966,-99.05763
+PC-222,Iztapalapa,Los Cipreses,Alto,19.35323,-99.10619
+PC-223,Iztapalapa,Reforma Politica,Medio,19.35094,-99.02502
+PC-224,Gustavo A. Madero,Nueva Atzacoalco,Alto,19.49784,-99.08335
+PC-225,Venustiano Carranza,Moctezuma 2da. sección,Bajo,19.42985,-99.10601
+PC-226,Iztapalapa,Paseos de Churubusco,Medio,19.38223,-99.08434
+PC-227,Miguel Hidalgo,Polanco,Medio,19.4378,-99.19163
+PC-228,Iztapalapa,Los Cipreses,Medio,19.35593,-99.10921
+PC-229,Iztapalapa,Lomas de Zaragoza,Alto,19.35771,-98.99524
+PC-230,Tlalpan,Miguel Hidalgo 3A Secc.,Alto,19.28218,-99.21096
+PC-231,Iztapalapa,Zona Urbana Ejidal Santa Martha Acatitla Norte,Bajo,19.37807,-99.00982
+PC-232,Iztapalapa,Unidad Modelo,Alto,19.35917,-99.13066
+PC-233,Tlalpan,Heroes de Padierna,Bajo,19.29055,-99.2209
+PC-234,Álvaro Obregón,Jardines del Pedregal,Bajo,19.32544,-99.2131
+PC-235,Coyoacán,Insurgentes Cuicuilco,Medio,19.30443,-99.18574
+PC-236,Iztapalapa,Lomas de Zaragoza,Medio,19.37317,-99.0756
+PC-237,Tlalpan,Infonavit Ignacio Chavez,Medio,19.29286,-99.10762
+PC-238,Iztapalapa,Uh. Vicente Guerrero,Alto,19.36057,-99.05435
+PC-239,Venustiano Carranza,Federal,Medio,19.42167,-99.08349
+PC-240,Iztapalapa,Cuchilla del Moral,Bajo,19.38286,-99.06698
+PC-241,Iztapalapa,Unidad Modelo,Bajo,19.36383,-99.12988
+PC-242,Tlalpan,Lomas de Padierna,Alto,19.28833,-99.22867
+PC-243,Iztapalapa,Predio el Molino,Alto,19.2898,-99.07168
+PC-244,Iztapalapa,Vicente Guerrero,Alto,19.35482,-99.05029
+PC-245,Iztapalapa,Agricola Oriental,Alto,19.38632,-99.059
+PC-246,Iztapalapa,,Medio,19.37344,-99.10698
+PC-247,Venustiano Carranza,Felipe Angeles,Medio,19.45821,-99.11593
+PC-248,Iztapalapa,Heroes de Churubusco,Alto,19.36219,-99.12156
+PC-249,Iztapalapa,Ejercito de Oriente,Bajo,19.3885,-99.03468
+PC-250,Iztapalapa,Santa Martha Acatitla,Alto,19.36039,-98.99799
+PC-251,Xochimilco,Bosque Residencial del Sur,Alto,19.2835,-99.12199
+PC-252,Iztapalapa,Leyes de Reforma 1ra. sección,Alto,19.3773,-99.07252
+PC-253,Iztapalapa,Sector Popular,Medio,19.37036,-99.11474
+PC-254,Iztapalapa,Unidad Modelo,Bajo,19.36379,-99.1278
+PC-255,Iztapalapa,Reforma Politica,Bajo,19.34293,-99.03437
+PC-256,Gustavo A. Madero,Peralvillo,Medio,19.46348,-99.12783
+PC-257,Miguel Hidalgo,San Miguel Chapultepec 1ra. sección,Bajo,19.40315,-99.18636
+PC-258,Iztapalapa,Pueblo Santa Martha Acatitla,Alto,19.37373,-99.00393
+PC-259,Iztapalapa,Santa Martha Acatitla Sur,Medio,19.37367,-99.02165
+PC-260,Tlalpan,Jardines del Ajusco,Medio,19.28987,-99.21391
+PC-261,Iztapalapa,Uh. Vicente Guerrero,Medio,19.36129,-99.04485
+PC-262,Iztapalapa,Uh. Vicente Guerrero,Alto,19.36063,-99.05401
+PC-263,Iztapalapa,San Andres Tomatlan,Alto,19.32932,-99.10663
+PC-264,Iztapalapa,Los Cipreses,Alto,19.35617,-99.10999
+PC-265,Iztapalapa,San Andres Tetepilco,Medio,19.37343,-99.13477
+PC-266,Iztacalco,Agricola Oriental,Alto,19.40346,-99.0707
+PC-267,Coyoacán,El Prado,Alto,19.35715,-99.1393
+PC-268,Iztapalapa,Zona Urbana Santa Maria Aztahuacan,Alto,19.35926,-99.02966
+PC-269,Iztapalapa,San Andres Tetepilco,Bajo,19.3746,-99.13228
+PC-270,Iztapalapa,Casa Blanca,Alto,19.31089,-99.06905
+PC-271,Benito Juárez,Del Valle Sur,Alto,19.3967,-99.16497
+PC-272,Iztapalapa,Heroes de Churubusco,Alto,19.35889,-99.12105
+PC-273,Iztapalapa,Ejercito de Agua Prieta,Alto,19.36459,-99.0404
+PC-274,Iztapalapa,Predio el Molino,Alto,19.28979,-99.07279
+PC-275,Iztapalapa,Francisco Villa,Medio,19.34519,-99.0643
+PC-276,Iztapalapa,Pueblo Santa Martha Acatitla,Alto,19.36003,-99.00274
+PC-277,Iztapalapa,San Andres Tomatlan,Medio,19.33,-99.10622
+PC-278,Tlalpan,Infonavit Ignacio Chavez,Alto,19.29272,-99.10729
+PC-279,Iztapalapa,Chinampac de Juarez,Medio,19.38966,-99.04195
+PC-280,Coyoacán,Fraccionamiento Romero de Terreros,Alto,19.33467,-99.16753
+PC-281,Iztapalapa,Unidad Vicente Guerrero,Medio,19.34992,-99.05865
+PC-282,Iztapalapa,Barrio San Lucas,Medio,19.35574,-99.09347
+PC-283,Tláhuac,Barrio Calyequita,Alto,19.26597,-99.00611
+PC-284,Iztapalapa,Emiliano Zapata Fraccionamiento Popular,Alto,19.33757,-99.11171
+PC-285,Iztapalapa,,Medio,19.34783,-99.05707
+PC-286,Xochimilco,Bosques Residencial del Sur,Alto,19.2822,-99.12633
+PC-287,Iztapalapa,San Andres Tomatlan,Medio,19.33188,-99.10614
+PC-288,Miguel Hidalgo,Irrigacion,Alto,19.43833,-99.20248
+PC-289,Iztapalapa,Chinampac de Juarez,Medio,19.38995,-99.04498
+PC-290,Iztapalapa,Los Cipreses,Medio,19.3555,-99.10885
+PC-291,Iztapalapa,Granjas Cabrera,Medio,19.30786,-99.06704
+PC-292,Benito Juárez,San Simon,Bajo,19.37364,-99.14902
+PC-293,Iztapalapa,Uh. Vicente Guerrero,Medio,19.36236,-99.05112
+PC-294,Miguel Hidalgo,Lomas de Sotelo.,Alto,19.44575,-99.21783
+PC-295,Iztapalapa,San Lorenzo Xicotencatl,Bajo,19.38259,-99.0318
+PC-296,,Juan Gonzalez Romero,Bajo,19.51189,-99.10238
+PC-297,Iztapalapa,Pueblo Santa Martha Acatitla,Medio,19.37525,-99.00429
+PC-298,Iztapalapa,Agricola Oriental,Medio,19.39592,-99.05518
+PC-299,Cuauhtémoc,Un Hogar Para Nosotros,Alto,19.44708,-99.1651
+PC-300,Iztapalapa,Sideral,Medio,19.37049,-99.06773
+PC-301,Iztapalapa,Cerro de la Estrella,Medio,19.32622,-99.07154
+PC-302,Cuauhtémoc,Tlaxpana,Medio,19.44056,-99.16562
+PC-303,Iztapalapa,Santa Martha Acatitla,Alto,19.35957,-98.99998
+PC-304,Iztapalapa,Barrio San Lucas,Medio,19.3556,-99.087
+PC-305,Iztapalapa,Ejercito Constitucionalista-Uh,Alto,19.39401,-99.05165
+PC-306,Iztapalapa,Santa Martha Acatitla,Alto,19.37956,-99.01415
+PC-307,Iztapalapa,Santa Maria Aztahuacan,Bajo,19.35613,-99.04076
+PC-308,Cuauhtémoc,Atlampa,Alto,19.46344,-99.15761
+PC-309,Iztapalapa,Barrio Santa Barbara,Alto,19.36702,-99.10189
+PC-310,Venustiano Carranza,Merced Balbuena,Bajo,19.42357,-99.12357
+PC-311,Iztapalapa,Leyes de Reforma 1ra. sección,Alto,19.38216,-99.07183
+PC-312,Coyoacán,Presidentes Ejidales,Bajo,19.32449,-99.12788
+PC-313,Iztapalapa,Uh Mirasoles,Bajo,19.31391,-99.07876
+PC-314,Miguel Hidalgo,Mexico Nuevo,Bajo,19.4519,-99.20138
+PC-315,Gustavo A. Madero,Tepeyac Insurgentes,Medio,19.48516,-99.12411
+PC-316,Iztapalapa,Chinampac de Juarez,Bajo,19.38224,-99.03934
+PC-317,Iztapalapa,Santa Maria Aztahuacan,Bajo,19.35788,-99.04089
+PC-318,Venustiano Carranza,,Medio,19.4478,-99.07587
+PC-319,Iztacalco,Col. Pantitlan,Bajo,19.41025,-99.0712
+PC-320,Tlalpan,Pedregal de San Nicolas 1A sección Pedregal,Alto,19.29284,-99.23277
+PC-321,Gustavo A. Madero,Vallejo Poniente,Medio,19.47087,-99.13672
+PC-322,Iztapalapa,La Valencia,Bajo,19.39246,-99.0401
+PC-323,Iztapalapa,Luis Echeverria Alvarez,Bajo,19.33114,-99.10873
+PC-324,Iztapalapa,,Alto,19.34918,-99.06185
+PC-325,Iztapalapa,Pueblo Santiago Acahualtepec,Bajo,19.35678,-99.00684
+PC-326,Iztapalapa,San Andres Tetepilco,Medio,19.37152,-99.13349
+PC-327,Iztapalapa,Zona Urbana Ejidal Santa Maria Aztahuacan,Alto,19.3579,-99.03878
+PC-328,Iztapalapa,Reforma Politica,Alto,19.34608,-99.03589
+PC-329,Miguel Hidalgo,Bosques de las Lomas,Medio,19.40742,-99.2331
+PC-330,Xochimilco,Tierra Nueva,Medio,19.26808,-99.11743
+PC-331,Iztapalapa,Barrio San Lucas,Medio,19.35617,-99.09837
+PC-332,Tláhuac,Nopalera,Bajo,19.3005,-99.05084
+PC-333,Iztapalapa,Los Cipreses,Bajo,19.35082,-99.10631
+PC-334,Iztapalapa,Uh. Vicente Guerrero,Medio,19.35585,-99.05965
+PC-335,Iztapalapa,Del Parque,Medio,19.37864,-99.02379
+PC-336,La Magdalena Contreras,Pueblo Nuevo Bajo,Alto,19.31087,-99.24674
+PC-337,Iztapalapa,San Francisco Culhuacan,Medio,19.33913,-99.03409
+PC-338,Iztapalapa,El Retoño,Medio,19.36867,-99.12355
+PC-339,Iztapalapa,Paseos de Churubusco,Bajo,19.38361,-99.07649
+PC-340,Iztapalapa,Ejercito de Agua Prieta,Alto,19.3632,-99.03132
+PC-341,Coyoacán,Girasoles,Medio,19.30341,-99.12443
+PC-342,Benito Juárez,Narvarte,Medio,19.40305,-99.15595
+PC-343,Iztapalapa,Unidad Vicente Guerrero,Alto,19.3488,-99.05933
+PC-344,Iztapalapa,Central de Abasto,Bajo,19.37502,-99.08118
+PC-345,Iztapalapa,Reforma Politica,Alto,19.34801,-99.0242
+PC-346,Cuauhtémoc,San Simon Tolnahuac,Medio,19.45295,-99.14495
+PC-347,Iztapalapa,,Alto,19.37154,-99.10987
+PC-348,Cuauhtémoc,Roma Norte,Medio,19.42016,-99.16701
+PC-349,Miguel Hidalgo,,Bajo,19.4512,-99.21724
+PC-350,Iztapalapa,Emiliano Zapata Fraccionamiento Popular,Medio,19.34135,-99.11266
+PC-351,Iztapalapa,Ejercito Constitucionalista-Uh,Medio,19.39245,-99.04731
+PC-352,Iztapalapa,Santa Martha Acatitla,Medio,19.35985,-98.99807
+PC-353,Benito Juárez,Del Valle Sur,Alto,19.39857,-99.16331
+PC-354,Coyoacán,Popular Emiliano Zapata,Bajo,19.31661,-99.11247
+PC-355,Iztapalapa,Los Cipreses,Medio,19.35573,-99.10992
+PC-356,Iztapalapa,Santa Barbara - Barrio,Alto,19.35938,-99.10958
+PC-357,Iztapalapa,Uh. Ejercito de Oriente Zona Peñon,Alto,19.3672,-99.02791
+PC-358,Iztapalapa,La Valencia,Medio,19.38854,-99.04041
+PC-359,Coyoacán,,Alto,19.32687,-99.17349
+PC-360,Iztapalapa,Barrio San Lucas,Alto,19.35778,-99.0939
+PC-361,Iztapalapa,Los Cipreses,Medio,19.35151,-99.11369
+PC-362,Iztapalapa,Uh Mirasoles,Medio,19.31693,-99.08128
+PC-363,Venustiano Carranza,San Juan de Aragon,Medio,19.44599,-99.07084

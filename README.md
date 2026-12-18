@@ -13,6 +13,10 @@ Herramienta de apoyo para priorizar la limpieza de coladeras, el desazolve y la 
 | **Lluvia de hoy** | Cruza el pronóstico de lluvia de Open-Meteo por alcaldía (hoy, mañana, pasado mañana) con el índice y marca las celdas a vigilar; muestra la lluvia hora por hora y la hora pico en cada alcaldía. Incluye un simulador para demostrarlo en época de secas. |
 | **Fichas y descargas** | Ficha imprimible de una página por alcaldía (`ficha.html?a=Iztacalco`) y datos para SIG: GeoPackage, Shapefile, CSV y GeoJSON en EPSG:6369. |
 
+## Demostración con datos simulados
+
+`demo.html` muestra, con **datos inventados** y marcados como tales, qué haría la herramienta con los datos oficiales que se pedirían a SEGIAGUA (reportes del Operativo Tlaloque 2019–2026, inventario de coladeras, pluviómetros, cárcamos) y a la SGIRPC (puntos críticos). Los datos se generan con `procesamiento/03_datos_simulados.py` (semilla fija) y están en `data/demo/`. Ningún registro de esa carpeta es real.
+
 ## Cómo se calcula
 
 `procesamiento/01_prioridades.py` (Python, geopandas):

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demostración con datos simulados · Prioridades ante encharcamientos CDMX</title>
+<meta name="description" content="Demostración con datos SIMULADOS de lo que haría la herramienta de prioridades ante encharcamientos con los datos oficiales de SEGIAGUA y la SGIRPC.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="css/estilo.css?v=3">
+<style>
+#sim { background: repeating-linear-gradient(135deg, #7a1c00 0 14px, #8f2400 14px 28px); color: #fff; padding: 8px 16px; font-size: 14px; display: flex; gap: 10px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+#sim b { letter-spacing: .02em; }
+#sim a { color: #ffd9c7; }
+.sello { display: inline-block; border: 1.5px solid #8f2400; color: #8f2400; border-radius: 4px; padding: 0 6px; font-size: 11.5px; font-weight: 700; vertical-align: 2px; margin-left: 6px; }
+.inst { border: 1px solid var(--linea); border-radius: 8px; padding: 12px 14px; margin: 12px 0; }
+.inst h2 { margin: 0 0 4px; }
+.inst table td:first-child { font-weight: 600; white-space: nowrap; }
+.inst code { font-size: 12px; color: var(--suave); }
+.flecha { font-weight: 700; } .sube { color: #b4123a; } .baja { color: #2f7d32; }
+.barrasA .fila { display: grid; grid-template-columns: 50px minmax(0, 1fr) 90px; gap: 8px; align-items: center; font-size: 13.5px; padding: 3px 0; }
+.barrasA .riel { background: var(--gris); height: 16px; border-radius: 4px; overflow: hidden; } .barrasA .riel i { display: block; height: 100%; background: #253494; }
+.marca-sim { position: absolute; z-index: 500; left: 50%; top: 10px; transform: translateX(-50%); background: rgba(143,36,0,.9); color: #fff; font: 700 12px Inter, sans-serif; padding: 4px 10px; border-radius: 12px; pointer-events: none; }
+#mapa { position: relative; }
+</style>
+</head>
+<body>
+<div id="sim"><span><b>DATOS SIMULADOS · DEMOSTRACIÓN.</b> Ningún registro de esta página es real: se inventaron con el formato que se pediría a SEGIAGUA y a la SGIRPC para mostrar qué haría la herramienta con los datos oficiales.</span><a href="index.html">Volver a la herramienta con datos públicos</a></div>
+<header id="barra">
+  <div class="marca"><img src="assets/logo_magg.png" alt="MÁGG"><div><b>¿Y si tuviéramos los datos oficiales?</b><span>Prioridades ante encharcamientos · demostración para SEGIAGUA y SGIRPC</span></div></div>
+</header>
+<nav id="pestanas" role="tablist">
+  <button role="tab" data-p="datos" class="activa">Qué datos pedimos</button>
+  <button role="tab" data-p="validacion">Validación 2019–2026</button>
+  <button role="tab" data-p="coladeras">Coladeras y prioridad</button>
+  <button role="tab" data-p="tormenta">Tormenta en curso</button>
+</nav>
+<div id="cuerpo">
+  <section id="panel">
+    <div class="vista activa" id="v-datos">
+      <h1>Datos que harían el mapa mucho más preciso</h1>
+      <p class="lead">La herramienta actual usa sólo datos públicos (encharcamientos 2016–2018 del Atlas de Riesgos). Con estos datos de las dependencias se podría validar, recalibrar y usar en la operación diaria. Cada pestaña de esta página muestra, con <b>datos inventados</b>, qué se obtendría con cada uno.</p>
+      <div class="inst">
+        <h2>SEGIAGUA · Secretaría de Gestión Integral del Agua</h2>
+        <div class="scroll"><table><thead><tr><th>Dato</th><th>Campos mínimos</th><th>Para qué</th></tr></thead><tbody>
+          <tr><td>Reportes del Operativo Tlaloque 2019–2026</td><td>folio, fecha y hora, coordenadas, alcaldía, colonia, tirante (cm), duración, causa</td><td>Validar el modelo con años recientes y reentrenarlo</td></tr>
+          <tr><td>Inventario de coladeras y rejillas</td><td>id, coordenadas, tipo, estado, fecha del último desazolve</td><td>Ajustar la prioridad según el estado real del drenaje</td></tr>
+          <tr><td>Programa de desazolve</td><td>tramo o zona, fecha, km o m³ retirados</td><td>Medir si el desazolve redujo reportes</td></tr>
+          <tr><td>Red de pluviómetros</td><td>estación, coordenadas, lluvia cada 10 min</td><td>Saber dónde está lloviendo ahora y calibrar umbrales</td></tr>
+          <tr><td>Cárcamos y equipos de bombeo</td><td>nombre, coordenadas, capacidad (l/s), estado</td><td>Decidir qué equipo mandar a cada zona</td></tr>
+        </tbody></table></div>
+        <p class="nota" style="margin-top:6px">Plantillas con datos simulados: <a href="data/demo/reportes_tlaloque_SIMULADO.csv" download>reportes</a> · <a href="data/demo/coladeras_SIMULADO.csv" download>coladeras</a> · <a href="data/demo/pluviometros_tormenta_SIMULADO.csv" download>pluviómetros</a> · <a href="data/demo/carcamos_SIMULADO.csv" download>cárcamos</a></p>
+      </div>
+      <div class="inst">
+        <h2>SGIRPC · Gestión Integral de Riesgos y Protección Civil</h2>
+        <div class="scroll"><table><thead><tr><th>Dato</th><th>Campos mínimos</th><th>Para qué</th></tr></thead><tbody>
+          <tr><td>Puntos críticos de encharcamiento</td><td>id, coordenadas, alcaldía, colonia, nivel</td><td>Comparar el mapa con el conocimiento de campo</td></tr>
+          <tr><td>Atlas de Riesgos actualizado (capas de inundación)</td><td>polígonos con nivel de peligro</td><td>Usar la versión más reciente como referencia</td></tr>
+          <tr><td>Registro de afectaciones a viviendas</td><td>fecha, coordenadas, tipo de daño</td><td>Pasar de "dónde se encharca" a "dónde hace daño"</td></tr>
+          <tr><td>Refugios temporales</td><td>nombre, coordenadas, capacidad</td><td>Planear la atención en las zonas urgentes</td></tr>
+        </tbody></table></div>
+        <p class="nota" style="margin-top:6px">Plantilla con datos simulados: <a href="data/demo/puntos_criticos_SGIRPC_SIMULADO.csv" download>puntos críticos</a></p>
+      </div>
+      <p class="nota">Formatos aceptados: CSV, Excel, Shapefile, GeoPackage o GeoJSON, con coordenadas en WGS84 o en EPSG:6369. Los datos se usarían sólo para este análisis; los resultados se entregarían a las dependencias.</p>
+    </div>
+
+    <div class="vista" id="v-validacion">
+      <h1>¿Acierta el mapa en años recientes? <span class="sello">SIMULADO</span></h1>
+      <p class="lead">El modelo aprendió de reportes de 2016–2018. Con los reportes del Tlaloque de 2019 a 2026 se mediría qué parte cae en las celdas que el mapa marca como Alta o Muy alta, que son sólo el 10 % del área.</p>
+      <div class="cifras" id="cifrasVal"></div>
+      <h2>Reportes en celdas Alta o Muy alta, por año (ejemplo)</h2>
+      <div id="barrasVal" class="barrasA"></div>
+      <p class="nota"><b>Estas cifras no son un resultado:</b> los reportes se inventaron para que una parte siga al mapa y otra caiga al azar. Con los datos reales, si el porcentaje queda muy por encima del 10 %, el mapa sirve; si baja con los años, hay que reentrenarlo. En el mapa: reportes simulados (puntos azules) y puntos críticos simulados de la SGIRPC (rombos negros).</p>
+    </div>
+
+    <div class="vista" id="v-coladeras">
+      <h1>Prioridad con el estado de las coladeras <span class="sello">SIMULADO</span></h1>
+      <p class="lead">Hoy la prioridad sólo considera susceptibilidad y personas. Con el inventario de coladeras, una zona con mucho drenaje azolvado sube en la lista y una ya desazolvada baja.</p>
+      <p class="nota" style="margin-top:0">Regla de ejemplo: prioridad ajustada = prioridad × (0.5 + 1.5 × proporción de coladeras azolvadas o sin tapa).</p>
+      <div class="scroll"><table id="tablaCol" class="stack"><thead><tr><th>Lugar</th><th>Zona</th><th>Azolvadas</th><th>Antes</th><th>Cambio</th></tr></thead><tbody></tbody></table></div>
+      <p class="nota">En el mapa: coladeras simuladas de cada zona crítica (verde limpia, naranja azolvada, rojo sin tapa). Acércate a una zona para verlas.</p>
+    </div>
+
+    <div class="vista" id="v-tormenta">
+      <h1>Tormenta en curso: a dónde mandar cuadrillas <span class="sello">SIMULADO</span></h1>
+      <p class="lead">Con la lluvia de los pluviómetros en tiempo real, la herramienta cruzaría cuánto está lloviendo en cada zona crítica con su prioridad, y propondría el orden de atención y el cárcamo más cercano.</p>
+      <div class="cifras" id="cifrasTor"></div>
+      <h2>Zonas a atender primero</h2>
+      <div class="scroll"><table id="tablaTor" class="stack"><thead><tr><th>#</th><th>Zona</th><th>Lluvia</th><th>Prioridad</th><th>Cárcamo más cercano</th></tr></thead><tbody></tbody></table></div>
+      <p class="nota">Atención = lluvia en la zona (interpolada de los pluviómetros) × prioridad ajustada. Tormenta, pluviómetros y cárcamos son inventados.</p>
+    </div>
+  </section>
+  <main id="mapa" aria-label="Mapa"><div class="marca-sim">DATOS SIMULADOS</div></main>
+</div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="js/demo.js?v=1"></script>
+</body>
+</html>
