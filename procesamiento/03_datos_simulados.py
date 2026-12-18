@@ -136,3 +136,10 @@ tot = {'puntos_criticos': 363, 'pc_en_alta': pc_alta, 'pc_en_zona': pc_zona, 'va
 json.dump(tot, open(OUT + 'resultados_SIMULADOS.json', 'w', encoding='utf-8'), ensure_ascii=False)
 print(val.to_string()); print('pct total', tot['pct_total'])
 print(zp.sort_values('lugar_despues').head(8)[['zona', 'nombre', 'pct_azolvadas', 'lugar_antes', 'lugar_despues', 'lluvia_mm']].to_string())
+
+# 7. Estaciones de transporte (reales, del GTFS) que quedan dentro de cada zona crítica,
+#    para que la simulación en vivo avise qué estaciones se afectan cuando una zona entra en alerta
+est = gpd.read_file('data/estaciones.geojson')
+j = gpd.sjoin(est, gpd.read_file('data/zonas_criticas.geojson')[['id', 'geometry']], predicate='within')
+json.dump([{'nombre': r.stop_name, 'sistema': r.sistema, 'linea': r.linea, 'zona': int(r.id), 'lat': round(r.geometry.y, 5), 'lon': round(r.geometry.x, 5)} for _, r in j.iterrows()],
+          open(OUT + 'estaciones_en_zonas.json', 'w', encoding='utf-8'), ensure_ascii=False)
