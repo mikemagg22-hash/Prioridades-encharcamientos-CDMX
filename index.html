@@ -8,11 +8,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<link rel="stylesheet" href="css/estilo.css?v=3">
+<link rel="stylesheet" href="css/estilo.css?v=4">
 </head>
 <body>
 <header id="barra">
   <div class="marca"><img src="assets/logo_magg.png" alt="MÁGG"><div><b>Prioridades ante encharcamientos</b><span>Ciudad de México · herramienta de apoyo para drenaje y protección civil</span></div></div>
+  <a class="campo" href="campo.html">Reporte de campo</a>
   <label class="ambito">Ámbito <select id="selAlc"><option value="">Toda la ciudad</option></select></label>
 </header>
 <nav id="pestanas" role="tablist">
@@ -109,6 +110,7 @@
       </tbody></table>
       <h2>Pronóstico por alcaldía</h2>
       <div id="tablaLluvia" class="barras"></div>
+      <div class="suscribe"><b>Recibe el aviso diario sin abrir el sitio.</b> Cada día a las 6:07 y 14:07 se revisa el pronóstico y se publica un aviso con las zonas a vigilar: suscríbete al <a href="data/alertas.xml">canal RSS</a> o pide que te agreguen al grupo de Telegram del aviso.</div>
       <h2>¿A qué hora llueve más?</h2>
       <p class="nota" style="margin-top:0">Lluvia por hora en cada alcaldía (mm). La celda más oscura de cada fila es la hora pico.</p>
       <div class="scroll"><div id="horas"></div></div>
@@ -136,6 +138,7 @@
       <h2>Campos</h2>
       <div class="scroll"><table class="campos"><tbody id="tablaCampos"></tbody></table></div>
       <h2>Fuentes y método</h2>
+      <p><b>Modelo v2 (diciembre 2026).</b> Agrega el hundimiento del terreno en cm/año (Atlas de Riesgos) en lugar de un sí/no, convierte el índice en <b>probabilidad calibrada</b> de que haya al menos un reporte en una temporada de lluvias (regresión isotónica sobre predicciones fuera de muestra) y estima un índice <b>sólo por terreno</b>, fijando la densidad de población y de calles, para señalar celdas <b>posiblemente subreportadas</b>: zonas muy susceptibles donde casi no hay reportes, quizá porque hay poca gente o pocos canales para reportar. Detalle en <a href="data/modelo_v2.json">modelo_v2.json</a>.</p>
       <p>El índice de susceptibilidad (0–100) viene del proyecto <a href="https://mikemagg22-hash.github.io/Proyecto-final-inundacion-cdmx/" target="_blank" rel="noopener">«¿Dónde se encharca la CDMX?»</a>: un Random Forest con 16 variables de relieve, agua, suelo y ciudad, validado por bloques espaciales (AUC 0.74). Es un índice para ordenar celdas, no una probabilidad. Exposición: indicadores por AGEB del Atlas de Riesgos de la CDMX, GTFS de transporte de la CDMX (Metro, Metrobús, Tren Ligero, Trolebús, Cablebús y Suburbano) pasos a desnivel de OpenStreetMap y vialidades primarias de la Red Nacional de Caminos 2025 (INEGI). Reportes: encharcamientos 2016–2018 del Atlas de Riesgos.</p>
       <p class="nota">Elaboró: Miguel Ángel González García · Ingeniería Topográfica y Fotogramétrica, IPN ESIA Ticomán. Versión de prueba, diciembre de 2026.</p>
     </div>
@@ -143,6 +146,6 @@
   <main id="mapa" aria-label="Mapa"></main>
 </div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="js/app.js?v=3"></script>
+<script src="js/app.js?v=4"></script>
 </body>
 </html>

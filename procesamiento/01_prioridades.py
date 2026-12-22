@@ -94,9 +94,11 @@ def geojson(gdf, props, nombre):
 
 for v in ['pob', 'viv', 'dis']: cel[v] = cel[v].round(0).astype(int)
 for v in ['esc', 'hos', 'mer']: cel[v] = cel[v].round(2)
-PROPS = ['id', 'p', 'c', 'a', 'col', 'CVEGEO', 'n', 'conf', 'pob', 'viv', 'dis', 'esc', 'hos', 'mer', 'est', 'est_nom', 'des', 'VUL_SOCIAL', 'imp', 'lat', 'lon']
+PROPS = ['id', 'p', 'c', 'pr', 'pf', 'sub', 'hc', 'a', 'col', 'CVEGEO', 'n', 'conf', 'pob', 'viv', 'dis', 'esc', 'hos', 'mer', 'est', 'est_nom', 'des', 'VUL_SOCIAL', 'imp', 'lat', 'lon']
 web = cel[cel.c >= 3].copy()   # el sitio dibuja de clase Media hacia arriba (25 % del área)
 geojson(web, PROPS, 'celdas_prioridad.geojson')
+# celdas posiblemente subreportadas (modelo v2): muy susceptibles por su terreno, con índice principal bajo
+geojson(cel[cel['sub'] == 1].copy(), PROPS, 'subreportadas.geojson')
 geojson(est, ['stop_name', 'sistema', 'linea', 'clase', 'indice'], 'estaciones.geojson')
 dn['geometry'] = dn.geometry.simplify(2); geojson(dn, ['h'], 'desniveles.geojson')
 
@@ -108,7 +110,7 @@ def resumen(d):
             'km2_alta': round(len(alta) * 0.04, 1), 'pob_alta': int(alta.pob.sum()), 'viv_alta': int(alta.viv.sum()),
             'dis_alta': int(alta.dis.sum()), 'esc_alta': round(float(alta.esc.sum()), 1), 'hos_alta': round(float(alta.hos.sum()), 1),
             'mer_alta': round(float(alta.mer.sum()), 1), 'est_alta': int(alta.est.sum()), 'des_alta': int(alta.des.sum()),
-            'rep_alta': int(alta.n.sum()), 'rep_total': int(d.n.sum()),
+            'rep_alta': int(alta.n.sum()), 'rep_total': int(d.n.sum()), 'sub': int((d['sub'] == 1).sum()), 'pob_sub': int(d[d['sub'] == 1].pob.sum()),
             'vul_alta': int(alta.VUL_SOCIAL.isin(['Alto', 'Muy alto']).sum())}
 res = {'ciudad': resumen(cel), 'alcaldias': {a: resumen(d) for a, d in cel.groupby('a')}}
 json.dump(res, open(OUT + 'resumen.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
@@ -119,7 +121,7 @@ cc = alc.geometry.representative_point().to_crs('EPSG:4326')
 json.dump([{'a': n, 'lat': round(p.y, 4), 'lon': round(p.x, 4)} for n, p in zip(alc.nombre, cc)], open(OUT + 'centros.json', 'w', encoding='utf-8'), ensure_ascii=False)
 
 # Descargas para SIG: CSV, GeoPackage y Shapefile (campos de 10 caracteres)
-COLS = {'id': 'id_celda', 'p': 'indice', 'clase': 'clase', 'a': 'alcaldia', 'col': 'colonia_ref', 'CVEGEO': 'ageb', 'n': 'reportes',
+COLS = {'id': 'id_celda', 'p': 'indice', 'clase': 'clase', 'pr': 'prob_temp', 'pf': 'indice_fis', 'sub': 'subreport', 'hc': 'hund_cm', 'a': 'alcaldia', 'col': 'colonia_ref', 'CVEGEO': 'ageb', 'n': 'reportes',
         'conf': 'confianza', 'pob': 'pob_est', 'viv': 'viv_est', 'dis': 'pob_disc', 'esc': 'escuelas', 'hos': 'hospital', 'mer': 'mercados',
         'est': 'estaciones', 'est_nom': 'est_nombre', 'des': 'desniveles', 'VUL_SOCIAL': 'vul_social', 'imp': 'impacto', 'lat': 'lat', 'lon': 'lon'}
 out = cel[list(COLS) + ['geometry']].rename(columns=COLS).sort_values('indice', ascending=False)

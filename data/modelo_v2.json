@@ -1,0 +1,114 @@
+{
+ "celdas_subreportadas": 568,
+ "metricas_cv_espacial": {
+  "v1": {
+   "auc": 0.743,
+   "pr_auc": 0.132,
+   "recall_25": 0.562
+  },
+  "v2_sin_corregir": {
+   "auc": 0.745,
+   "pr_auc": 0.132,
+   "recall_25": 0.561
+  },
+  "v2_corregido": {
+   "auc": 0.629,
+   "pr_auc": 0.073,
+   "recall_25": 0.416
+  }
+ },
+ "brier": {
+  "sin_calibrar": 0.0994,
+  "calibrado": 0.0444,
+  "prevalencia_en_todas": 0.0465
+ },
+ "spearman_v1_v2": 0.963,
+ "cortes_indice": [
+  22.2,
+  39.5,
+  58.1,
+  76.5
+ ],
+ "variables_fisicas": [
+  "elev",
+  "pend",
+  "tpi",
+  "logacc",
+  "twi",
+  "hand",
+  "depresion",
+  "dist_rio",
+  "dist_agua",
+  "zona_geo",
+  "lluvia_temp",
+  "hund_cm",
+  "dist_desnivel"
+ ],
+ "variables_sesgo": [
+  "dens_pob",
+  "dens_vial",
+  "dist_via"
+ ],
+ "mediana_sesgo": {
+  "dens_pob": 115.707,
+  "dens_vial": 0.0,
+  "dist_via": 183.497
+ },
+ "importancia": {
+  "dens_vial": 0.1508,
+  "dist_via": 0.1432,
+  "pend": 0.0644,
+  "dens_pob": 0.0635,
+  "dist_desnivel": 0.0631,
+  "tpi": 0.063,
+  "elev": 0.062,
+  "hund_cm": 0.0536,
+  "dist_agua": 0.0529,
+  "depresion": 0.0511,
+  "dist_rio": 0.051,
+  "twi": 0.0484,
+  "hand": 0.0457,
+  "logacc": 0.0434,
+  "lluvia_temp": 0.0398,
+  "zona_geo": 0.0043
+ },
+ "por_clase": [
+  {
+   "c": 1,
+   "frec_obs": 1.8,
+   "prob_temporada": 0.6,
+   "celdas": 7735
+  },
+  {
+   "c": 2,
+   "frec_obs": 5.5,
+   "prob_temporada": 1.8,
+   "celdas": 3868
+  },
+  {
+   "c": 3,
+   "frec_obs": 7.9,
+   "prob_temporada": 2.8,
+   "celdas": 2320
+  },
+  {
+   "c": 4,
+   "frec_obs": 13.2,
+   "prob_temporada": 4.6,
+   "celdas": 1083
+  },
+  {
+   "c": 5,
+   "frec_obs": 21.3,
+   "prob_temporada": 7.9,
+   "celdas": 465
+  }
+ ],
+ "hiperparametros": {
+  "n_estimators": 1000,
+  "min_samples_leaf": 25,
+  "max_features": 0.3,
+  "class_weight": "balanced_subsample",
+  "random_state": 42
+ }
+}

@@ -59,7 +59,8 @@ for g, d in zon.groupby('g'):
                   'hos': round(float(d.hospital.sum()), 1), 'mer': round(float(d.mercados.sum()), 1), 'dis': int(d.pob_disc.sum()),
                   'est': len(est), 'est_nom': '; '.join(est), 'des': int(d.desniveles.sum()), 'rep': int(d.reportes.sum()),
                   'idx_max': round(float(d.indice.max()), 1), 'idx_med': round(float(d.indice.mean()), 1),
-                  'vul': int(d.vul_social.isin(['Alto', 'Muy alto']).sum()), 'suma_imp': float(d.impacto.sum()), 'geometry': geom})
+                  'vul': int(d.vul_social.isin(['Alto', 'Muy alto']).sum()),
+                  'prob': round(100 * (1 - float(np.prod(1 - d.prob_temp.fillna(0).values / 100))), 1), 'suma_imp': float(d.impacto.sum()), 'geometry': geom})
 Z = gpd.GeoDataFrame(filas, crs=CRS)
 # Puntaje 0–100: suma del impacto (índice × personas) de sus celdas, relativo a la zona más alta
 Z['puntaje'] = (100 * Z.suma_imp / Z.suma_imp.max()).round(1)
@@ -122,7 +123,7 @@ def gj(gdf, props, nombre, d=5):
     open(OUT + nombre, 'w', encoding='utf-8').write(json.dumps({'type': 'FeatureCollection', 'features': feats}, ensure_ascii=False, separators=(',', ':')))
     print(nombre, len(feats))
 
-PZ = ['id', 'nombre', 'alcaldia', 'alcaldias', 'celdas', 'muy_alta', 'km2', 'pob', 'viv', 'esc', 'hos', 'mer', 'dis', 'est', 'est_nom', 'des', 'rep', 'idx_max', 'idx_med', 'vul', 'puntaje', 'lat', 'lon']
+PZ = ['id', 'nombre', 'alcaldia', 'alcaldias', 'prob', 'celdas', 'muy_alta', 'km2', 'pob', 'viv', 'esc', 'hos', 'mer', 'dis', 'est', 'est_nom', 'des', 'rep', 'idx_max', 'idx_med', 'vul', 'puntaje', 'lat', 'lon']
 gj(Z, PZ, 'zonas_criticas.geojson')
 # tramos por avenida (unidos por avenida y clase para que pesen poco)
 cortes['id_via'] = cortes.via.map(dict(zip(A.via, A.id)))

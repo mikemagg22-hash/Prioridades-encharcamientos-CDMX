@@ -13,6 +13,24 @@ Herramienta de apoyo para priorizar la limpieza de coladeras, el desazolve y la 
 | **Lluvia de hoy** | Cruza el pronóstico de lluvia de Open-Meteo por alcaldía (hoy, mañana, pasado mañana) con el índice y marca las celdas a vigilar; muestra la lluvia hora por hora y la hora pico en cada alcaldía. Incluye un simulador para demostrarlo en época de secas. |
 | **Fichas y descargas** | Ficha imprimible de una página por alcaldía (`ficha.html?a=Iztacalco`) y datos para SIG: GeoPackage, Shapefile, CSV y GeoJSON en EPSG:6369. |
 
+## Modelo v2 (dic 2026)
+
+`procesamiento/00_modelo_v2.py` reentrena el modelo con tres cambios:
+
+1. **Hundimiento continuo** (cm/año, Atlas de Riesgos, suavizado) en lugar de dentro/fuera.
+2. **Probabilidad calibrada**: regresión isotónica sobre las predicciones fuera de muestra de la validación espacial; cada celda trae la probabilidad de al menos un reporte en una temporada de lluvias (Brier 0.044 frente a 0.047 de asignar a todas la prevalencia).
+3. **Sesgo de reporte**: un índice sólo por terreno (población, densidad de calles y distancia a vialidad fijadas en su mediana; Warton et al., 2013). Frente a los reportes acierta menos (AUC 0.63), lo esperable porque los reportes mismos están sesgados; por eso no reemplaza al índice principal, sino que marca 568 celdas **posiblemente subreportadas**.
+
+Métricas con validación espacial: v1 AUC 0.743 · PR-AUC 0.132; v2 AUC 0.745 · PR-AUC 0.132. Orden de las celdas casi igual (Spearman 0.96).
+
+## Aviso diario automático
+
+`.github/workflows/alerta_diaria.yml` corre `procesamiento/alerta_diaria.py` todos los días a las 6:07 y 14:07 (CDMX): consulta el pronóstico de Open-Meteo, elige zonas a vigilar y publica `data/alerta_hoy.json` (aviso en el sitio) y `data/alertas.xml` (RSS). Para recibirlo por Telegram: crea un bot con @BotFather, agrégalo a un grupo y guarda `TELEGRAM_TOKEN` y `TELEGRAM_CHAT_ID` en Settings → Secrets and variables → Actions.
+
+## Reporte de campo
+
+`campo.html`: formulario para el celular (ubicación GPS, zona, estado de coladeras o tirante del encharcamiento). Se envía por WhatsApp, se guarda en el teléfono o, si se configura, a una hoja de Google con `procesamiento/registro_campo_apps_script.gs` (instrucciones dentro del archivo) y la URL en `js/campo_config.js`.
+
 ## Demostración con datos simulados
 
 `demo.html` muestra, con **datos inventados** y marcados como tales, qué haría la herramienta con los datos oficiales que se pedirían a SEGIAGUA (reportes del Operativo Tlaloque 2019–2026, inventario de coladeras, pluviómetros, cárcamos) y a la SGIRPC (puntos críticos). Los datos se generan con `procesamiento/03_datos_simulados.py` (semilla fija) y están en `data/demo/`. Ningún registro de esa carpeta es real.
@@ -34,7 +52,7 @@ Herramienta de apoyo para priorizar la limpieza de coladeras, el desazolve y la 
 2. Prioridad de zona = suma del impacto de sus celdas, en escala 0–100.
 3. Corta las vialidades primarias de la Red Nacional de Caminos 2025 (INEGI) con las celdas Alta y Muy alta y suma km por vialidad.
 
-Para volver a calcular, desde la carpeta del proyecto: `python procesamiento/01_prioridades.py` y después `python procesamiento/02_zonas_y_avenidas.py`.
+Para volver a calcular, desde la carpeta del proyecto: `python procesamiento/00_modelo_v2.py`, `01_prioridades.py`, `02_zonas_y_avenidas.py` y `03_datos_simulados.py`, en ese orden.
 
 ## Advertencias
 
