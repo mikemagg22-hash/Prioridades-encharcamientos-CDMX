@@ -17,6 +17,21 @@ const getJSON = u => fetch(u).then(r => { if (!r.ok) throw new Error(u); return 
 
 let CEL = [], ZON = [], AV = [], RES = null, ALC = '', CAPA = {}, LLUVIA = null, DIA = 0, VISTA = 'resumen';
 
+// ---------- Aviso del día (lo genera GitHub Actions: procesamiento/alerta_diaria.py) ----------
+const NIV_AV = ['Sin lluvia relevante', 'Moderada', 'Fuerte', 'Muy fuerte'], COL_AV2 = ['#e5e9ec', '#f6c343', '#f08a24', '#d7301f'];
+fetch('data/alerta_hoy.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(a => {
+  if (!a) return;
+  const hoy = new Date().toLocaleDateString('sv-SE', { timeZone: 'America/Mexico_City' });
+  const d = a.hoy.fecha === hoy ? a.hoy : a.manana.fecha === hoy ? a.manana : null;
+  if (!d) return;
+  const n = d.nivel_max, alc = d.por_alcaldia.filter(x => x.nivel > 0);
+  const t = n === 0 ? 'Hoy no se espera lluvia relevante en la CDMX.' : 'Hoy: lluvia ' + NIV_AV[n].toLowerCase() + ' en ' + alc.length + (alc.length === 1 ? ' alcaldía' : ' alcaldías') + ' (máx. ' + alc[0].alcaldia + ', ' + alc[0].mm + ' mm' + (alc[0].hora_pico ? ' hacia las ' + alc[0].hora_pico : '') + '). ' + d.zonas_total + ' zonas críticas a vigilar.';
+  const b = document.createElement('div'); b.id = 'avisoDia';
+  b.innerHTML = '<i style="background:' + COL_AV2[n] + '"></i><span>' + esc(t) + ' <small>Aviso automático de apoyo, ' + esc(a.generado.slice(11, 16)) + ' h · no oficial.</small></span>' + (n ? '<a href="#lluvia">Ver</a>' : '');
+  document.getElementById('pestanas').after(b);
+  const l = b.querySelector('a'); if (l) l.onclick = e => { e.preventDefault(); mostrarVista('lluvia'); escribirHash(); };
+}).catch(() => {});
+
 // ---------- Mapa ----------
 const map = L.map('mapa', { preferCanvas: true, zoomControl: true }).setView([19.39, -99.13], 11);
 const bases = {
@@ -36,7 +51,10 @@ function popupCelda(p) {
     '<table>' +
     '<tr><td>Alcaldía</td><td>' + esc(p.a) + '</td></tr>' +
     '<tr><td>AGEB</td><td>' + esc(p.CVEGEO || '—') + '</td></tr>' +
+    (p.pr != null ? '<tr><td>Probabilidad</td><td><b>' + fmt1(p.pr) + ' %</b> de al menos un reporte en una temporada de lluvias</td></tr>' : '') +
     '<tr><td>Reportes 2016–18</td><td>' + p.n + '</td></tr>' +
+    (p.hc ? '<tr><td>Hundimiento</td><td>≈ ' + fmt1(p.hc) + ' cm/año (Atlas de Riesgos)</td></tr>' : '') +
+    (p.sub ? '<tr><td>Ojo</td><td>Posiblemente subreportada: muy susceptible por su terreno (' + p.pf + '/100)</td></tr>' : '') +
     '<tr><td>Personas (est.)</td><td>' + fmt(p.pob) + ' · ' + fmt(p.viv) + ' viviendas</td></tr>' +
     '<tr><td>Escuelas (est.)</td><td>' + fmt1(p.esc) + '</td></tr>' +
     '<tr><td>Vulnerabilidad social</td><td>' + esc(p.VUL_SOCIAL) + '</td></tr>' +
@@ -62,6 +80,7 @@ function pintarLeyenda() {
   if (map.hasLayer(CAPA.zon) && VISTA !== 'lista' && VISTA !== 'lluvia') h += '<b>Prioridad de zona</b>' + PRIO.slice().reverse().map(n => '<i style="background:' + n[1] + '"></i>' + n[0]).join('<br>') + '<br><b style="margin-top:6px">Susceptibilidad (fondo)</b>';
   else h += '<b>Susceptibilidad</b>';
   h += [5, 4, 3].map(k => '<i style="background:' + CL[k][1] + '"></i>' + CL[k][0]).join('<br>');
+  if (map.hasLayer(CAPA.sub)) h += '<br><i style="background:#c77dff;border:1px dashed #7b2cbf"></i>Posiblemente subreportada';
   if (map.hasLayer(CAPA.av)) h += '<br><i style="background:#2d1e5e;height:4px"></i>Avenida en Muy alta<br><i style="background:#7b6fb0;height:4px"></i>Avenida en Alta';
   if (VISTA === 'lluvia') h += '<br><b style="margin-top:6px">Vigilancia</b>' + NIVEL.slice(1).map(n => '<i style="background:' + n[1] + '"></i>' + n[0]).join('<br>');
   if (map.hasLayer(CAPA.est)) h += '<br><b style="margin-top:6px">Estaciones</b>' + Object.keys(SIS_COL).map(k => '<i style="background:' + SIS_COL[k] + ';border-radius:50%"></i>' + k).join('<br>');
@@ -71,11 +90,12 @@ function pintarLeyenda() {
 // ---------- Datos ----------
 Promise.all([getJSON('data/celdas_prioridad.geojson'), getJSON('data/resumen.json'), getJSON('data/alcaldias.geojson'),
   getJSON('data/estaciones.geojson'), getJSON('data/desniveles.geojson'), getJSON('data/centros.json'),
-  getJSON('data/zonas_criticas.geojson'), getJSON('data/avenidas.json'), getJSON('data/avenidas_criticas.geojson')])
-.then(([cel, res, alc, est, des, centros, zon, av, avg]) => {
+  getJSON('data/zonas_criticas.geojson'), getJSON('data/avenidas.json'), getJSON('data/avenidas_criticas.geojson'), getJSON('data/subreportadas.geojson')])
+.then(([cel, res, alc, est, des, centros, zon, av, avg, sub]) => {
   CEL = cel.features; RES = res; ZON = zon.features; AV = av;
   CAPA.cel = L.geoJSON(cel, { style: estiloCelda, onEachFeature: (f, l) => l.bindPopup(() => popupCelda(f.properties), { maxWidth: 320 }) }).addTo(map);
   CAPA.alc = L.geoJSON(alc, { style: f => ({ color: '#14202b', weight: ALC === f.properties.nombre ? 3 : 1, opacity: ALC && ALC !== f.properties.nombre ? 0.35 : 0.8, fill: false, dashArray: ALC === f.properties.nombre ? null : '4 3' }), interactive: false }).addTo(map);
+  CAPA.sub = L.geoJSON(sub, { style: { color: '#7b2cbf', weight: 1.2, fillColor: '#c77dff', fillOpacity: 0.55, dashArray: '3 2' }, onEachFeature: (f, l) => l.bindPopup(() => popupCelda(f.properties), { maxWidth: 320 }) });
   CAPA.des = L.geoJSON(des, { style: { color: '#c2410c', weight: 4, opacity: 0.9 } });
   CAPA.est = L.geoJSON(est, { pointToLayer: (f, ll) => L.circleMarker(ll, { radius: 4, color: '#fff', weight: 1, fillColor: SIS_COL[f.properties.sistema] || '#333', fillOpacity: 1 }),
     onEachFeature: (f, l) => l.bindPopup('<b>' + esc(f.properties.stop_name) + '</b><br>' + esc(f.properties.sistema) + ' · línea ' + esc(f.properties.linea) + '<br>' + (f.properties.clase ? 'Celda de susceptibilidad ' + ['', 'Muy baja', 'Baja', 'Media', 'Alta', 'Muy alta'][f.properties.clase] + ' (' + f.properties.indice + ')' : 'Fuera de la zona urbana analizada')) });
@@ -87,7 +107,7 @@ Promise.all([getJSON('data/celdas_prioridad.geojson'), getJSON('data/resumen.jso
   CAPA.zonBounds = {}; CAPA.zon.eachLayer(l => CAPA.zonBounds[l.feature.properties.id] = l.getBounds());
   CAPA.avCapas = {}; CAPA.av.eachLayer(l => (CAPA.avCapas[l.feature.properties.id_via] = CAPA.avCapas[l.feature.properties.id_via] || []).push(l));
   CAPA.vig = L.geoJSON(null, { style: f => ({ stroke: true, color: f.properties._col, weight: 1, fillColor: f.properties._col, fillOpacity: 0.75 }), onEachFeature: (f, l) => l.bindPopup(() => popupCelda(f.properties), { maxWidth: 320 }) });
-  L.control.layers(bases, { 'Celdas de susceptibilidad': CAPA.cel, 'Zonas críticas': CAPA.zon, 'Número de zona': CAPA.zonEtq, 'Avenidas a vigilar': CAPA.av, 'Límites de alcaldía': CAPA.alc, 'Estaciones de transporte': CAPA.est, 'Pasos a desnivel': CAPA.des }, { collapsed: true }).addTo(map);
+  L.control.layers(bases, { 'Celdas de susceptibilidad': CAPA.cel, 'Zonas críticas': CAPA.zon, 'Número de zona': CAPA.zonEtq, 'Avenidas a vigilar': CAPA.av, 'Posiblemente subreportadas': CAPA.sub, 'Límites de alcaldía': CAPA.alc, 'Estaciones de transporte': CAPA.est, 'Pasos a desnivel': CAPA.des }, { collapsed: true }).addTo(map);
   map.on('overlayadd overlayremove', pintarLeyenda);
   leyenda();
   CAPA.alcBounds = {}; CAPA.alc.eachLayer(l => CAPA.alcBounds[l.feature.properties.nombre] = l.getBounds());
@@ -129,7 +149,8 @@ function pintarResumen() {
     ['', fmt(r.des_alta), 'pasos a desnivel'],
     ['', fmt(r.dis_alta), 'personas con discapacidad (est.)'],
     ['', fmt(ALC ? r.zonas : RES.ciudad.zonas), 'zonas críticas'],
-    ['', fmt(ALC ? r.avenidas : RES.ciudad.avenidas), 'avenidas y ejes con tramos expuestos']
+    ['', fmt(ALC ? r.avenidas : RES.ciudad.avenidas), 'avenidas y ejes con tramos expuestos'],
+    ['', fmt(r.sub), 'celdas posiblemente subreportadas (' + fmt(r.pob_sub) + ' personas)']
   ];
   $('cifras').innerHTML = c.map(x => '<div class="cifra ' + x[0] + '"><b>' + x[1] + '</b><span>' + esc(x[2]) + '</span></div>').join('');
   const arr = Object.entries(RES.alcaldias).sort((a, b) => b[1].km2_alta - a[1].km2_alta);
@@ -251,14 +272,15 @@ function popupZona(p) {
   const avs = AV.filter(a => a.zonas.includes(p.id)).slice(0, 5).map(a => esc(a.via));
   return '<div class="ficha-pop"><h3><span class="zona-num">' + p.id + '</span> ' + esc(p.nombre) + '</h3>' +
     'Prioridad <b>' + PRIO[nivelZ(p.id)][0].toLowerCase() + '</b> (' + p.puntaje + ' / 100) · ' + p.celdas + ' celdas (' + fmt1(p.km2) + ' km²), ' + p.muy_alta + ' Muy alta' +
-    '<table><tr><td>Alcaldía</td><td>' + esc(p.alcaldias) + '</td></tr>' +
+    '<table>' + (p.prob != null ? '<tr><td>Probabilidad</td><td><b>' + fmt1(p.prob) + ' %</b> de al menos un reporte en la zona por temporada</td></tr>' : '') + '<tr><td>Alcaldía</td><td>' + esc(p.alcaldias) + '</td></tr>' +
     '<tr><td>Personas (est.)</td><td>' + fmt(p.pob) + ' · ' + fmt(p.viv) + ' viviendas</td></tr>' +
     '<tr><td>Reportes 2016–18</td><td>' + p.rep + '</td></tr>' +
     '<tr><td>Índice</td><td>máx. ' + p.idx_max + ' · medio ' + p.idx_med + '</td></tr>' +
     '<tr><td>Expuesto</td><td>' + textoExpuesto(p) + '</td></tr>' +
     (p.est_nom ? '<tr><td>Estaciones</td><td>' + esc(p.est_nom) + '</td></tr>' : '') +
     (avs.length ? '<tr><td>Vialidades</td><td>' + avs.join('<br>') + '</td></tr>' : '') +
-    '<tr><td>Ubicación</td><td><a href="https://www.google.com/maps?q=' + p.lat + ',' + p.lon + '" target="_blank" rel="noopener">Abrir en Google Maps</a></td></tr></table></div>';
+    '<tr><td>Ubicación</td><td><a href="https://www.google.com/maps?q=' + p.lat + ',' + p.lon + '" target="_blank" rel="noopener">Abrir en Google Maps</a></td></tr>' +
+    '<tr><td>Campo</td><td><a href="campo.html?zona=' + p.id + '">Reportar revisión o encharcamiento</a></td></tr></table></div>';
 }
 let LZ = [];
 function pintarZonas() {
@@ -269,7 +291,7 @@ function pintarZonas() {
     .map(x => '<div class="cifra ' + x[0] + '"><b>' + x[1] + '</b><span>' + x[2] + '</span></div>').join('');
   $('tablaZ').querySelector('tbody').innerHTML = LZ.map((p, i) => '<tr data-i="' + i + '"><td data-l="#"><span class="zona-num">' + p.id + '</span></td><td data-l="Zona">' + esc(p.nombre) + '<span class="sub">' + esc(p.alcaldias) + '</span></td>' +
     '<td data-l="Área" class="num">' + fmt1(p.km2) + ' km²<span class="sub">' + p.celdas + ' celdas</span></td><td data-l="Personas" class="num">' + fmt(p.pob) + '</td><td data-l="Expuesto">' + textoExpuesto(p) + '</td>' +
-    '<td data-l="Reportes" class="num">' + p.rep + '</td><td data-l="Prioridad" class="num"><b>' + p.puntaje + '</b><span class="sub">' + PRIO[nivelZ(p.id)][0] + '</span></td></tr>').join('') || '<tr><td colspan="7">No hay zonas críticas en este ámbito.</td></tr>';
+    '<td data-l="Reportes" class="num">' + p.rep + '<span class="sub">' + fmt(p.prob) + ' %/temp.</span></td><td data-l="Prioridad" class="num"><b>' + p.puntaje + '</b><span class="sub">' + PRIO[nivelZ(p.id)][0] + '</span></td></tr>').join('') || '<tr><td colspan="7">No hay zonas críticas en este ámbito.</td></tr>';
 }
 function irAZona(p) {
   const b = CAPA.zonBounds[p.id]; if (!b) return;
@@ -328,7 +350,7 @@ $('btnCsvA').addEventListener('click', () => descargarCSV('avenidas_a_vigilar_' 
 
 // ---------- Campos de las descargas ----------
 function pintarCampos() {
-  const C = [['id_celda', 'Número de celda de 200 m'], ['indice', 'Índice de susceptibilidad 0–100 (para ordenar, no es probabilidad)'], ['clase', 'Muy baja · Baja · Media · Alta · Muy alta (percentiles 50, 75, 90 y 97 del área)'],
+  const C = [['id_celda', 'Número de celda de 200 m'], ['indice', 'Índice de susceptibilidad 0–100 (para ordenar, no es probabilidad)'], ['clase', 'Muy baja · Baja · Media · Alta · Muy alta (percentiles 50, 75, 90 y 97 del área)'], ['prob_temp', 'Probabilidad (%) de al menos un reporte en una temporada de lluvias (calibrada)'], ['indice_fis', 'Índice sólo por terreno (población y calles fijadas en la mediana)'], ['subreport', '1 = posiblemente subreportada'], ['hund_cm', 'Hundimiento del terreno, cm/año (Atlas de Riesgos, suavizado)'],
     ['alcaldia', 'Alcaldía'], ['colonia_ref', 'Colonia del reporte histórico más cercano (máx. 800 m)'], ['ageb', 'Clave del AGEB con más área en la celda'], ['reportes', 'Encharcamientos reportados 2016–2018'],
     ['confianza', 'Acuerdo entre los 1000 árboles del modelo: Alta · Media · Baja'], ['pob_est / viv_est', 'Población y viviendas estimadas (reparto por área del AGEB)'], ['pob_disc', 'Población con discapacidad estimada'],
     ['escuelas / hospital / mercados', 'Equipamiento estimado por reparto de área'], ['estaciones / est_nombre', 'Estaciones de transporte masivo dentro de la celda'], ['desniveles', 'Pasos a desnivel que cruzan la celda'],
