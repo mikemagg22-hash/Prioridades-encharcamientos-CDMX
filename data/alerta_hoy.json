@@ -1,0 +1,252 @@
+{
+ "generado": "2026-12-22T16:29-06:00",
+ "fuente": "Open-Meteo (pronóstico)",
+ "sitio": "https://mikemagg22-hash.github.io/Prioridades-encharcamientos-CDMX/",
+ "hoy": {
+  "fecha": "2026-12-22",
+  "nivel_max": 0,
+  "por_alcaldia": [
+   {
+    "alcaldia": "Azcapotzalco",
+    "mm": 0,
+    "prob": 0,
+    "nivel": 0,
+    "hora_pico": null
+   },
+   {
+    "alcaldia": "Benito Juárez",
+    "mm": 0,
+    "prob": 0,
+    "nivel": 0,
+    "hora_pico": null
+   },
+   {
+    "alcaldia": "Coyoacán",
+    "mm": 0,
+    "prob": 0,
+    "nivel": 0,
+    "hora_pico": null
+   },
+   {
+    "alcaldia": "Cuajimalpa de Morelos",
+    "mm": 0,
+    "prob": 0,
+    "nivel": 0,
+    "hora_pico": null
+   },
+   {
+    "alcaldia": "Cuauhtémoc",
+    "mm": 0,
+    "prob": 0,
+    "nivel": 0,
+    "hora_pico": null
+   },
+   {
+    "alcaldia": "Gustavo A. Madero",
+    "mm": 0,
+    "prob": 0,
+    "nivel": 0,
+    "hora_pico": null
+   },
+   {
+    "alcaldia": "Iztacalco",
+    "mm": 0,
+    "prob": 0,
+    "nivel": 0,
+    "hora_pico": null
+   },
+   {
+    "alcaldia": "Iztapalapa",
+    "mm": 0,
+    "prob": 0,
+    "nivel": 0,
+    "hora_pico": null
+   },
+   {
+    "alcaldia": "La Magdalena Contreras",
+    "mm": 0,
+    "prob": 0,
+    "nivel": 0,
+    "hora_pico": null
+   },
+   {
+    "alcaldia": "Miguel Hidalgo",
+    "mm": 0,
+    "prob": 0,
+    "nivel": 0,
+    "hora_pico": null
+   },
+   {
+    "alcaldia": "Milpa Alta",
+    "mm": 0,
+    "prob": 0,
+    "nivel": 0,
+    "hora_pico": null
+   },
+   {
+    "alcaldia": "Tlalpan",
+    "mm": 0,
+    "prob": 0,
+    "nivel": 0,
+    "hora_pico": null
+   },
+   {
+    "alcaldia": "Tláhuac",
+    "mm": 0,
+    "prob": 0,
+    "nivel": 0,
+    "hora_pico": null
+   },
+   {
+    "alcaldia": "Venustiano Carranza",
+    "mm": 0,
+    "prob": 0,
+    "nivel": 0,
+    "hora_pico": null
+   },
+   {
+    "alcaldia": "Xochimilco",
+    "mm": 0,
+    "prob": 0,
+    "nivel": 0,
+    "hora_pico": null
+   },
+   {
+    "alcaldia": "Álvaro Obregón",
+    "mm": 0,
+    "prob": 0,
+    "nivel": 0,
+    "hora_pico": null
+   }
+  ],
+  "zonas": [],
+  "zonas_total": 0,
+  "personas": 0,
+  "avenidas": []
+ },
+ "manana": {
+  "fecha": "2026-12-23",
+  "nivel_max": 0,
+  "por_alcaldia": [
+   {
+    "alcaldia": "La Magdalena Contreras",
+    "mm": 0.5,
+    "prob": 12,
+    "nivel": 0,
+    "hora_pico": "15:00"
+   },
+   {
+    "alcaldia": "Álvaro Obregón",
+    "mm": 0.5,
+    "prob": 12,
+    "nivel": 0,
+    "hora_pico": "15:00"
+   },
+   {
+    "alcaldia": "Cuajimalpa de Morelos",
+    "mm": 0.4,
+    "prob": 12,
+    "nivel": 0,
+    "hora_pico": "15:00"
+   },
+   {
+    "alcaldia": "Iztacalco",
+    "mm": 0.2,
+    "prob": 18,
+    "nivel": 0,
+    "hora_pico": "15:00"
+   },
+   {
+    "alcaldia": "Iztapalapa",
+    "mm": 0.2,
+    "prob": 7,
+    "nivel": 0,
+    "hora_pico": "14:00"
+   },
+   {
+    "alcaldia": "Tláhuac",
+    "mm": 0.2,
+    "prob": 7,
+    "nivel": 0,
+    "hora_pico": "15:00"
+   },
+   {
+    "alcaldia": "Xochimilco",
+    "mm": 0.2,
+    "prob": 7,
+    "nivel": 0,
+    "hora_pico": "14:00"
+   },
+   {
+    "alcaldia": "Cuauhtémoc",
+    "mm": 0.1,
+    "prob": 6,
+    "nivel": 0,
+    "hora_pico": "16:00"
+   },
+   {
+    "alcaldia": "Tlalpan",
+    "mm": 0.1,
+    "prob": 12,
+    "nivel": 0,
+    "hora_pico": "15:00"
+   },
+   {
+    "alcaldia": "Venustiano Carranza",
+    "mm": 0.1,
+    "prob": 18,
+    "nivel": 0,
+    "hora_pico": "16:00"
+   },
+   {
+    "alcaldia": "Azcapotzalco",
+    "mm": 0,
+    "prob": 6,
+    "nivel": 0,
+    "hora_pico": null
+   },
+   {
+    "alcaldia": "Benito Juárez",
+    "mm": 0,
+    "prob": 6,
+    "nivel": 0,
+    "hora_pico": null
+   },
+   {
+    "alcaldia": "Coyoacán",
+    "mm": 0,
+    "prob": 7,
+    "nivel": 0,
+    "hora_pico": null
+   },
+   {
+    "alcaldia": "Gustavo A. Madero",
+    "mm": 0,
+    "prob": 6,
+    "nivel": 0,
+    "hora_pico": null
+   },
+   {
+    "alcaldia": "Miguel Hidalgo",
+    "mm": 0,
+    "prob": 6,
+    "nivel": 0,
+    "hora_pico": null
+   },
+   {
+    "alcaldia": "Milpa Alta",
+    "mm": 0,
+    "prob": 7,
+    "nivel": 0,
+    "hora_pico": null
+   }
+  ],
+  "zonas": [],
+  "zonas_total": 0,
+  "personas": 0,
+  "avenidas": []
+ },
+ "texto_hoy": "Hoy: sin lluvia relevante en la CDMX (menos de 5 mm en todas las alcaldías).",
+ "texto_manana": "Mañana: sin lluvia relevante en la CDMX (menos de 5 mm en todas las alcaldías).",
+ "aviso": "Ayuda para planear; no es una alerta oficial. Avisos oficiales: SGIRPC. Pronóstico oficial: SMN."
+}
