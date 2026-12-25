@@ -1,122 +1,122 @@
 {
- "generado": "2026-12-24T14:36-06:00",
+ "generado": "2026-12-25T06:52-06:00",
  "fuente": "Open-Meteo (pronóstico)",
  "sitio": "https://mikemagg22-hash.github.io/Prioridades-encharcamientos-CDMX/",
  "hoy": {
-  "fecha": "2026-12-24",
+  "fecha": "2026-12-25",
   "nivel_max": 0,
   "por_alcaldia": [
    {
     "alcaldia": "Tlalpan",
-    "mm": 3.3,
-    "prob": 31,
+    "mm": 1.8,
+    "prob": 90,
     "nivel": 0,
-    "hora_pico": "16:00"
-   },
-   {
-    "alcaldia": "Milpa Alta",
-    "mm": 1.1,
-    "prob": 55,
-    "nivel": 0,
-    "hora_pico": "16:00"
-   },
-   {
-    "alcaldia": "Tláhuac",
-    "mm": 0.4,
-    "prob": 55,
-    "nivel": 0,
-    "hora_pico": "16:00"
-   },
-   {
-    "alcaldia": "Iztapalapa",
-    "mm": 0.3,
-    "prob": 55,
-    "nivel": 0,
-    "hora_pico": "16:00"
-   },
-   {
-    "alcaldia": "Xochimilco",
-    "mm": 0.3,
-    "prob": 55,
-    "nivel": 0,
-    "hora_pico": "16:00"
-   },
-   {
-    "alcaldia": "Azcapotzalco",
-    "mm": 0,
-    "prob": 27,
-    "nivel": 0,
-    "hora_pico": null
-   },
-   {
-    "alcaldia": "Benito Juárez",
-    "mm": 0,
-    "prob": 27,
-    "nivel": 0,
-    "hora_pico": null
-   },
-   {
-    "alcaldia": "Coyoacán",
-    "mm": 0,
-    "prob": 55,
-    "nivel": 0,
-    "hora_pico": null
+    "hora_pico": "13:00"
    },
    {
     "alcaldia": "Cuajimalpa de Morelos",
-    "mm": 0,
-    "prob": 31,
+    "mm": 1.1,
+    "prob": 90,
     "nivel": 0,
-    "hora_pico": null
-   },
-   {
-    "alcaldia": "Cuauhtémoc",
-    "mm": 0,
-    "prob": 27,
-    "nivel": 0,
-    "hora_pico": null
-   },
-   {
-    "alcaldia": "Gustavo A. Madero",
-    "mm": 0,
-    "prob": 27,
-    "nivel": 0,
-    "hora_pico": null
-   },
-   {
-    "alcaldia": "Iztacalco",
-    "mm": 0,
-    "prob": 24,
-    "nivel": 0,
-    "hora_pico": null
+    "hora_pico": "13:00"
    },
    {
     "alcaldia": "La Magdalena Contreras",
-    "mm": 0,
-    "prob": 31,
+    "mm": 1.0,
+    "prob": 90,
     "nivel": 0,
-    "hora_pico": null
-   },
-   {
-    "alcaldia": "Miguel Hidalgo",
-    "mm": 0,
-    "prob": 27,
-    "nivel": 0,
-    "hora_pico": null
-   },
-   {
-    "alcaldia": "Venustiano Carranza",
-    "mm": 0,
-    "prob": 24,
-    "nivel": 0,
-    "hora_pico": null
+    "hora_pico": "14:00"
    },
    {
     "alcaldia": "Álvaro Obregón",
-    "mm": 0,
-    "prob": 31,
+    "mm": 1.0,
+    "prob": 90,
     "nivel": 0,
-    "hora_pico": null
+    "hora_pico": "14:00"
+   },
+   {
+    "alcaldia": "Benito Juárez",
+    "mm": 0.8,
+    "prob": 57,
+    "nivel": 0,
+    "hora_pico": "14:00"
+   },
+   {
+    "alcaldia": "Coyoacán",
+    "mm": 0.8,
+    "prob": 33,
+    "nivel": 0,
+    "hora_pico": "14:00"
+   },
+   {
+    "alcaldia": "Iztapalapa",
+    "mm": 0.8,
+    "prob": 33,
+    "nivel": 0,
+    "hora_pico": "15:00"
+   },
+   {
+    "alcaldia": "Xochimilco",
+    "mm": 0.8,
+    "prob": 33,
+    "nivel": 0,
+    "hora_pico": "15:00"
+   },
+   {
+    "alcaldia": "Cuauhtémoc",
+    "mm": 0.6,
+    "prob": 57,
+    "nivel": 0,
+    "hora_pico": "17:00"
+   },
+   {
+    "alcaldia": "Gustavo A. Madero",
+    "mm": 0.6,
+    "prob": 57,
+    "nivel": 0,
+    "hora_pico": "17:00"
+   },
+   {
+    "alcaldia": "Iztacalco",
+    "mm": 0.6,
+    "prob": 43,
+    "nivel": 0,
+    "hora_pico": "16:00"
+   },
+   {
+    "alcaldia": "Venustiano Carranza",
+    "mm": 0.6,
+    "prob": 43,
+    "nivel": 0,
+    "hora_pico": "17:00"
+   },
+   {
+    "alcaldia": "Azcapotzalco",
+    "mm": 0.5,
+    "prob": 57,
+    "nivel": 0,
+    "hora_pico": "14:00"
+   },
+   {
+    "alcaldia": "Miguel Hidalgo",
+    "mm": 0.5,
+    "prob": 57,
+    "nivel": 0,
+    "hora_pico": "17:00"
+   },
+   {
+    "alcaldia": "Tláhuac",
+    "mm": 0.3,
+    "prob": 33,
+    "nivel": 0,
+    "hora_pico": "15:00"
+   },
+   {
+    "alcaldia": "Milpa Alta",
+    "mm": 0.2,
+    "prob": 33,
+    "nivel": 0,
+    "hora_pico": "14:00"
    }
   ],
   "zonas": [],
@@ -125,120 +125,120 @@
   "avenidas": []
  },
  "manana": {
-  "fecha": "2026-12-25",
+  "fecha": "2026-12-26",
   "nivel_max": 0,
   "por_alcaldia": [
    {
-    "alcaldia": "Cuajimalpa de Morelos",
-    "mm": 3.2,
-    "prob": 59,
+    "alcaldia": "Azcapotzalco",
+    "mm": 0,
+    "prob": 2,
     "nivel": 0,
-    "hora_pico": "14:00"
-   },
-   {
-    "alcaldia": "Tlalpan",
-    "mm": 2.7,
-    "prob": 59,
-    "nivel": 0,
-    "hora_pico": "14:00"
+    "hora_pico": null
    },
    {
     "alcaldia": "Benito Juárez",
-    "mm": 1.2,
-    "prob": 32,
+    "mm": 0,
+    "prob": 2,
     "nivel": 0,
-    "hora_pico": "14:00"
+    "hora_pico": null
    },
    {
     "alcaldia": "Coyoacán",
-    "mm": 1.2,
-    "prob": 53,
+    "mm": 0,
+    "prob": 0,
     "nivel": 0,
-    "hora_pico": "14:00"
+    "hora_pico": null
    },
    {
-    "alcaldia": "La Magdalena Contreras",
-    "mm": 1.0,
-    "prob": 59,
+    "alcaldia": "Cuajimalpa de Morelos",
+    "mm": 0,
+    "prob": 10,
     "nivel": 0,
-    "hora_pico": "13:00"
-   },
-   {
-    "alcaldia": "Milpa Alta",
-    "mm": 1.0,
-    "prob": 53,
-    "nivel": 0,
-    "hora_pico": "01:00"
-   },
-   {
-    "alcaldia": "Álvaro Obregón",
-    "mm": 1.0,
-    "prob": 59,
-    "nivel": 0,
-    "hora_pico": "13:00"
-   },
-   {
-    "alcaldia": "Iztacalco",
-    "mm": 0.7,
-    "prob": 37,
-    "nivel": 0,
-    "hora_pico": "16:00"
-   },
-   {
-    "alcaldia": "Miguel Hidalgo",
-    "mm": 0.7,
-    "prob": 32,
-    "nivel": 0,
-    "hora_pico": "15:00"
-   },
-   {
-    "alcaldia": "Azcapotzalco",
-    "mm": 0.6,
-    "prob": 32,
-    "nivel": 0,
-    "hora_pico": "15:00"
+    "hora_pico": null
    },
    {
     "alcaldia": "Cuauhtémoc",
-    "mm": 0.6,
-    "prob": 32,
+    "mm": 0,
+    "prob": 2,
     "nivel": 0,
-    "hora_pico": "17:00"
-   },
-   {
-    "alcaldia": "Venustiano Carranza",
-    "mm": 0.6,
-    "prob": 37,
-    "nivel": 0,
-    "hora_pico": "17:00"
-   },
-   {
-    "alcaldia": "Iztapalapa",
-    "mm": 0.5,
-    "prob": 53,
-    "nivel": 0,
-    "hora_pico": "15:00"
-   },
-   {
-    "alcaldia": "Xochimilco",
-    "mm": 0.5,
-    "prob": 53,
-    "nivel": 0,
-    "hora_pico": "15:00"
+    "hora_pico": null
    },
    {
     "alcaldia": "Gustavo A. Madero",
-    "mm": 0.3,
-    "prob": 32,
+    "mm": 0,
+    "prob": 2,
     "nivel": 0,
-    "hora_pico": "15:00"
+    "hora_pico": null
+   },
+   {
+    "alcaldia": "Iztacalco",
+    "mm": 0,
+    "prob": 0,
+    "nivel": 0,
+    "hora_pico": null
+   },
+   {
+    "alcaldia": "Iztapalapa",
+    "mm": 0,
+    "prob": 0,
+    "nivel": 0,
+    "hora_pico": null
+   },
+   {
+    "alcaldia": "La Magdalena Contreras",
+    "mm": 0,
+    "prob": 10,
+    "nivel": 0,
+    "hora_pico": null
+   },
+   {
+    "alcaldia": "Miguel Hidalgo",
+    "mm": 0,
+    "prob": 2,
+    "nivel": 0,
+    "hora_pico": null
+   },
+   {
+    "alcaldia": "Milpa Alta",
+    "mm": 0,
+    "prob": 0,
+    "nivel": 0,
+    "hora_pico": null
+   },
+   {
+    "alcaldia": "Tlalpan",
+    "mm": 0,
+    "prob": 10,
+    "nivel": 0,
+    "hora_pico": null
    },
    {
     "alcaldia": "Tláhuac",
-    "mm": 0.2,
-    "prob": 53,
+    "mm": 0,
+    "prob": 0,
     "nivel": 0,
-    "hora_pico": "15:00"
+    "hora_pico": null
+   },
+   {
+    "alcaldia": "Venustiano Carranza",
+    "mm": 0,
+    "prob": 0,
+    "nivel": 0,
+    "hora_pico": null
+   },
+   {
+    "alcaldia": "Xochimilco",
+    "mm": 0,
+    "prob": 0,
+    "nivel": 0,
+    "hora_pico": null
+   },
+   {
+    "alcaldia": "Álvaro Obregón",
+    "mm": 0,
+    "prob": 10,
+    "nivel": 0,
+    "hora_pico": null
    }
   ],
   "zonas": [],
