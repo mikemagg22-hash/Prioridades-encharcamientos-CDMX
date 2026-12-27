@@ -1,11 +1,32 @@
 {
- "generado": "2026-12-26T14:29-06:00",
+ "generado": "2026-12-27T06:51-06:00",
  "fuente": "Open-Meteo (pronóstico)",
  "sitio": "https://mikemagg22-hash.github.io/Prioridades-encharcamientos-CDMX/",
  "hoy": {
-  "fecha": "2026-12-26",
+  "fecha": "2026-12-27",
   "nivel_max": 0,
   "por_alcaldia": [
+   {
+    "alcaldia": "Milpa Alta",
+    "mm": 0.3,
+    "prob": 0,
+    "nivel": 0,
+    "hora_pico": "01:00"
+   },
+   {
+    "alcaldia": "Iztapalapa",
+    "mm": 0.1,
+    "prob": 0,
+    "nivel": 0,
+    "hora_pico": "04:00"
+   },
+   {
+    "alcaldia": "Xochimilco",
+    "mm": 0.1,
+    "prob": 0,
+    "nivel": 0,
+    "hora_pico": "04:00"
+   },
    {
     "alcaldia": "Azcapotzalco",
     "mm": 0,
@@ -30,7 +51,7 @@
    {
     "alcaldia": "Cuajimalpa de Morelos",
     "mm": 0,
-    "prob": 6,
+    "prob": 0,
     "nivel": 0,
     "hora_pico": null
    },
@@ -56,16 +77,9 @@
     "hora_pico": null
    },
    {
-    "alcaldia": "Iztapalapa",
-    "mm": 0,
-    "prob": 0,
-    "nivel": 0,
-    "hora_pico": null
-   },
-   {
     "alcaldia": "La Magdalena Contreras",
     "mm": 0,
-    "prob": 6,
+    "prob": 0,
     "nivel": 0,
     "hora_pico": null
    },
@@ -77,16 +91,9 @@
     "hora_pico": null
    },
    {
-    "alcaldia": "Milpa Alta",
-    "mm": 0,
-    "prob": 0,
-    "nivel": 0,
-    "hora_pico": null
-   },
-   {
     "alcaldia": "Tlalpan",
     "mm": 0,
-    "prob": 6,
+    "prob": 0,
     "nivel": 0,
     "hora_pico": null
    },
@@ -105,16 +112,9 @@
     "hora_pico": null
    },
    {
-    "alcaldia": "Xochimilco",
-    "mm": 0,
-    "prob": 0,
-    "nivel": 0,
-    "hora_pico": null
-   },
-   {
     "alcaldia": "Álvaro Obregón",
     "mm": 0,
-    "prob": 6,
+    "prob": 0,
     "nivel": 0,
     "hora_pico": null
    }
@@ -125,16 +125,9 @@
   "avenidas": []
  },
  "manana": {
-  "fecha": "2026-12-27",
+  "fecha": "2026-12-28",
   "nivel_max": 0,
   "por_alcaldia": [
-   {
-    "alcaldia": "Milpa Alta",
-    "mm": 0.1,
-    "prob": 0,
-    "nivel": 0,
-    "hora_pico": "00:00"
-   },
    {
     "alcaldia": "Azcapotzalco",
     "mm": 0,
@@ -200,6 +193,13 @@
    },
    {
     "alcaldia": "Miguel Hidalgo",
+    "mm": 0,
+    "prob": 0,
+    "nivel": 0,
+    "hora_pico": null
+   },
+   {
+    "alcaldia": "Milpa Alta",
     "mm": 0,
     "prob": 0,
     "nivel": 0,
