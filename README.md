@@ -27,6 +27,12 @@ Métricas con validación espacial: v1 AUC 0.743 · PR-AUC 0.132; v2 AUC 0.745 �
 
 `.github/workflows/alerta_diaria.yml` corre `procesamiento/alerta_diaria.py` todos los días a las 6:07 y 14:07 (CDMX): consulta el pronóstico de Open-Meteo, elige zonas a vigilar y publica `data/alerta_hoy.json` (aviso en el sitio) y `data/alertas.xml` (RSS). Para recibirlo por Telegram: crea un bot con @BotFather, agrégalo a un grupo y guarda `TELEGRAM_TOKEN` y `TELEGRAM_CHAT_ID` en Settings → Secrets and variables → Actions.
 
+## Ficha de campo por zona y comparación con el Atlas
+
+`zona.html?z=N`: hoja tamaño carta por zona crítica con mapa a escala, datos, vialidades, estaciones, lista de revisión de coladeras y código QR al reporte de campo de esa zona.
+
+`comparar.html`: cortina deslizable entre el peligro por inundación del Atlas de Riesgos (por AGEB) y las prioridades de esta herramienta. El Atlas marca el 62 % del área urbana con peligro alto o muy alto; esta herramienta enfoca el 10 %, y el 79 % de ese 10 % coincide con el Atlas (`procesamiento/05_comparacion_atlas.py`).
+
 ## Reporte de campo
 
 `campo.html`: formulario para el celular (ubicación GPS, zona, estado de coladeras o tirante del encharcamiento). Se envía por WhatsApp, se guarda en el teléfono o, si se configura, a una hoja de Google con `procesamiento/registro_campo_apps_script.gs` (instrucciones dentro del archivo) y la URL en `js/campo_config.js`.
@@ -52,7 +58,7 @@ Métricas con validación espacial: v1 AUC 0.743 · PR-AUC 0.132; v2 AUC 0.745 �
 2. Prioridad de zona = suma del impacto de sus celdas, en escala 0–100.
 3. Corta las vialidades primarias de la Red Nacional de Caminos 2025 (INEGI) con las celdas Alta y Muy alta y suma km por vialidad.
 
-Para volver a calcular, desde la carpeta del proyecto: `python procesamiento/00_modelo_v2.py`, `01_prioridades.py`, `02_zonas_y_avenidas.py`, `03_datos_simulados.py` y `04_graficos.py`, en ese orden.
+Para volver a calcular, desde la carpeta del proyecto: `python procesamiento/00_modelo_v2.py`, `01_prioridades.py`, `02_zonas_y_avenidas.py`, `03_datos_simulados.py`, `04_graficos.py` y `05_comparacion_atlas.py`, en ese orden.
 
 ## Advertencias
 
