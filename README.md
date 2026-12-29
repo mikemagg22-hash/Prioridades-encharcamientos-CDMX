@@ -2,6 +2,18 @@
 
 Herramienta de apoyo para priorizar la limpieza de coladeras, el desazolve y la vigilancia en temporada de lluvias en la Ciudad de México. Es un proyecto aparte, derivado de [«¿Dónde se encharca la CDMX?»](https://mikemagg22-hash.github.io/Proyecto-final-inundacion-cdmx/) (proyecto final de Web Mapping, MIIGAiK · IPN ESIA Ticomán).
 
+**Autor:** Miguel Ángel González García · Ingeniería Topográfica y Fotogramétrica, IPN ESIA Unidad Ticomán.
+
+## Cómo citar
+
+> González García, M. Á. (2026). *Prioridades ante encharcamientos · CDMX* (versión 2.1) [software y datos]. https://github.com/mikemagg22-hash/Prioridades-encharcamientos-CDMX
+
+GitHub también ofrece la cita lista en el botón «Cite this repository» (archivo `CITATION.cff`).
+
+## Licencia
+
+Código: licencia MIT. Resultados, mapas, textos y documentos: CC BY 4.0. Ambas permiten usar y adaptar el trabajo **siempre que se dé crédito al autor**. Detalle en `LICENSE`.
+
 ## Qué hace
 
 | Pestaña | Para qué sirve |
