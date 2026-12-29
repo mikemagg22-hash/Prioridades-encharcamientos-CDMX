@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "Si usas esta herramienta, sus datos o sus modelos, cítala así."
+title: "Prioridades ante encharcamientos · CDMX: herramienta para priorizar desazolve y vigilancia ante encharcamientos en la Ciudad de México"
+authors:
+  - family-names: "González García"
+    given-names: "Miguel Ángel"
+    affiliation: "Instituto Politécnico Nacional, ESIA Unidad Ticomán"
+    email: "mgonzalezg2307@alumno.ipn.mx"
+version: "2.1"
+date-released: "2026-12-28"
+license: MIT
+repository-code: "https://github.com/mikemagg22-hash/Prioridades-encharcamientos-CDMX"
+url: "https://mikemagg22-hash.github.io/Prioridades-encharcamientos-CDMX/"
+keywords:
+  - encharcamientos
+  - inundación pluvial
+  - Ciudad de México
+  - drenaje urbano
+  - Número de Curva
+  - susceptibilidad
+  - bosque aleatorio
+  - SIG
+abstract: "Herramienta web abierta que combina un modelo estadístico de susceptibilidad (bosque aleatorio con validación espacial y corrección por sesgo de reporte) y un modelo físico lluvia–escurrimiento–drenaje–encharcamiento (Número de Curva, capacidad de atarjea por Manning y llenado de depresiones) para priorizar zonas, avenidas y acciones de desazolve y vigilancia en la Ciudad de México."
