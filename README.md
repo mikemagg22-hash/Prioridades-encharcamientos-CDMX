@@ -12,6 +12,10 @@ Herramienta de apoyo para priorizar la limpieza de coladeras, el desazolve y la 
 
 GitHub también ofrece la cita lista en el botón «Cite this repository» (archivo `CITATION.cff`).
 
+## Uso de inteligencia artificial
+
+En el desarrollo del código, el procesamiento de datos y la redacción de la documentación se usó el asistente de inteligencia artificial Claude (Anthropic) como apoyo. El planteamiento, las decisiones metodológicas, la revisión de resultados y la responsabilidad del contenido son del autor.
+
 ## Licencia
 
 Código: licencia MIT. Resultados, mapas, textos y documentos: CC BY 4.0. Ambas permiten usar y adaptar el trabajo **siempre que se dé crédito al autor**. Detalle en `LICENSE` y `LICENSE-contenido.md`.
