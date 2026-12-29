@@ -23,6 +23,19 @@ Herramienta de apoyo para priorizar la limpieza de coladeras, el desazolve y la 
 
 Métricas con validación espacial: v1 AUC 0.743 · PR-AUC 0.132; v2 AUC 0.745 · PR-AUC 0.132. Orden de las celdas casi igual (Spearman 0.96).
 
+## Modelo físico: cuánta lluvia aguanta cada zona (dic 2026)
+
+`procesamiento/06_modelo_fisico.py` calcula, para cada celda de 200 m, la lluvia en una hora que deja 10 y 30 cm de agua en su parte baja, y el agua que dejaría una tormenta de 40 mm en una hora:
+
+1. Escurrimiento con el Número de Curva del SCS: `Q = (P − 0.2S)² / (P + 0.8S)`, `S = 25400/CN − 254`.
+2. Drenaje combinado (aguas negras y lluvia en el mismo tubo): capacidad de una atarjea de 45 cm por Manning (18.4 mm/h sirviendo 2.5 ha), menos el gasto de aguas negras.
+3. Lo que no entra al drenaje llena las partes bajas del terreno (paraboloide con la profundidad de depresión del MDE más 15 cm de guarnición).
+4. Lluvia umbral despejando P de la ecuación del Número de Curva (fórmula cerrada).
+
+Validación con los reportes 2016–2018 en bloques de 3 km que no se usaron para calibrar: AUC 0.61, parecido al índice sólo por terreno del modelo v2 (0.63). El orden entre zonas sí sale de los datos; el **nivel** de los umbrales (los mm) depende de la capacidad supuesta del drenaje y no se puede calibrar sin saber cuánto llovió en cada reporte. Con los registros horarios de los pluviógrafos de SEGIAGUA y la hora de cada reporte se calibra directamente. Los umbrales suponen coladeras y tubos limpios: con azolve basta menos lluvia.
+
+En el sitio: «Lluvia que la encharca» en las ventanas de celdas y zonas, la gráfica «¿Cuánta lluvia aguanta cada zona?», la lista «¿Qué zonas se encharcarían?» en Lluvia de hoy (con la hora más lluviosa del pronóstico) y la ficha de campo. El aviso diario también avisa cuántas zonas llegarían a 10 cm.
+
 ## Aviso diario automático
 
 `.github/workflows/alerta_diaria.yml` corre `procesamiento/alerta_diaria.py` todos los días a las 6:07 y 14:07 (CDMX): consulta el pronóstico de Open-Meteo, elige zonas a vigilar y publica `data/alerta_hoy.json` (aviso en el sitio) y `data/alertas.xml` (RSS). Para recibirlo por Telegram: crea un bot con @BotFather, agrégalo a un grupo y guarda `TELEGRAM_TOKEN` y `TELEGRAM_CHAT_ID` en Settings → Secrets and variables → Actions.
@@ -58,7 +71,7 @@ Métricas con validación espacial: v1 AUC 0.743 · PR-AUC 0.132; v2 AUC 0.745 �
 2. Prioridad de zona = suma del impacto de sus celdas, en escala 0–100.
 3. Corta las vialidades primarias de la Red Nacional de Caminos 2025 (INEGI) con las celdas Alta y Muy alta y suma km por vialidad.
 
-Para volver a calcular, desde la carpeta del proyecto: `python procesamiento/00_modelo_v2.py`, `01_prioridades.py`, `02_zonas_y_avenidas.py`, `03_datos_simulados.py`, `04_graficos.py` y `05_comparacion_atlas.py`, en ese orden.
+Para volver a calcular, desde la carpeta del proyecto: `python procesamiento/00_modelo_v2.py`, `06_modelo_fisico.py`, `01_prioridades.py`, `02_zonas_y_avenidas.py`, `03_datos_simulados.py`, `04_graficos.py` y `05_comparacion_atlas.py`, en ese orden.
 
 ## Advertencias
 

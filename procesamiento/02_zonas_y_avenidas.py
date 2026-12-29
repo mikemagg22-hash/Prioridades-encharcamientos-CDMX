@@ -60,7 +60,10 @@ for g, d in zon.groupby('g'):
                   'est': len(est), 'est_nom': '; '.join(est), 'des': int(d.desniveles.sum()), 'rep': int(d.reportes.sum()),
                   'idx_max': round(float(d.indice.max()), 1), 'idx_med': round(float(d.indice.mean()), 1),
                   'vul': int(d.vul_social.isin(['Alto', 'Muy alto']).sum()),
-                  'prob': round(100 * (1 - float(np.prod(1 - d.prob_temp.fillna(0).values / 100))), 1), 'suma_imp': float(d.impacto.sum()), 'geometry': geom})
+                  'prob': round(100 * (1 - float(np.prod(1 - d.prob_temp.fillna(0).values / 100))), 1), 'suma_imp': float(d.impacto.sum()),
+                  # modelo físico: lluvia en 1 h que encharca 10 / 30 cm en el 10 % más bajo de la zona, y tirante máx. con 40 mm
+                  'u10': round(float(np.percentile(d.lluvia_10cm, 10)), 0), 'u30': round(float(np.percentile(d.lluvia_30cm, 10)), 0),
+                  'h40': round(float(d.tirante_40mm.max()), 0), 'geometry': geom})
 Z = gpd.GeoDataFrame(filas, crs=CRS)
 # Puntaje 0–100: suma del impacto (índice × personas) de sus celdas, relativo a la zona más alta
 Z['puntaje'] = (100 * Z.suma_imp / Z.suma_imp.max()).round(1)
@@ -123,7 +126,7 @@ def gj(gdf, props, nombre, d=5):
     open(OUT + nombre, 'w', encoding='utf-8').write(json.dumps({'type': 'FeatureCollection', 'features': feats}, ensure_ascii=False, separators=(',', ':')))
     print(nombre, len(feats))
 
-PZ = ['id', 'nombre', 'alcaldia', 'alcaldias', 'prob', 'celdas', 'muy_alta', 'km2', 'pob', 'viv', 'esc', 'hos', 'mer', 'dis', 'est', 'est_nom', 'des', 'rep', 'idx_max', 'idx_med', 'vul', 'puntaje', 'lat', 'lon']
+PZ = ['id', 'nombre', 'alcaldia', 'alcaldias', 'prob', 'celdas', 'muy_alta', 'km2', 'pob', 'viv', 'esc', 'hos', 'mer', 'dis', 'est', 'est_nom', 'des', 'rep', 'idx_max', 'idx_med', 'vul', 'puntaje', 'u10', 'u30', 'h40', 'lat', 'lon']
 gj(Z, PZ, 'zonas_criticas.geojson')
 # tramos por avenida (unidos por avenida y clase para que pesen poco)
 cortes['id_via'] = cortes.via.map(dict(zip(A.via, A.id)))

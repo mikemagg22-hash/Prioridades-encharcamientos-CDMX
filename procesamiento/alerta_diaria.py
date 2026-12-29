@@ -15,6 +15,13 @@ SITIO = 'https://mikemagg22-hash.github.io/Prioridades-encharcamientos-CDMX/'
 NIVELES = ['Sin lluvia relevante', 'Moderada', 'Fuerte', 'Muy fuerte']
 def nivel(mm): return 3 if mm >= 40 else 2 if mm >= 20 else 1 if mm >= 5 else 0
 
+def tirante(z, P):
+    """Tirante (cm) estimado en la parte baja de una zona con P mm en 1 h, interpolando entre sus umbrales de 10 y 30 cm."""
+    u10, u30 = z.get('u10'), z.get('u30')
+    if u10 is None or P < u10: return 0
+    if u30 is None or u30 >= 200 or u30 <= u10: return 10
+    return round(min(10 + 20 * (P - u10) / (u30 - u10), 60))
+
 centros = json.load(open('data/centros.json', encoding='utf-8'))
 zonas = [f['properties'] for f in json.load(open('data/zonas_criticas.geojson', encoding='utf-8'))['features']]
 avenidas = json.load(open('data/avenidas.json', encoding='utf-8'))
@@ -34,7 +41,8 @@ for d in range(2):
         mm = x['daily']['precipitation_sum'][d] or 0
         horas = (x['hourly']['precipitation'] or [])[d * 24:(d + 1) * 24]
         hp = max(range(len(horas)), key=lambda i: horas[i] or 0) if horas and max(h or 0 for h in horas) > 0 else None
-        por_alc.append({'alcaldia': c['a'], 'mm': round(mm, 1), 'prob': x['daily']['precipitation_probability_max'][d],
+        pico = max((h or 0) for h in horas) if horas else 0
+        por_alc.append({'alcaldia': c['a'], 'mm': round(mm, 1), 'mm_hora_max': round(pico, 1), 'prob': x['daily']['precipitation_probability_max'][d],
                         'nivel': nivel(mm), 'hora_pico': f'{hp:02d}:00' if hp is not None else None})
     por_alc.sort(key=lambda a: -a['mm'])
     lluvia = {a['alcaldia']: a for a in por_alc}
@@ -46,14 +54,17 @@ for d in range(2):
         if not a or a['nivel'] == 0: continue
         if a['nivel'] == 1 and z['id'] > 35: continue
         vig.append({'id': z['id'], 'nombre': z['nombre'], 'alcaldia': z['alcaldia'], 'mm': a['mm'], 'nivel': a['nivel'],
-                    'puntaje': z['puntaje'], 'pob': z['pob'], 'hora_pico': a['hora_pico'], 'lat': z['lat'], 'lon': z['lon']})
-    vig.sort(key=lambda z: (-z['nivel'], -z['puntaje'] * z['mm']))
+                    'puntaje': z['puntaje'], 'pob': z['pob'], 'hora_pico': a['hora_pico'], 'lat': z['lat'], 'lon': z['lon'],
+                    'tirante_cm': tirante(z, a['mm_hora_max'])})
+    vig.sort(key=lambda z: (-z['tirante_cm'], -z['nivel'], -z['puntaje'] * z['mm']))
+    # modelo físico (06_modelo_fisico.py): zonas cuya lluvia umbral de 10 cm cabe en la hora más lluviosa pronosticada
+    encharca = [z for z in vig if z['tirante_cm'] >= 10]
     ids = {z['id'] for z in vig}
     avs = [{'via': a['via'], 'km_muy_alta': a['km_muy_alta'], 'zonas': [z for z in a['zonas'] if z in ids][:6]}
            for a in avenidas if any(z in ids for z in a['zonas']) and max(lluvia.get(x, {'nivel': 0})['nivel'] for x in a['alcaldias'].split(', ')) >= 2][:10]
     fecha = (ahora + dt.timedelta(days=d)).date().isoformat()
     dias.append({'fecha': fecha, 'nivel_max': max(a['nivel'] for a in por_alc), 'por_alcaldia': por_alc,
-                 'zonas': vig[:20], 'zonas_total': len(vig), 'personas': sum(z['pob'] for z in vig), 'avenidas': avs})
+                 'zonas': vig[:20], 'zonas_total': len(vig), 'zonas_10cm': len(encharca), 'personas': sum(z['pob'] for z in vig), 'avenidas': avs})
 
 def texto(d, cuando):
     if d['nivel_max'] == 0:
@@ -63,7 +74,9 @@ def texto(d, cuando):
     t += [f"• {a['alcaldia']}: {a['mm']} mm" + (f", pico {a['hora_pico']}" if a['hora_pico'] else '') for a in alc[:6]]
     if d['zonas']:
         t.append(f"Zonas críticas a vigilar: {d['zonas_total']} (≈{d['personas']:,} personas).")
-        t += [f"  Zona {z['id']} · {z['nombre']} ({z['alcaldia']})" for z in d['zonas'][:6]]
+        if d['zonas_10cm']:
+            t.append(f"Según el modelo físico, {d['zonas_10cm']} podrían juntar 10 cm o más con la hora más lluviosa.")
+        t += [f"  Zona {z['id']} · {z['nombre']} ({z['alcaldia']})" + (f" · ≈{z['tirante_cm']} cm" if z['tirante_cm'] else '') for z in d['zonas'][:6]]
     if d['avenidas']:
         t.append('Avenidas: ' + ', '.join(a['via'] for a in d['avenidas'][:4]) + '.')
     return '\n'.join(t)

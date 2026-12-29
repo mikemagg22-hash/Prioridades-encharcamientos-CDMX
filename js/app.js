@@ -42,6 +42,19 @@ const bases = {
 bases['Gris claro (Esri)'].addTo(map);
 L.control.scale({ imperial: false }).addTo(map);
 
+// modelo físico: lluvia en 1 h que deja 10 / 30 cm (200 = no llega con lluvias realistas)
+function txtU(mm) { return mm >= 200 ? 'más de 150 mm' : mm + ' mm'; }
+function filaUmbral(p) {
+  if (p.u10 == null) return '';
+  return '<tr><td>Lluvia que la encharca</td><td>10 cm con <b>' + txtU(p.u10) + '</b> en 1 h · 30 cm con ' + txtU(p.u30) +
+    '<span class="sub">modelo físico, drenaje limpio; con coladeras tapadas basta menos</span></td></tr>';
+}
+// tirante estimado de una zona para una lluvia P (mm en 1 h), interpolando entre sus umbrales de 10 y 30 cm
+function tiranteZona(p, P) {
+  if (p.u10 == null || P < p.u10) return 0;
+  if (p.u30 >= 200 || p.u30 <= p.u10) return 10;
+  return Math.min(10 + 20 * (P - p.u10) / (p.u30 - p.u10), 60);
+}
 function popupCelda(p) {
   const exp = [];
   if (p.est) exp.push(p.est + (p.est === 1 ? ' estación' : ' estaciones') + ': ' + esc(p.est_nom));
@@ -52,6 +65,7 @@ function popupCelda(p) {
     '<tr><td>Alcaldía</td><td>' + esc(p.a) + '</td></tr>' +
     '<tr><td>AGEB</td><td>' + esc(p.CVEGEO || '—') + '</td></tr>' +
     (p.pr != null ? '<tr><td>Probabilidad</td><td><b>' + fmt1(p.pr) + ' %</b> de al menos un reporte en una temporada de lluvias</td></tr>' : '') +
+    filaUmbral(p) +
     '<tr><td>Reportes 2016–18</td><td>' + p.n + '</td></tr>' +
     (p.hc ? '<tr><td>Hundimiento</td><td>≈ ' + fmt1(p.hc) + ' cm/año (Atlas de Riesgos)</td></tr>' : '') +
     (p.sub ? '<tr><td>Ojo</td><td>Posiblemente subreportada: muy susceptible por su terreno (' + p.pf + '/100)</td></tr>' : '') +
@@ -190,6 +204,14 @@ function pintarGraficas() {
     '<p class="pie"><b>' + fmt(V[0].pob + V[1].pob) + ' personas</b> viven en zonas de alta susceptibilidad <b>y</b> vulnerabilidad social alta o muy alta.</p>';
 }
 
+function pintarUmbrales() {
+  const box = $('gUmbral'); if (!box || !ZON.length) return;
+  const R = [[0, 30, '< 30', '#a50026'], [30, 40, '30–40', '#f46d43'], [40, 50, '40–50', '#fdae61'], [50, 70, '50–70', '#fee08b'], [70, 1e9, '70 o más', '#d9ef8b']];
+  const zs = ZON.map(f => f.properties).filter(p => !ALC || p.alcaldias.split(', ').includes(ALC));
+  box.innerHTML = barrasH(R.map(r => { const n = zs.filter(p => p.u10 >= r[0] && p.u10 < r[1]).length; return { et: r[2] + ' mm', partes: [[n, r[3]]], txt: n + ' zonas' }; }),
+    { titulo: 'Zonas críticas según la lluvia en 1 h que las encharca 10 cm' });
+}
+
 function pintarResumen() {
   const r = ALC ? RES.alcaldias[ALC] : RES.ciudad;
   $('tituloResumen').textContent = ALC ? ALC + ': dónde se concentra el riesgo' : 'Dónde se concentra el riesgo';
@@ -199,7 +221,7 @@ function pintarResumen() {
   $('iconos').innerHTML = [['casa', r.viv_alta, 'viviendas'], ['escuela', r.esc_alta, 'escuelas'], ['hospital', r.hos_alta, 'hospitales'], ['mercado', r.mer_alta, 'mercados'],
     ['metro', r.est_alta, 'estaciones'], ['puente', r.des_alta, 'pasos a desnivel'], ['silla', r.dis_alta, 'personas con discapacidad']]
     .map(c => '<div class="ico">' + svgI(c[0]) + '<b>' + fmt(c[1]) + '</b><span>' + c[2] + '</span></div>').join('');
-  pintarGraficas();
+  pintarGraficas(); pintarUmbrales();
 }
 $('gAlc').addEventListener('click', e => { const g = e.target.closest('.barra-click'); if (g) cambiarAmbito(g.dataset.v === ALC ? '' : g.dataset.v); });
 
@@ -279,6 +301,7 @@ function pintarLluvia() {
     $('tablaLluvia').innerHTML = lista.map(([a, mm, pr]) => { const nv = nivelDe(mm);
       return '<div class="fila" data-a="' + esc(a) + '"><span class="nom">' + esc(a) + '</span><span class="riel"><i style="width:' + (100 * mm / max) + '%;background:' + (nv ? NIVEL[nv][1] : '#c9d1d7') + '"></i></span><span class="val">' + fmt1(mm) + ' mm' + (pr != null ? '<span class="sub">' + pr + ' % prob.</span>' : '') + '</span></div>'; }).join('');
     pintarHoras(lista.map(x => x[0]), sim);
+    pintarZonasHoy(sim, mmSim);
   };
   if (sim) { seguir(); return; }
   if (!window.CENTROS) return;
@@ -307,6 +330,24 @@ function pintarHoras(alcs, sim) {
   box.innerHTML = h + '</tbody></table>';
 }
 
+function picoHora(a) { const v = LLUVIA && LLUVIA.alc[a] ? (LLUVIA.alc[a].h || []).slice(DIA * 24, DIA * 24 + 24) : []; return Math.max(0, ...v); }
+function pintarZonasHoy(sim, mmSim) {
+  const box = $('zonasHoy'); if (!box) return;
+  if (!sim && !LLUVIA) { box.innerHTML = '<p class="nota">Sin pronóstico disponible.</p>'; return; }
+  const filas = ZON.map(f => f.properties).filter(p => !ALC || p.alcaldias.split(', ').includes(ALC))
+    .map(p => { const P = sim ? mmSim : picoHora(p.alcaldia); return { p, P, h: tiranteZona(p, P) }; })
+    .filter(x => x.h > 0).sort((a, b) => b.h - a.h || a.p.u10 - b.p.u10);
+  const cab = sim ? 'Si cayeran <b>' + mmSim + ' mm en una hora</b>' : 'Con la hora más lluviosa pronosticada en cada alcaldía';
+  if (!filas.length) { box.innerHTML = '<p class="nota">' + cab + ', ninguna zona crítica llegaría a 10 cm según el modelo físico (con el drenaje funcionando bien).</p>'; return; }
+  box.innerHTML = '<p class="nota" style="margin-top:0">' + cab + ', <b>' + filas.length + (filas.length === 1 ? ' zona crítica llegaría' : ' zonas críticas llegarían') + '</b> a 10 cm o más en su parte más baja:</p>' +
+    '<table class="tabla-hoy"><thead><tr><th>Zona</th><th class="num">Agua (est.)</th><th class="num">Lluvia / umbral</th></tr></thead><tbody>' +
+    filas.slice(0, 15).map(x => '<tr data-z="' + x.p.id + '"><td><span class="zona-num">' + x.p.id + '</span> ' + esc(x.p.nombre) + '<span class="sub">' + esc(x.p.alcaldia) + '</span></td>' +
+      '<td class="num"><b style="color:' + (x.h >= 30 ? '#a50026' : x.h >= 20 ? '#d7301f' : '#e08214') + '">≈ ' + Math.round(x.h) + ' cm</b></td><td class="num">' + fmt1(x.P) + ' / ' + txtU(x.p.u10) + '</td></tr>').join('') + '</tbody></table>' +
+    (filas.length > 15 ? '<p class="pie">y ' + (filas.length - 15) + ' más.</p>' : '') +
+    '<p class="pie">Agua estimada en la parte más baja de la zona con la lluvia de la hora más fuerte. Umbral = lluvia en 1 h que deja 10 cm (modelo físico, drenaje limpio).</p>';
+}
+document.addEventListener('click', e => { const f = e.target.closest('#zonasHoy tr[data-z]'); if (f) { const z = ZON.find(q => q.properties.id === +f.dataset.z); if (z) irAZona(z.properties); } });
+
 // ---------- Zonas críticas ----------
 function estiloZona(f) { const fuera = ALC && !f.properties.alcaldias.split(', ').includes(ALC), n = PRIO[nivelZ(f.properties.id)]; const ver = VISTA !== 'lista' && VISTA !== 'lluvia'; return { color: n[1], weight: fuera ? 1 : 1.5, opacity: fuera ? 0.4 : 1, fill: true, fillColor: n[1], fillOpacity: !ver ? 0 : fuera ? 0.15 : 0.7 }; }
 function textoExpuesto(p) {
@@ -318,6 +359,7 @@ function popupZona(p) {
     'Prioridad <b>' + PRIO[nivelZ(p.id)][0].toLowerCase() + '</b> (' + p.puntaje + ' / 100) · ' + p.celdas + ' celdas (' + fmt1(p.km2) + ' km²), ' + p.muy_alta + ' Muy alta' +
     '<table>' + (p.prob != null ? '<tr><td>Probabilidad</td><td><b>' + fmt1(p.prob) + ' %</b> de al menos un reporte en la zona por temporada</td></tr>' : '') + '<tr><td>Alcaldía</td><td>' + esc(p.alcaldias) + '</td></tr>' +
     '<tr><td>Personas (est.)</td><td>' + fmt(p.pob) + ' · ' + fmt(p.viv) + ' viviendas</td></tr>' +
+    filaUmbral(p) + (p.h40 ? '<tr><td>Con 40 mm en 1 h</td><td>hasta ≈ ' + p.h40 + ' cm en su parte más baja</td></tr>' : '') +
     '<tr><td>Reportes 2016–18</td><td>' + p.rep + '</td></tr>' +
     '<tr><td>Índice</td><td>máx. ' + p.idx_max + ' · medio ' + p.idx_med + '</td></tr>' +
     '<tr><td>Expuesto</td><td>' + textoExpuesto(p) + '</td></tr>' +
@@ -411,7 +453,7 @@ $('btnCsvA').addEventListener('click', () => descargarCSV('avenidas_a_vigilar_' 
 
 // ---------- Campos de las descargas ----------
 function pintarCampos() {
-  const C = [['id_celda', 'Número de celda de 200 m'], ['indice', 'Índice de susceptibilidad 0–100 (para ordenar, no es probabilidad)'], ['clase', 'Muy baja · Baja · Media · Alta · Muy alta (percentiles 50, 75, 90 y 97 del área)'], ['prob_temp', 'Probabilidad (%) de al menos un reporte en una temporada de lluvias (calibrada)'], ['indice_fis', 'Índice sólo por terreno (población y calles fijadas en la mediana)'], ['subreport', '1 = posiblemente subreportada'], ['hund_cm', 'Hundimiento del terreno, cm/año (Atlas de Riesgos, suavizado)'],
+  const C = [['id_celda', 'Número de celda de 200 m'], ['indice', 'Índice de susceptibilidad 0–100 (para ordenar, no es probabilidad)'], ['clase', 'Muy baja · Baja · Media · Alta · Muy alta (percentiles 50, 75, 90 y 97 del área)'], ['prob_temp', 'Probabilidad (%) de al menos un reporte en una temporada de lluvias (calibrada)'], ['indice_fis', 'Índice sólo por terreno (población y calles fijadas en la mediana)'], ['subreport', '1 = posiblemente subreportada'], ['hund_cm', 'Hundimiento del terreno, cm/año (Atlas de Riesgos, suavizado)'], ['lluvia_10cm', 'Lluvia en 1 h (mm) que deja 10 cm de agua (modelo físico; 200 = no llega)'], ['lluvia_30cm', 'Lluvia en 1 h (mm) que deja 30 cm de agua'], ['tirante_40mm', 'Agua (cm) que dejaría una lluvia de 40 mm en 1 h'],
     ['alcaldia', 'Alcaldía'], ['colonia_ref', 'Colonia del reporte histórico más cercano (máx. 800 m)'], ['ageb', 'Clave del AGEB con más área en la celda'], ['reportes', 'Encharcamientos reportados 2016–2018'],
     ['confianza', 'Acuerdo entre los 1000 árboles del modelo: Alta · Media · Baja'], ['pob_est / viv_est', 'Población y viviendas estimadas (reparto por área del AGEB)'], ['pob_disc', 'Población con discapacidad estimada'],
     ['escuelas / hospital / mercados', 'Equipamiento estimado por reparto de área'], ['estaciones / est_nombre', 'Estaciones de transporte masivo dentro de la celda'], ['desniveles', 'Pasos a desnivel que cruzan la celda'],
@@ -437,5 +479,5 @@ function desdeHash() { const h = location.hash.slice(1); if (['zonas', 'avenidas
 window.addEventListener('hashchange', desdeHash);
 document.getElementById('gBurbujas').addEventListener('click', e => { const c = e.target.closest('circle[data-z]'); if (c) { const p = ZON.find(f => f.properties.id === +c.dataset.z); if (p) irAZona(p.properties); } });
 document.getElementById('gAv').addEventListener('click', e => { const g = e.target.closest('.barra-click'); if (g && LA[+g.dataset.v]) irAAvenida(LA[+g.dataset.v]); });
-let tRes; window.addEventListener('resize', () => { clearTimeout(tRes); tRes = setTimeout(() => { if (RES) { pintarGraficas(); pintarZonas(); pintarAvenidas(); } }, 250); });
+let tRes; window.addEventListener('resize', () => { clearTimeout(tRes); tRes = setTimeout(() => { if (RES) { pintarGraficas(); pintarUmbrales(); pintarZonas(); pintarAvenidas(); } }, 250); });
 }
