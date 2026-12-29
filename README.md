@@ -89,7 +89,7 @@ En el sitio: «Lluvia que la encharca» en las ventanas de celdas y zonas, la gr
 2. Prioridad de zona = suma del impacto de sus celdas, en escala 0–100.
 3. Corta las vialidades primarias de la Red Nacional de Caminos 2025 (INEGI) con las celdas Alta y Muy alta y suma km por vialidad.
 
-Para volver a calcular, desde la carpeta del proyecto: `python procesamiento/00_modelo_v2.py`, `06_modelo_fisico.py`, `01_prioridades.py`, `02_zonas_y_avenidas.py`, `03_datos_simulados.py`, `04_graficos.py`, `05_comparacion_atlas.py` y `07_validacion_sacmex.py`, en ese orden.
+Para volver a calcular, desde la carpeta del proyecto: `python procesamiento/00_modelo_v2.py`, `06_modelo_fisico.py`, `01_prioridades.py`, `02_zonas_y_avenidas.py`, `03_datos_simulados.py`, `04_graficos.py`, `05_comparacion_atlas.py`, `07_validacion_sacmex.py` y `08_coladeras_sin_tapa.py`, en ese orden.
 
 ## Validación con datos abiertos de SACMEX (dic 2026)
 
@@ -100,6 +100,12 @@ Para volver a calcular, desde la carpeta del proyecto: `python procesamiento/00_
 - **Capas de zonas de SACMEX** frente a los reportes 2022–2023 (Datos Abiertos CDMX): zonas potenciales de encharcamiento AUC 0.516; zonas inundadas detectadas en junio de 2025 y 2026, 0.481 y 0.486; encharcamientos Sentinel de junio de 2025, 0.500. El índice de esta herramienta, con los mismos reportes, 0.712. Las capas de satélite casi no coinciden con los reportes ciudadanos; falta saber cómo se hicieron antes de usarlas para validar.
 
 AUC: área bajo la curva ROC; 0.5 equivale al azar y 1 a un acierto perfecto.
+
+### Coladeras sin tapa
+
+`procesamiento/08_coladeras_sin_tapa.py` descarga del mismo servidor los incidentes «Coladera sin tapa» atendidos por SACMEX (2,407, de 2022 a 2024) y los reportes ciudadanos de coladeras (507), y los guarda en `data/coladeras_sin_tapa.geojson`. En el sitio aparecen como capa «Coladeras sin tapa (SACMEX)», en la ventana de cada zona y en la ficha de campo (conteo y puntos en el mapa). 485 caen dentro de las zonas críticas; las zonas con más son la 7 (34), la 6 (31) y la 11 (26).
+
+No entran al índice: las celdas con una coladera sin tapa reportada tuvieron reporte de encharcamiento 2022–2023 casi el doble de veces (17.1 % frente a 9.1 %), pero agregarlas casi no mejora la predicción (AUC 0.711 a 0.713 en validación por bloques), probablemente porque ambos reportes vienen de las mismas colonias. Su valor es de seguridad: con la calle inundada una coladera abierta no se ve.
 
 ## Advertencias
 
@@ -117,6 +123,6 @@ AUC: área bajo la curva ROC; 0.5 equivale al azar y 1 a un acierto perfecto.
 - Vialidades primarias: Red Nacional de Caminos 2025, INEGI (extracto de la CDMX en `fuentes/vias_rnc_cdmx.csv`).
 - Pronóstico: Open-Meteo (consulta en vivo desde el navegador).
 - Reportes de encharcamiento 2022–2023: Datos Abiertos CDMX (SACMEX), copia en `fuentes/reportes_sacmex_2022_2023.csv`.
-- Reportes 2024–2026, red secundaria de drenaje y zonas de encharcamiento: servidor de mapas público de SACMEX/SEGIAGUA (`https://charcos.sacmex.cdmx.gob.mx/geoserver/sacmex-open/wfs`).
+- Reportes 2024–2026, red secundaria de drenaje, zonas de encharcamiento y coladeras sin tapa: servidor de mapas público de SACMEX/SEGIAGUA (`https://charcos.sacmex.cdmx.gob.mx/geoserver/sacmex-open/wfs`).
 
 Elaboró: Miguel Ángel González García · Ingeniería Topográfica y Fotogramétrica, IPN ESIA Ticomán · 2026.

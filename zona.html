@@ -49,7 +49,7 @@ td.c { text-align: center; width: 54px; font-size: 13px; color: #8a96a0; }
   <header><div><h1 id="tit">Zona crítica</h1><p id="sub"></p><span class="sello" id="sello"></span></div><img src="assets/logo_magg.png" alt="MÁGG"></header>
   <div class="arriba">
     <div><svg class="mapa" id="svg" viewBox="0 0 600 430" role="img" aria-label="Mapa de la zona"></svg>
-      <div class="ley">Celdas de 200 m<i style="background:#253494"></i>Muy alta<i style="background:#2c7fb8"></i>Alta<i style="background:#9ecae1"></i>Media<i style="background:none;border:2px solid #c2410c"></i>zona<i style="background:#2d1e5e;height:3px"></i>vialidad primaria<i style="background:#e2571e;border-radius:50%"></i>estación</div></div>
+      <div class="ley">Celdas de 200 m<i style="background:#253494"></i>Muy alta<i style="background:#2c7fb8"></i>Alta<i style="background:#9ecae1"></i>Media<i style="background:none;border:2px solid #c2410c"></i>zona<i style="background:#2d1e5e;height:3px"></i>vialidad primaria<i style="background:#e2571e;border-radius:50%"></i>estación<i style="background:#111;border-radius:50%"></i>coladera sin tapa</div></div>
     <div class="datos" id="datos"></div>
   </div>
   <div class="listas">
@@ -59,7 +59,7 @@ td.c { text-align: center; width: 54px; font-size: 13px; color: #8a96a0; }
   <h2>Revisión de coladeras <span style="font-weight:400;color:#56636f">(marca con ✓)</span></h2>
   <table><thead><tr><th>Calle y esquina</th><th>Limpia</th><th>Azolvada</th><th>Sin tapa</th><th>Acción u observaciones</th></tr></thead><tbody id="filas"></tbody></table>
   <div class="firmas"><div>Cuadrilla</div><div>Fecha</div><div>Firma del responsable</div></div>
-  <p class="nota" id="nota">Herramienta de apoyo, no oficial. © 2026 Miguel Ángel González García (CC BY 4.0). Probabilidad: de al menos un reporte de encharcamiento en la zona en una temporada de lluvias (modelo calibrado). Personas y escuelas: estimación con indicadores por AGEB del Atlas de Riesgos. Vialidades: Red Nacional de Caminos 2025 (INEGI). Estaciones: GTFS CDMX.</p>
+  <p class="nota" id="nota">Herramienta de apoyo, no oficial. © 2026 Miguel Ángel González García (CC BY 4.0). Probabilidad: de al menos un reporte de encharcamiento en la zona en una temporada de lluvias (modelo calibrado). Personas y escuelas: estimación con indicadores por AGEB del Atlas de Riesgos. Vialidades: Red Nacional de Caminos 2025 (INEGI). Estaciones: GTFS CDMX. Coladeras sin tapa: incidentes atendidos y reportes ciudadanos 2022–2024, servidor de mapas abierto de SACMEX.</p>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
@@ -74,7 +74,8 @@ const J = u => fetch(u).then(r => r.json());
 const ID = +(new URLSearchParams(location.search).get('z') || 1);
 function dentro(lon, lat, g) { const P = g.type === 'Polygon' ? [g.coordinates] : g.coordinates;
   return P.some(p => { let c = false; const r = p[0]; for (let i = 0, j = r.length - 1; i < r.length; j = i++) { const [xi, yi] = r[i], [xj, yj] = r[j]; if ((yi > lat) !== (yj > lat) && lon < (xj - xi) * (lat - yi) / (yj - yi) + xi) c = !c; } return c; }); }
-Promise.all([J('data/zonas_criticas.geojson'), J('data/celdas_prioridad.geojson'), J('data/avenidas.json'), J('data/avenidas_criticas.geojson'), J('data/demo/estaciones_en_zonas.json')]).then(([zon, cel, av, avg, est]) => {
+Promise.all([J('data/zonas_criticas.geojson'), J('data/celdas_prioridad.geojson'), J('data/avenidas.json'), J('data/avenidas_criticas.geojson'), J('data/demo/estaciones_en_zonas.json'),
+  J('data/coladeras_sin_tapa.geojson').catch(() => ({ features: [] }))]).then(([zon, cel, av, avg, est, cst]) => {
   const zs = zon.features.sort((a, b) => a.properties.id - b.properties.id);
   $('sel').innerHTML = zs.map(f => '<option value="' + f.properties.id + '">Zona ' + f.properties.id + ' · ' + esc(f.properties.nombre) + '</option>').join('');
   $('sel').value = ID; $('sel').onchange = e => location.search = '?z=' + e.target.value;
@@ -87,7 +88,7 @@ Promise.all([J('data/zonas_criticas.geojson'), J('data/celdas_prioridad.geojson'
   const avs = av.filter(a => a.zonas.includes(p.id)), ests = est.filter(e => e.zona === p.id);
   $('datos').innerHTML = [['f', fmt1(p.prob) + ' %', 'probabilidad de reporte por temporada'], ['f', fmt(p.pob), 'personas (est.) · ' + fmt1(p.km2) + ' km²'],
     ['f', p.u10 >= 200 ? '> 150 mm' : p.u10 + ' mm', 'en 1 h bastan para 10 cm en su parte baja'], ['f', (p.h40 || 0) + ' cm', 'de agua con 40 mm en 1 h (máx.)'],
-    ['', p.rep, 'reportes 2016–2018'], ['', fmt(p.esc), 'escuelas (est.)'], ['', p.est, 'estaciones de transporte'], ['', p.des, 'pasos a desnivel']]
+    ['', p.rep, 'reportes 2016–2018'], ['', fmt(p.esc), 'escuelas (est.)'], ['', p.est, 'estaciones de transporte'], ['', p.des, 'pasos a desnivel'], ['', p.cst != null ? p.cst : '—', 'coladeras sin tapa reportadas 2022–24 (revisar)']]
     .map(d => '<div class="dato ' + d[0] + '"><b>' + d[1] + '</b><span>' + d[2] + '</span></div>').join('') +
     '<div class="qr"><div id="qr"></div><div><b>Reportar desde campo</b>Escanea con el celular para registrar la revisión o un encharcamiento en esta zona.<br><span style="color:#56636f;font-size:9px;word-break:break-all">' + esc(BASE + 'campo.html?zona=' + p.id) + '</span></div></div>';
   new QRCode($('qr'), { text: BASE + 'campo.html?zona=' + p.id, width: 86, height: 86, correctLevel: QRCode.CorrectLevel.M });
@@ -111,6 +112,7 @@ Promise.all([J('data/zonas_criticas.geojson'), J('data/celdas_prioridad.geojson'
   const ids = new Set(avs.map(a => a.id));
   avg.features.filter(f => ids.has(f.properties.id_via)).forEach(f => g += '<path d="' + ln(f.geometry) + '" fill="none" stroke="#2d1e5e" stroke-width="3" stroke-linecap="round" opacity=".85"/>');
   g += '<path d="' + pth(Z.geometry) + '" fill="none" stroke="#c2410c" stroke-width="3"/>';
+  cst.features.filter(f => enVista(f.geometry.coordinates)).forEach(f => { const [x, y] = pr(f.geometry.coordinates); g += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="3.2" fill="#111" stroke="#fff" stroke-width="1"/>'; });
   ests.forEach((e, i) => { const [x, y] = pr([e.lon, e.lat]); g += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="5" fill="#e2571e" stroke="#fff" stroke-width="1.5"/><text x="' + (x + 7).toFixed(1) + '" y="' + (y + 4).toFixed(1) + '" font-size="10" font-weight="600" fill="#14202b" stroke="#fff" stroke-width="3" paint-order="stroke">' + esc(e.nombre) + '</text>'; });
   // escala (metros redondos) y norte
   const mPorPx = (x1 - x0) * 111320 * k / ((x1 - x0) * k * sc), opciones = [100, 200, 250, 500, 1000], m = opciones.find(v => v / mPorPx > 70) || 1000, L = m / mPorPx;

@@ -97,6 +97,7 @@ function pintarLeyenda() {
   if (map.hasLayer(CAPA.sub)) h += '<br><i style="background:#c77dff;border:1px dashed #7b2cbf"></i>Posiblemente subreportada';
   if (map.hasLayer(CAPA.av)) h += '<br><i style="background:#2d1e5e;height:4px"></i>Avenida en Muy alta<br><i style="background:#7b6fb0;height:4px"></i>Avenida en Alta';
   if (VISTA === 'lluvia') h += '<br><b style="margin-top:6px">Vigilancia</b>' + NIVEL.slice(1).map(n => '<i style="background:' + n[1] + '"></i>' + n[0]).join('<br>');
+  if (map.hasLayer(CAPA.cst)) h += '<br><i style="background:#111;border:1px solid #fff;border-radius:50%"></i>Coladera sin tapa (2022–24)';
   if (map.hasLayer(CAPA.est)) h += '<br><b style="margin-top:6px">Estaciones</b>' + Object.keys(SIS_COL).map(k => '<i style="background:' + SIS_COL[k] + ';border-radius:50%"></i>' + k).join('<br>');
   d.innerHTML = h;
 }
@@ -104,14 +105,17 @@ function pintarLeyenda() {
 // ---------- Datos ----------
 Promise.all([getJSON('data/celdas_prioridad.geojson'), getJSON('data/resumen.json'), getJSON('data/alcaldias.geojson'),
   getJSON('data/estaciones.geojson'), getJSON('data/desniveles.geojson'), getJSON('data/centros.json'),
-  getJSON('data/zonas_criticas.geojson'), getJSON('data/avenidas.json'), getJSON('data/avenidas_criticas.geojson'), getJSON('data/subreportadas.geojson'), getJSON('data/graficos.json')])
-.then(([cel, res, alc, est, des, centros, zon, av, avg, sub, graf]) => {
+  getJSON('data/zonas_criticas.geojson'), getJSON('data/avenidas.json'), getJSON('data/avenidas_criticas.geojson'), getJSON('data/subreportadas.geojson'), getJSON('data/graficos.json'),
+  getJSON('data/coladeras_sin_tapa.geojson').catch(() => ({ type: 'FeatureCollection', features: [] }))])
+.then(([cel, res, alc, est, des, centros, zon, av, avg, sub, graf, cst]) => {
   GRAF = graf;
   CEL = cel.features; RES = res; ZON = zon.features; AV = av;
   CAPA.cel = L.geoJSON(cel, { style: estiloCelda, onEachFeature: (f, l) => l.bindPopup(() => popupCelda(f.properties), { maxWidth: 320 }) }).addTo(map);
   CAPA.alc = L.geoJSON(alc, { style: f => ({ color: '#14202b', weight: ALC === f.properties.nombre ? 3 : 1, opacity: ALC && ALC !== f.properties.nombre ? 0.35 : 0.8, fill: false, dashArray: ALC === f.properties.nombre ? null : '4 3' }), interactive: false }).addTo(map);
   CAPA.sub = L.geoJSON(sub, { style: { color: '#7b2cbf', weight: 1.2, fillColor: '#c77dff', fillOpacity: 0.55, dashArray: '3 2' }, onEachFeature: (f, l) => l.bindPopup(() => popupCelda(f.properties), { maxWidth: 320 }) });
   CAPA.des = L.geoJSON(des, { style: { color: '#c2410c', weight: 4, opacity: 0.9 } });
+  CAPA.cst = L.geoJSON(cst, { pointToLayer: (f, ll) => L.circleMarker(ll, { radius: 3.5, color: '#fff', weight: 1, fillColor: '#111', fillOpacity: 0.95 }),
+    onEachFeature: (f, l) => l.bindPopup(() => '<div class="ficha-pop"><h3>Coladera sin tapa</h3>' + esc(f.properties.col) + (f.properties.alc ? ', ' + esc(f.properties.alc) : '') + '<br>' + (f.properties.f ? 'Reportada el ' + esc(f.properties.f) + ' · ' : '') + esc(f.properties.o) + '<br><span class="sub">Con la calle inundada no se ve: revisar antes de la temporada de lluvias. Fuente: SACMEX.</span></div>', { maxWidth: 280 }) });
   CAPA.est = L.geoJSON(est, { pointToLayer: (f, ll) => L.circleMarker(ll, { radius: 4, color: '#fff', weight: 1, fillColor: SIS_COL[f.properties.sistema] || '#333', fillOpacity: 1 }),
     onEachFeature: (f, l) => l.bindPopup('<b>' + esc(f.properties.stop_name) + '</b><br>' + esc(f.properties.sistema) + ' · línea ' + esc(f.properties.linea) + '<br>' + (f.properties.clase ? 'Celda de susceptibilidad ' + ['', 'Muy baja', 'Baja', 'Media', 'Alta', 'Muy alta'][f.properties.clase] + ' (' + f.properties.indice + ')' : 'Fuera de la zona urbana analizada')) });
   CAPA.zon = L.geoJSON(zon, { style: estiloZona, onEachFeature: (f, l) => l.bindPopup(() => popupZona(f.properties), { maxWidth: 330 }) }).addTo(map);
@@ -122,7 +126,7 @@ Promise.all([getJSON('data/celdas_prioridad.geojson'), getJSON('data/resumen.jso
   CAPA.zonBounds = {}; CAPA.zon.eachLayer(l => CAPA.zonBounds[l.feature.properties.id] = l.getBounds());
   CAPA.avCapas = {}; CAPA.av.eachLayer(l => (CAPA.avCapas[l.feature.properties.id_via] = CAPA.avCapas[l.feature.properties.id_via] || []).push(l));
   CAPA.vig = L.geoJSON(null, { style: f => ({ stroke: true, color: f.properties._col, weight: 1, fillColor: f.properties._col, fillOpacity: 0.75 }), onEachFeature: (f, l) => l.bindPopup(() => popupCelda(f.properties), { maxWidth: 320 }) });
-  L.control.layers(bases, { 'Celdas de susceptibilidad': CAPA.cel, 'Zonas críticas': CAPA.zon, 'Número de zona': CAPA.zonEtq, 'Avenidas a vigilar': CAPA.av, 'Posiblemente subreportadas': CAPA.sub, 'Límites de alcaldía': CAPA.alc, 'Estaciones de transporte': CAPA.est, 'Pasos a desnivel': CAPA.des }, { collapsed: true }).addTo(map);
+  L.control.layers(bases, { 'Celdas de susceptibilidad': CAPA.cel, 'Zonas críticas': CAPA.zon, 'Número de zona': CAPA.zonEtq, 'Avenidas a vigilar': CAPA.av, 'Posiblemente subreportadas': CAPA.sub, 'Límites de alcaldía': CAPA.alc, 'Estaciones de transporte': CAPA.est, 'Pasos a desnivel': CAPA.des, 'Coladeras sin tapa (SACMEX)': CAPA.cst }, { collapsed: true }).addTo(map);
   map.on('overlayadd overlayremove', pintarLeyenda);
   leyenda();
   CAPA.alcBounds = {}; CAPA.alc.eachLayer(l => CAPA.alcBounds[l.feature.properties.nombre] = l.getBounds());
@@ -361,6 +365,7 @@ function popupZona(p) {
     '<tr><td>Personas (est.)</td><td>' + fmt(p.pob) + ' · ' + fmt(p.viv) + ' viviendas</td></tr>' +
     filaUmbral(p) + (p.h40 ? '<tr><td>Con 40 mm en 1 h</td><td>hasta ≈ ' + p.h40 + ' cm en su parte más baja</td></tr>' : '') +
     '<tr><td>Reportes 2016–18</td><td>' + p.rep + '</td></tr>' +
+    (p.cst != null ? '<tr><td>Coladeras sin tapa</td><td><b>' + p.cst + '</b> reportadas 2022–24 (SACMEX); con la calle inundada no se ven</td></tr>' : '') +
     '<tr><td>Índice</td><td>máx. ' + p.idx_max + ' · medio ' + p.idx_med + '</td></tr>' +
     '<tr><td>Expuesto</td><td>' + textoExpuesto(p) + '</td></tr>' +
     (p.est_nom ? '<tr><td>Estaciones</td><td>' + esc(p.est_nom) + '</td></tr>' : '') +
@@ -445,8 +450,8 @@ function descargarCSV(nombre, cab, filas) {
 }
 const sufijo = () => (ALC || 'CDMX').replace(/[^\wáéíóúñÁÉÍÓÚÑ]+/g, '_');
 $('btnCsvZ').addEventListener('click', () => descargarCSV('zonas_criticas_' + sufijo() + '.csv',
-  ['zona', 'nombre', 'alcaldias', 'prioridad', 'celdas', 'km2', 'muy_alta', 'personas_est', 'viviendas_est', 'escuelas_est', 'hospitales_est', 'estaciones', 'desniveles', 'reportes', 'indice_max', 'lat', 'lon'],
-  LZ.map(p => [p.id, p.nombre, p.alcaldias, p.puntaje, p.celdas, p.km2, p.muy_alta, p.pob, p.viv, p.esc, p.hos, p.est_nom || p.est, p.des, p.rep, p.idx_max, p.lat, p.lon])));
+  ['zona', 'nombre', 'alcaldias', 'prioridad', 'celdas', 'km2', 'muy_alta', 'personas_est', 'viviendas_est', 'escuelas_est', 'hospitales_est', 'estaciones', 'desniveles', 'reportes', 'coladeras_sin_tapa', 'indice_max', 'lat', 'lon'],
+  LZ.map(p => [p.id, p.nombre, p.alcaldias, p.puntaje, p.celdas, p.km2, p.muy_alta, p.pob, p.viv, p.esc, p.hos, p.est_nom || p.est, p.des, p.rep, p.cst, p.idx_max, p.lat, p.lon])));
 $('btnCsvA').addEventListener('click', () => descargarCSV('avenidas_a_vigilar_' + sufijo() + '.csv',
   ['vialidad', 'km_muy_alta', 'km_alta_o_mas', 'km_deprimido', 'desniveles', 'zonas', 'alcaldias'],
   LA.map(a => [a.via, a.km_muy_alta, a.km, a.km_deprimido, a.desniveles, a.zonas.join(' '), a.alcaldias])));
