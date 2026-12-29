@@ -15,7 +15,7 @@ const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&a
 const $ = id => document.getElementById(id);
 const getJSON = u => fetch(u).then(r => { if (!r.ok) throw new Error(u); return r.json(); });
 
-let CEL = [], ZON = [], AV = [], RES = null, ALC = '', CAPA = {}, LLUVIA = null, DIA = 0, VISTA = 'resumen';
+let GRAF = null, CEL = [], ZON = [], AV = [], RES = null, ALC = '', CAPA = {}, LLUVIA = null, DIA = 0, VISTA = 'resumen';
 
 // ---------- Aviso del día (lo genera GitHub Actions: procesamiento/alerta_diaria.py) ----------
 const NIV_AV = ['Sin lluvia relevante', 'Moderada', 'Fuerte', 'Muy fuerte'], COL_AV2 = ['#e5e9ec', '#f6c343', '#f08a24', '#d7301f'];
@@ -90,8 +90,9 @@ function pintarLeyenda() {
 // ---------- Datos ----------
 Promise.all([getJSON('data/celdas_prioridad.geojson'), getJSON('data/resumen.json'), getJSON('data/alcaldias.geojson'),
   getJSON('data/estaciones.geojson'), getJSON('data/desniveles.geojson'), getJSON('data/centros.json'),
-  getJSON('data/zonas_criticas.geojson'), getJSON('data/avenidas.json'), getJSON('data/avenidas_criticas.geojson'), getJSON('data/subreportadas.geojson')])
-.then(([cel, res, alc, est, des, centros, zon, av, avg, sub]) => {
+  getJSON('data/zonas_criticas.geojson'), getJSON('data/avenidas.json'), getJSON('data/avenidas_criticas.geojson'), getJSON('data/subreportadas.geojson'), getJSON('data/graficos.json')])
+.then(([cel, res, alc, est, des, centros, zon, av, avg, sub, graf]) => {
+  GRAF = graf;
   CEL = cel.features; RES = res; ZON = zon.features; AV = av;
   CAPA.cel = L.geoJSON(cel, { style: estiloCelda, onEachFeature: (f, l) => l.bindPopup(() => popupCelda(f.properties), { maxWidth: 320 }) }).addTo(map);
   CAPA.alc = L.geoJSON(alc, { style: f => ({ color: '#14202b', weight: ALC === f.properties.nombre ? 3 : 1, opacity: ALC && ALC !== f.properties.nombre ? 0.35 : 0.8, fill: false, dashArray: ALC === f.properties.nombre ? null : '4 3' }), interactive: false }).addTo(map);
@@ -118,7 +119,7 @@ Promise.all([getJSON('data/celdas_prioridad.geojson'), getJSON('data/resumen.jso
   pintarCampos();
   desdeHash();
   pintarTodo();
-}).catch(e => { $('cifras').innerHTML = '<div class="aviso">No se pudieron cargar los datos: ' + esc(e.message) + '</div>'; });
+}).catch(e => { $('kpis').innerHTML = '<div class="aviso">No se pudieron cargar los datos: ' + esc(e.message) + '</div>'; });
 
 function enAmbito(p) { return !ALC || p.a === ALC; }
 
@@ -133,31 +134,74 @@ function pintarTodo() {
 }
 
 // ---------- Resumen ----------
+// ---------- Íconos y gráficas (SVG sin bibliotecas) ----------
+const IC = {
+  area: '<path d="M4 6l5-2 6 2 5-2v14l-5 2-6-2-5 2z M9 4v14 M15 6v14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
+  gente: '<circle cx="9" cy="8" r="3" fill="currentColor"/><circle cx="16.5" cy="9" r="2.4" fill="currentColor"/><path d="M3 19c0-3.5 2.7-6 6-6s6 2.5 6 6zM14 19c.2-2.4 1.2-4.3 3-5 2.5.3 4 2.3 4 5z" fill="currentColor"/>',
+  zona: '<path d="M12 2c-3.9 0-7 3-7 6.9C5 14 12 22 12 22s7-8 7-13.1C19 5 15.9 2 12 2z" fill="currentColor"/><circle cx="12" cy="9" r="2.6" fill="#fff"/>',
+  ojo: '<path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="3" fill="currentColor"/>',
+  casa: '<path d="M3 11l9-7 9 7v9H5v-9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M10 20v-5h4v5" fill="none" stroke="currentColor" stroke-width="1.8"/>',
+  escuela: '<path d="M2 9l10-5 10 5-10 5z" fill="currentColor"/><path d="M6 11.5V16c3 2.5 9 2.5 12 0v-4.5" fill="none" stroke="currentColor" stroke-width="1.8"/>',
+  hospital: '<rect x="3" y="3" width="18" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v10M7 12h10" stroke="currentColor" stroke-width="2.4"/>',
+  mercado: '<path d="M3 9l2-5h14l2 5M4 9v11h16V9M3 9h18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 20v-6h6v6" fill="none" stroke="currentColor" stroke-width="1.8"/>',
+  metro: '<rect x="5" y="3" width="14" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5 11h14M8 21l2-4M16 21l-2-4" stroke="currentColor" stroke-width="1.8"/><circle cx="9" cy="14" r="1" fill="currentColor"/><circle cx="15" cy="14" r="1" fill="currentColor"/>',
+  puente: '<path d="M2 9h20M2 9c4 0 6 4 10 4s6-4 10-4M5 9v10M19 9v10M2 19h20" fill="none" stroke="currentColor" stroke-width="1.8"/>',
+  silla: '<circle cx="11" cy="4.5" r="2" fill="currentColor"/><path d="M10 8v6h6l3 5M10 11h5M14.5 14a5 5 0 1 1-8-4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>'
+};
+const svgI = (k, extra) => '<svg viewBox="0 0 24 24" aria-hidden="true"' + (extra || '') + '>' + IC[k] + '</svg>';
+
+const ANCHO = () => Math.max(320, Math.min(600, (document.getElementById('panel').clientWidth || 600) - 34));
+function barrasH(filas, opt) {   // filas: [{et, partes:[[valor,color]], txt, dato}]
+  const W = ANCHO(), alto = opt.alto || 24, et = Math.min(opt.et || 150, W * 0.38), H = filas.length * alto + 8;
+  const max = Math.max(...filas.map(f => f.partes.reduce((a, p) => a + p[0], 0))) || 1, ancho = W - et - 70;
+  return '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(opt.titulo || '') + '">' + filas.map((f, i) => {
+    let x = et, y = i * alto + 4, out = '<g class="' + (f.dato ? 'barra-click' : '') + '"' + (f.dato ? ' data-v="' + esc(f.dato) + '"' : '') + '><text x="' + (et - 8) + '" y="' + (y + alto * 0.62) + '" font-size="12.5" text-anchor="end" fill="#14202b"' + (f.neg ? ' font-weight="700"' : '') + '>' + esc(f.et) + '</text>';
+    f.partes.forEach(p => { const w = ancho * p[0] / max; if (w > 0) out += '<rect x="' + x.toFixed(1) + '" y="' + (y + 3) + '" width="' + w.toFixed(1) + '" height="' + (alto - 8) + '" rx="2" fill="' + p[1] + '"/>'; x += w; });
+    return out + '<text x="' + (x + 6).toFixed(1) + '" y="' + (y + alto * 0.62) + '" font-size="12" fill="#56636f">' + esc(f.txt) + '</text></g>';
+  }).join('') + '</svg>';
+}
+
+function pintarGraficas() {
+  if (!GRAF) return;
+  // 1. Validación (honesta): % de reportes en el 25 % del área
+  const v2 = (RES.modelo_v2 || {}).recall || 56.1;
+  $('gValida').innerHTML = barrasH([
+    { et: 'Al azar', partes: [[25, '#c9d1d7']], txt: '25 %' },
+    { et: 'Con este mapa', partes: [[v2, '#a50026']], txt: fmt1(v2) + ' %', neg: true }], { titulo: 'Reportes encontrados al revisar el 25 % del área', alto: 34, et: 120 }) +
+    '<p class="pie" style="margin-top:2px">% de los reportes encontrados al revisar una cuarta parte del área</p>';
+  // 2. Temporada
+  const m = GRAF.mensual, MES = ['E', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'], tot = m.reduce((a, b) => a + b, 0), lluv = m[5] + m[6] + m[7] + m[8];
+  const W = ANCHO(), H = 170, mx = Math.max(...m), bw = W / 12;
+  $('gMeses').innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Reportes por mes">' + m.map((v, i) => { const h = (H - 62) * v / mx, t = i >= 5 && i <= 8;
+    return '<rect x="' + (i * bw + 6) + '" y="' + (H - 22 - h) + '" width="' + (bw - 12) + '" height="' + h + '" rx="3" fill="' + (t ? '#2c7fb8' : '#c6dbef') + '"/>' +
+      '<text x="' + (i * bw + bw / 2) + '" y="' + (H - 6) + '" font-size="12" text-anchor="middle" fill="#56636f">' + MES[i] + '</text>' +
+      (v ? '<text x="' + (i * bw + bw / 2) + '" y="' + (H - 27 - h) + '" font-size="11" text-anchor="middle" fill="#56636f">' + v + '</text>' : ''); }).join('') +
+    '<text x="8" y="16" font-size="15" font-weight="700" fill="#2c7fb8">' + Math.round(100 * lluv / tot) + ' % de junio a septiembre</text></svg>';
+  // 3. Alcaldías (clic para elegir)
+  $('gAlc').innerHTML = barrasH(GRAF.por_alcaldia.map(a => ({ et: a.alcaldia, dato: a.alcaldia, neg: a.alcaldia === ALC,
+    partes: [[a.muy_alta, '#253494'], [a.alta, '#2c7fb8']], txt: fmt1(a.muy_alta + a.alta) + ' km²' })), { titulo: 'km² por alcaldía' }) +
+    '<p class="pie"><i style="display:inline-block;width:10px;height:10px;background:#253494"></i> Muy alta &nbsp; <i style="display:inline-block;width:10px;height:10px;background:#2c7fb8"></i> Alta · toca una alcaldía para verla</p>';
+  // 4. Vulnerabilidad social (barra apilada 100 %)
+  const V = GRAF.vulnerabilidad, VC = ['#7f0000', '#d7301f', '#fc8d59', '#fdcc8a', '#fef0d9'], tv = V.reduce((a, b) => a + b.pob, 0);
+  const WV = ANCHO(); let x = 0; const seg = V.map((v, i) => { const w = WV * v.pob / tv, r = '<rect x="' + x.toFixed(1) + '" y="10" width="' + w.toFixed(1) + '" height="34" fill="' + VC[i] + '"/>' +
+      (w > 50 ? '<text x="' + (x + w / 2).toFixed(1) + '" y="32" font-size="12" font-weight="700" text-anchor="middle" fill="' + (i < 2 ? '#fff' : '#14202b') + '">' + Math.round(100 * v.pob / tv) + '%</text>' : ''); x += w; return r; }).join('');
+  $('gVul').innerHTML = '<svg viewBox="0 0 ' + WV + ' 50" role="img" aria-label="Vulnerabilidad social de la población expuesta">' + seg + '</svg>' +
+    '<p class="pie">' + V.map((v, i) => '<i style="display:inline-block;width:10px;height:10px;background:' + VC[i] + '"></i> ' + v.nivel + ' (' + fmt(v.pob) + ')').join(' &nbsp; ') + '</p>' +
+    '<p class="pie"><b>' + fmt(V[0].pob + V[1].pob) + ' personas</b> viven en zonas de alta susceptibilidad <b>y</b> vulnerabilidad social alta o muy alta.</p>';
+}
+
 function pintarResumen() {
   const r = ALC ? RES.alcaldias[ALC] : RES.ciudad;
   $('tituloResumen').textContent = ALC ? ALC + ': dónde se concentra el riesgo' : 'Dónde se concentra el riesgo';
-  const pctRep = r.rep_total ? Math.round(100 * r.rep_alta / r.rep_total) : 0;
-  const c = [
-    ['fuerte', fmt1(r.km2_alta) + ' km²', fmt(r.celdas_alta) + ' celdas Alta o Muy alta (' + fmt(r.celdas_muy_alta) + ' Muy alta)'],
-    ['fuerte', fmt(r.pob_alta), 'personas viven en ellas (est.)'],
-    ['', pctRep + ' %', 'de los reportes de 2016–2018 cayeron en ellas (' + fmt(r.rep_alta) + ' de ' + fmt(r.rep_total) + ')'],
-    ['', fmt(r.viv_alta), 'viviendas (est.)'],
-    ['', fmt(r.esc_alta), 'escuelas (est.)'],
-    ['', fmt(r.hos_alta), 'hospitales (est.)'],
-    ['', fmt(r.mer_alta), 'mercados públicos (est.)'],
-    ['', fmt(r.est_alta), 'estaciones de Metro, Metrobús y otros'],
-    ['', fmt(r.des_alta), 'pasos a desnivel'],
-    ['', fmt(r.dis_alta), 'personas con discapacidad (est.)'],
-    ['', fmt(ALC ? r.zonas : RES.ciudad.zonas), 'zonas críticas'],
-    ['', fmt(ALC ? r.avenidas : RES.ciudad.avenidas), 'avenidas y ejes con tramos expuestos'],
-    ['', fmt(r.sub), 'celdas posiblemente subreportadas (' + fmt(r.pob_sub) + ' personas)']
-  ];
-  $('cifras').innerHTML = c.map(x => '<div class="cifra ' + x[0] + '"><b>' + x[1] + '</b><span>' + esc(x[2]) + '</span></div>').join('');
-  const arr = Object.entries(RES.alcaldias).sort((a, b) => b[1].km2_alta - a[1].km2_alta);
-  const max = arr[0][1].km2_alta || 1;
-  $('barrasAlc').innerHTML = arr.map(([a, v]) => '<div class="fila" data-a="' + esc(a) + '"' + (a === ALC ? ' style="font-weight:600"' : '') + '><span class="nom">' + esc(a) + '</span><span class="riel"><i style="width:' + (100 * v.km2_alta / max) + '%"></i></span><span class="val">' + fmt1(v.km2_alta) + ' km²</span></div>').join('');
+  $('kpis').innerHTML = [['k1', 'area', fmt1(r.km2_alta) + ' km²', 'de susceptibilidad Alta o Muy alta'], ['k2', 'gente', fmt(r.pob_alta), 'personas viven ahí (est.)'],
+    ['k3', 'zona', fmt(ALC ? r.zonas : RES.ciudad.zonas), 'zonas críticas para atender'], ['k4', 'ojo', fmt(r.sub), 'celdas posiblemente subreportadas']]
+    .map(k => '<div class="kpi ' + k[0] + '">' + svgI(k[1]) + '<div><b>' + k[2] + '</b><span>' + k[3] + '</span></div></div>').join('');
+  $('iconos').innerHTML = [['casa', r.viv_alta, 'viviendas'], ['escuela', r.esc_alta, 'escuelas'], ['hospital', r.hos_alta, 'hospitales'], ['mercado', r.mer_alta, 'mercados'],
+    ['metro', r.est_alta, 'estaciones'], ['puente', r.des_alta, 'pasos a desnivel'], ['silla', r.dis_alta, 'personas con discapacidad']]
+    .map(c => '<div class="ico">' + svgI(c[0]) + '<b>' + fmt(c[1]) + '</b><span>' + c[2] + '</span></div>').join('');
+  pintarGraficas();
 }
-$('barrasAlc').addEventListener('click', e => { const f = e.target.closest('.fila'); if (f) cambiarAmbito(f.dataset.a); });
+$('gAlc').addEventListener('click', e => { const g = e.target.closest('.barra-click'); if (g) cambiarAmbito(g.dataset.v === ALC ? '' : g.dataset.v); });
 
 function cambiarAmbito(a) {
   ALC = a; $('selAlc').value = a;
@@ -289,9 +333,23 @@ function pintarZonas() {
   const t = LZ.reduce((a, p) => { a.pob += p.pob; a.km += p.km2; a.est += p.est; a.rep += p.rep; return a; }, { pob: 0, km: 0, est: 0, rep: 0 });
   $('cifrasZonas').innerHTML = [['fuerte', fmt(LZ.length), 'zonas críticas'], ['', fmt1(t.km) + ' km²', 'de superficie'], ['', fmt(t.pob), 'personas (est.)'], ['', fmt(t.rep), 'reportes 2016–18']]
     .map(x => '<div class="cifra ' + x[0] + '"><b>' + x[1] + '</b><span>' + x[2] + '</span></div>').join('');
+  $('gBurbujas').innerHTML = burbujas(LZ);
   $('tablaZ').querySelector('tbody').innerHTML = LZ.map((p, i) => '<tr data-i="' + i + '"><td data-l="#"><span class="zona-num">' + p.id + '</span></td><td data-l="Zona">' + esc(p.nombre) + '<span class="sub">' + esc(p.alcaldias) + '</span></td>' +
     '<td data-l="Área" class="num">' + fmt1(p.km2) + ' km²<span class="sub">' + p.celdas + ' celdas</span></td><td data-l="Personas" class="num">' + fmt(p.pob) + '</td><td data-l="Expuesto">' + textoExpuesto(p) + '</td>' +
     '<td data-l="Reportes" class="num">' + p.rep + '<span class="sub">' + fmt(p.prob) + ' %/temp.</span></td><td data-l="Prioridad" class="num"><b>' + p.puntaje + '</b><span class="sub">' + PRIO[nivelZ(p.id)][0] + '</span></td></tr>').join('') || '<tr><td colspan="7">No hay zonas críticas en este ámbito.</td></tr>';
+}
+function burbujas(L) {
+  const W = ANCHO(), H = W < 450 ? 260 : 300, m = { l: 48, r: 12, t: 12, b: 34 }, xs = L.map(p => p.idx_med), ys = L.map(p => p.pob);
+  if (!L.length) return '';
+  const x0 = Math.floor(Math.min(...xs) / 10) * 10, x1 = 100, y1 = Math.max(...ys) * 1.08;
+  const X = v => m.l + (W - m.l - m.r) * (v - x0) / (x1 - x0), Y = v => H - m.b - (H - m.t - m.b) * v / y1;
+  let g = '<line x1="' + m.l + '" y1="' + (H - m.b) + '" x2="' + (W - m.r) + '" y2="' + (H - m.b) + '" stroke="#ccd3d9"/><line x1="' + m.l + '" y1="' + m.t + '" x2="' + m.l + '" y2="' + (H - m.b) + '" stroke="#ccd3d9"/>';
+  for (let v = x0; v <= 100; v += 10) g += '<text x="' + X(v) + '" y="' + (H - m.b + 16) + '" font-size="11" text-anchor="middle" fill="#56636f">' + v + '</text>';
+  [0, .5, 1].forEach(f => g += '<text x="' + (m.l - 6) + '" y="' + (Y(y1 * f / 1.08) + 4) + '" font-size="11" text-anchor="end" fill="#56636f">' + fmt(y1 * f / 1.08 / 1000) + ' mil</text>');
+  g += '<text x="' + (W - m.r) + '" y="' + (H - 2) + '" font-size="11.5" text-anchor="end" fill="#56636f">índice medio de susceptibilidad →</text><text x="' + (m.l + 4) + '" y="' + (m.t + 10) + '" font-size="11.5" fill="#56636f">↑ personas</text>';
+  g += '<g class="burb">' + L.slice().sort((a, b) => b.km2 - a.km2).map(p => '<circle data-z="' + p.id + '" cx="' + X(p.idx_med).toFixed(1) + '" cy="' + Y(p.pob).toFixed(1) + '" r="' + (3 + 7 * Math.sqrt(p.km2)).toFixed(1) + '" fill="' + PRIO[nivelZ(p.id)][1] + '" fill-opacity=".85"><title>Zona ' + p.id + ' · ' + esc(p.nombre) + ' — ' + fmt(p.pob) + ' personas, índice ' + p.idx_med + '</title></circle>').join('') + '</g>';
+  L.filter(p => p.id <= 5).forEach(p => g += '<text x="' + (X(p.idx_med) + 10).toFixed(1) + '" y="' + (Y(p.pob) + 4).toFixed(1) + '" font-size="11" font-weight="700" fill="#14202b">' + p.id + '</text>');
+  return '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Zonas críticas por susceptibilidad y personas">' + g + '</svg>';
 }
 function irAZona(p) {
   const b = CAPA.zonBounds[p.id]; if (!b) return;
@@ -318,6 +376,9 @@ function pintarAvenidas() {
   const t = LA.reduce((s, a) => { s.km += a.km; s.mu += a.km_muy_alta; s.d += a.desniveles; return s; }, { km: 0, mu: 0, d: 0 });
   $('cifrasAv').innerHTML = [['fuerte', fmt(LA.length), 'vialidades'], ['', fmt(t.mu) + ' km', 'en Muy alta'], ['', fmt(t.km) + ' km', 'en Alta o Muy alta'], ['', fmt(t.d), 'pasos a desnivel en esos tramos']]
     .map(x => '<div class="cifra ' + x[0] + '"><b>' + x[1] + '</b><span>' + x[2] + '</span></div>').join('');
+  $('gAv').innerHTML = barrasH(LA.slice(0, 12).map((a, i) => ({ et: a.via.length > (ANCHO() < 450 ? 20 : 30) ? a.via.slice(0, ANCHO() < 450 ? 19 : 29) + '…' : a.via, dato: String(i),
+    partes: [[a.km_muy_alta, '#2d1e5e'], [Math.max(0, a.km - a.km_muy_alta), '#b3aad6']], txt: fmt1(a.km) + ' km' })), { titulo: 'Km expuestos por vialidad', et: 210 }) +
+    '<p class="pie"><i style="display:inline-block;width:10px;height:10px;background:#2d1e5e"></i> km en Muy alta &nbsp; <i style="display:inline-block;width:10px;height:10px;background:#b3aad6"></i> km en Alta · toca una barra para verla en el mapa</p>';
   $('tablaA').querySelector('tbody').innerHTML = LA.slice(0, 150).map((a, i) => '<tr data-i="' + i + '"><td data-l="#" class="num">' + (i + 1) + '</td><td data-l="Vialidad">' + esc(a.via) + '<span class="sub">' + esc(a.alcaldias) + '</span></td>' +
     '<td data-l="Km Muy alta" class="num"><b>' + fmt1(a.km_muy_alta) + '</b></td><td data-l="Km Alta o más" class="num">' + fmt1(a.km) + '</td><td data-l="Desniveles" class="num">' + a.desniveles + '</td>' +
     '<td data-l="Zonas">' + (a.zonas.slice(0, 6).map(z => numZ(z)).join(' ') + (a.zonas.length > 6 ? ' …' : '') || '—') + '</td></tr>').join('') || '<tr><td colspan="6">Sin resultados.</td></tr>';
@@ -374,4 +435,7 @@ document.getElementById('pestanas').addEventListener('click', e => { const b = e
 function escribirHash() { const h = VISTA === 'resumen' ? '' : VISTA; try { history.replaceState(null, '', h ? '#' + h : location.pathname + location.search); } catch (e) {} }
 function desdeHash() { const h = location.hash.slice(1); if (['zonas', 'avenidas', 'lista', 'lluvia', 'descargas'].includes(h)) mostrarVista(h); }
 window.addEventListener('hashchange', desdeHash);
+document.getElementById('gBurbujas').addEventListener('click', e => { const c = e.target.closest('circle[data-z]'); if (c) { const p = ZON.find(f => f.properties.id === +c.dataset.z); if (p) irAZona(p.properties); } });
+document.getElementById('gAv').addEventListener('click', e => { const g = e.target.closest('.barra-click'); if (g && LA[+g.dataset.v]) irAAvenida(LA[+g.dataset.v]); });
+let tRes; window.addEventListener('resize', () => { clearTimeout(tRes); tRes = setTimeout(() => { if (RES) { pintarGraficas(); pintarZonas(); pintarAvenidas(); } }, 250); });
 }

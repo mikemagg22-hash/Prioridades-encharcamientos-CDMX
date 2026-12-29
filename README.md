@@ -52,7 +52,7 @@ Métricas con validación espacial: v1 AUC 0.743 · PR-AUC 0.132; v2 AUC 0.745 �
 2. Prioridad de zona = suma del impacto de sus celdas, en escala 0–100.
 3. Corta las vialidades primarias de la Red Nacional de Caminos 2025 (INEGI) con las celdas Alta y Muy alta y suma km por vialidad.
 
-Para volver a calcular, desde la carpeta del proyecto: `python procesamiento/00_modelo_v2.py`, `01_prioridades.py`, `02_zonas_y_avenidas.py` y `03_datos_simulados.py`, en ese orden.
+Para volver a calcular, desde la carpeta del proyecto: `python procesamiento/00_modelo_v2.py`, `01_prioridades.py`, `02_zonas_y_avenidas.py`, `03_datos_simulados.py` y `04_graficos.py`, en ese orden.
 
 ## Advertencias
 

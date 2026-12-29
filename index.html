@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<link rel="stylesheet" href="css/estilo.css?v=4">
+<link rel="stylesheet" href="css/estilo.css?v=5">
 </head>
 <body>
 <header id="barra">
@@ -28,17 +28,34 @@
   <section id="panel">
     <div class="vista activa" id="v-resumen">
       <h1 id="tituloResumen">Dónde se concentra el riesgo</h1>
-      <p class="lead" id="leadResumen">Celdas de 200 m con susceptibilidad <b>Alta</b> o <b>Muy alta</b> (el 10 % del área urbana más susceptible) y lo que hay dentro de ellas.</p>
-      <div class="cifras" id="cifras"></div>
-      <h2>Alcaldías con más área de alta susceptibilidad</h2>
-      <div id="barrasAlc" class="barras"></div>
-      <p class="nota">La población, las viviendas, las escuelas, los hospitales y los mercados se estiman repartiendo los indicadores por AGEB del Atlas de Riesgos según el área de cada celda; son aproximaciones. Las estaciones y los pasos a desnivel se cuentan directamente.</p>
+      <p class="lead">El 10 % del área urbana más susceptible a encharcarse, en números.</p>
+      <div class="kpis" id="kpis"></div>
+      <div class="iconos" id="iconos"></div>
+      <div class="graf">
+        <h2>¿El mapa acierta?</h2>
+        <div id="gValida"></div>
+        <p class="pie">Revisando el 25 % del área que el mapa marca como más susceptible se encuentra más del doble de reportes que al azar (validación con zonas que el modelo no vio).</p>
+      </div>
+      <div class="graf">
+        <h2>¿Cuándo se encharca?</h2>
+        <div id="gMeses"></div>
+      </div>
+      <div class="graf">
+        <h2>¿Dónde? Área de alta susceptibilidad por alcaldía</h2>
+        <div id="gAlc"></div>
+      </div>
+      <div class="graf">
+        <h2>¿Quién vive ahí? Vulnerabilidad social</h2>
+        <div id="gVul"></div>
+      </div>
+      <details class="nota"><summary>¿Cómo se calcula?</summary>Población, viviendas, escuelas, hospitales y mercados se estiman repartiendo los indicadores por AGEB del Atlas de Riesgos según el área de cada celda. Estaciones y pasos a desnivel se cuentan directamente. Reportes por mes: encharcamientos 2016–2018 del Atlas de Riesgos. Validación: bloques espaciales de 3 km.</details>
     </div>
 
     <div class="vista" id="v-zonas">
       <h1>Zonas críticas</h1>
-      <p class="lead">Grupos de celdas Alta y Muy alta que se tocan, de hasta ~1 km² cada uno: el tamaño que una cuadrilla puede recorrer en una jornada. Haz clic en una zona para verla.</p>
+      <p class="lead">Áreas de hasta 1 km²: lo que recorre una cuadrilla en una jornada. Toca una zona para verla.</p>
       <div class="cifras" id="cifrasZonas"></div>
+      <div class="graf"><h2>Susceptibilidad contra personas expuestas</h2><div id="gBurbujas"></div><p class="pie">Cada círculo es una zona: más arriba, más gente; más a la derecha, más susceptible; más grande, más área. Las de arriba a la derecha van primero.</p></div>
       <div class="controles" style="margin-top:12px">
         <label>Ordenar por <select id="selOrdenZ">
           <option value="puntaje">Prioridad (índice × personas)</option>
@@ -50,13 +67,14 @@
         <button id="btnCsvZ" class="sec">Descargar zonas (CSV)</button>
       </div>
       <div class="scroll"><table id="tablaZ" class="stack"><thead><tr><th>#</th><th>Zona</th><th>Área</th><th>Personas</th><th>Expuesto</th><th>Reportes</th><th>Prioridad</th></tr></thead><tbody></tbody></table></div>
-      <p class="nota"><b>Prioridad</b> = suma del impacto (índice × log de la población) de las celdas de la zona, en escala de 0 a 100 respecto a la zona más alta: crece con el tamaño de la zona, su susceptibilidad y la gente que vive ahí. En el mapa cada zona se pinta por su lugar en la ciudad: <b>Urgente</b> (1–12), <b>Alta</b> (13–35), <b>Media</b> (36–70) y <b>Baja</b> (71 en adelante); la susceptibilidad de las celdas queda de fondo. El nombre usa las dos colonias de reportes históricos más frecuentes dentro de la zona. Las celdas Alta o Muy alta aisladas (menos de 3 juntas) siguen en la pestaña Celdas.</p>
+      <details class="nota"><summary>¿Cómo se calcula la prioridad?</summary><b>Prioridad</b> = suma del impacto (índice × log de la población) de las celdas de la zona, en escala de 0 a 100 respecto a la zona más alta: crece con el tamaño de la zona, su susceptibilidad y la gente que vive ahí. En el mapa cada zona se pinta por su lugar en la ciudad: <b>Urgente</b> (1–12), <b>Alta</b> (13–35), <b>Media</b> (36–70) y <b>Baja</b> (71 en adelante); la susceptibilidad de las celdas queda de fondo. El nombre usa las dos colonias de reportes históricos más frecuentes dentro de la zona. Las celdas Alta o Muy alta aisladas (menos de 3 juntas) siguen en la pestaña Celdas.</details>
     </div>
 
     <div class="vista" id="v-avenidas">
       <h1>Avenidas a vigilar</h1>
-      <p class="lead">Kilómetros de vialidades primarias que cruzan celdas de susceptibilidad Alta o Muy alta: dónde conviene tener grúas, bombeo móvil o cierres preparados cuando llueve fuerte.</p>
+      <p class="lead">Dónde tener grúas, bombeo móvil o cierres listos cuando llueve fuerte.</p>
       <div class="cifras" id="cifrasAv"></div>
+      <div class="graf"><h2>Kilómetros expuestos por vialidad</h2><div id="gAv"></div></div>
       <div class="controles" style="margin-top:12px">
         <label>Buscar <input id="buscaAv" type="search" placeholder="Zaragoza, Tlalpan, Eje 3…" style="min-height:40px;padding:8px 10px;border:1px solid var(--linea);border-radius:6px;font-size:16px"></label>
         <label>Ordenar por <select id="selOrdenA">
@@ -68,7 +86,7 @@
         <button id="btnCsvA" class="sec">Descargar avenidas (CSV)</button>
       </div>
       <div class="scroll"><table id="tablaA" class="stack"><thead><tr><th>#</th><th>Vialidad</th><th>Km Muy alta</th><th>Km Alta o más</th><th>Desniveles</th><th>Zonas</th></tr></thead><tbody></tbody></table></div>
-      <p class="nota">Vialidades de la Red Nacional de Caminos 2025 (INEGI): avenidas, ejes viales, calzadas, circuitos, periférico y viaductos. Los kilómetros cuentan cada sentido de circulación por separado cuando la vía tiene cuerpos separados. <b>Km deprimidos</b>: tramos que la RNC marca bajo el nivel de la calle. <b>Desniveles</b>: pasos a desnivel de OpenStreetMap a menos de 25 m de los tramos.</p>
+      <details class="nota"><summary>Fuentes y notas</summary>Vialidades de la Red Nacional de Caminos 2025 (INEGI): avenidas, ejes viales, calzadas, circuitos, periférico y viaductos. Los kilómetros cuentan cada sentido de circulación por separado cuando la vía tiene cuerpos separados. <b>Km deprimidos</b>: tramos que la RNC marca bajo el nivel de la calle. <b>Desniveles</b>: pasos a desnivel de OpenStreetMap a menos de 25 m de los tramos.</details>
     </div>
 
     <div class="vista" id="v-lista">
@@ -89,7 +107,7 @@
         <button id="btnCsv" class="sec">Descargar esta lista (CSV)</button>
       </div>
       <div class="scroll"><table id="tabla" class="stack"><thead><tr><th>#</th><th>Colonia de referencia</th><th>Alcaldía</th><th>Índice</th><th>Personas</th><th>Exposición</th><th>Reportes</th><th>Confianza</th></tr></thead><tbody></tbody></table></div>
-      <p class="nota"><b>Impacto</b> = índice × logaritmo de la población estimada de la celda, en escala de 0 a 100; sube las celdas habitadas sobre las que están en parques o zonas sin vivienda. La colonia es la del reporte histórico más cercano (máx. 800 m): sirve para ubicarse, no es un límite oficial.</p>
+      <details class="nota"><summary>¿Qué es el impacto?</summary><b>Impacto</b> = índice × logaritmo de la población estimada de la celda, en escala de 0 a 100; sube las celdas habitadas sobre las que están en parques o zonas sin vivienda. La colonia es la del reporte histórico más cercano (máx. 800 m): sirve para ubicarse, no es un límite oficial.</details>
     </div>
 
     <div class="vista" id="v-lluvia">
@@ -114,7 +132,7 @@
       <h2>¿A qué hora llueve más?</h2>
       <p class="nota" style="margin-top:0">Lluvia por hora en cada alcaldía (mm). La celda más oscura de cada fila es la hora pico.</p>
       <div class="scroll"><div id="horas"></div></div>
-      <p class="nota">Pronóstico de Open-Meteo (modelos meteorológicos globales y regionales) en un punto central de cada alcaldía. Es una ayuda para planear cuadrillas, <b>no una alerta oficial</b>: los avisos y alertas los emite la Secretaría de Gestión Integral de Riesgos y Protección Civil, y el pronóstico oficial es del Servicio Meteorológico Nacional. Los umbrales son una propuesta para calibrar con los datos del Operativo Tlaloque.</p>
+      <details class="nota"><summary>Fuente y aviso</summary>Pronóstico de Open-Meteo (modelos meteorológicos globales y regionales) en un punto central de cada alcaldía. Es una ayuda para planear cuadrillas, <b>no una alerta oficial</b>: los avisos y alertas los emite la Secretaría de Gestión Integral de Riesgos y Protección Civil, y el pronóstico oficial es del Servicio Meteorológico Nacional. Los umbrales son una propuesta para calibrar con los datos del Operativo Tlaloque.</details>
     </div>
 
     <div class="vista" id="v-descargas">
@@ -146,6 +164,6 @@
   <main id="mapa" aria-label="Mapa"></main>
 </div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="js/app.js?v=4"></script>
+<script src="js/app.js?v=5"></script>
 </body>
 </html>
