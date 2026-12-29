@@ -32,6 +32,8 @@ th { text-align: left; color: #56636f; border-bottom: 1px solid #14202b; padding
 td { border-bottom: 1px solid #e3e7ea; padding: 3px 4px; }
 td.n { text-align: right; font-variant-numeric: tabular-nums; }
 .nota { font-size: 9.5px; color: #56636f; margin-top: 8px; }
+.agebs { font-size: 9px; line-height: 1.35; color: #14202b; }
+.agebs p { margin: 0 0 2px; word-break: break-word; }
 @media print { body { background: #fff; } .hoja { margin: 0; box-shadow: none; width: auto; min-height: 0; padding: 0; } .barra { display: none; } }
 @media screen and (max-width: 860px) { .hoja { width: auto; margin: 8px; padding: 14px; } .arriba { grid-template-columns: 1fr; } }
 </style>
@@ -46,10 +48,12 @@ td.n { text-align: right; font-variant-numeric: tabular-nums; }
     <div class="cifras" id="cifras"></div>
   </div>
   <h2>Zonas críticas a atender primero</h2>
-  <table><thead><tr><th>Zona</th><th>Colonias de referencia</th><th id="thAlc">Alcaldía</th><th class="n">km²</th><th class="n">Personas</th><th class="n">Reportes</th><th>Expuesto</th><th class="n">Prioridad</th></tr></thead><tbody id="tb"></tbody></table>
+  <table><thead><tr><th>Zona</th><th>Colonias de referencia</th><th id="thAlc">Alcaldía</th><th class="n">km²</th><th class="n">Personas</th><th class="n">Reportes</th><th class="n">AGEB</th><th>Expuesto</th><th class="n">Prioridad</th></tr></thead><tbody id="tb"></tbody></table>
   <h2>Avenidas a vigilar cuando llueve fuerte</h2>
   <table><thead><tr><th>Vialidad</th><th class="n">Km en Muy alta</th><th class="n">Km en Alta o más</th><th class="n">Desniveles</th><th>Zonas críticas</th></tr></thead><tbody id="tbA"></tbody></table>
-  <p class="nota"><b>Cómo leerla.</b> Zona crítica: celdas de 200 m de susceptibilidad Alta o Muy alta que se tocan (hasta ~1 km²); su prioridad (0–100) suma índice × personas. El índice viene de un modelo de IA (Random Forest, 16 variables, validación espacial AUC 0.74) y ordena celdas; no es una probabilidad. Personas y escuelas: estimación con los indicadores por AGEB del Atlas de Riesgos. Vialidades: RNC 2025 (INEGI); los km cuentan cada sentido. El modelo no incluye coladeras ni basura.</p>
+  <h2>Claves AGEB de esas zonas <span style="font-weight:400;color:#56636f">(INEGI; ordenadas por personas dentro de la zona)</span></h2>
+  <div class="agebs" id="agebs"></div>
+  <p class="nota"><b>Cómo leerla.</b> Zona crítica: celdas de 200 m de susceptibilidad Alta o Muy alta que se tocan (hasta ~1 km²); su prioridad (0–100) suma índice × personas. El índice viene de un modelo de IA (Random Forest, 16 variables, validación espacial AUC 0.74) y ordena celdas; no es una probabilidad. Personas y escuelas: estimación con los indicadores por AGEB del Atlas de Riesgos. Vialidades: RNC 2025 (INEGI); los km cuentan cada sentido. AGEB: claves CVEGEO del INEGI que tocan cada zona (al menos 2,500 m²); la lista completa con personas y vulnerabilidad social está en las descargas (ageb_por_zona.csv). El modelo no incluye coladeras ni basura.</p>
   <p class="nota" id="pie">Fuente: «¿Dónde se encharca la CDMX?», M. Á. González García, IPN ESIA Ticomán, 2026.</p>
 </div>
 <script>
@@ -103,8 +107,9 @@ Promise.all([J('data/celdas_prioridad.geojson'), J('data/resumen.json'), J('data
   svgEl.innerHTML = '<defs><clipPath id="cp"><rect width="' + W + '" height="' + H + '"/></clipPath></defs><g clip-path="url(#cp)">' + svg + '</g>';
   document.getElementById('tb').innerHTML = top.map(p => {
     const e = [p.est ? p.est + ' est.' : '', p.des ? p.des + ' desn.' : '', p.esc >= 1 ? Math.round(p.esc) + ' esc.' : ''].filter(Boolean).join(' · ') || '—';
-    return '<tr><td><b>' + p.id + '</b></td><td>' + esc(p.nombre) + '</td>' + (A ? '' : '<td>' + esc(p.alcaldia) + '</td>') + '<td class="n">' + p.km2.toFixed(2) + '</td><td class="n">' + fmt(p.pob) + '</td><td class="n">' + p.rep + '</td><td>' + e + '</td><td class="n"><b>' + p.puntaje + '</b></td></tr>';
-  }).join('') || '<tr><td colspan="8">Sin zonas críticas en esta alcaldía.</td></tr>';
+    return '<tr><td><b>' + p.id + '</b></td><td>' + esc(p.nombre) + '</td>' + (A ? '' : '<td>' + esc(p.alcaldia) + '</td>') + '<td class="n">' + p.km2.toFixed(2) + '</td><td class="n">' + fmt(p.pob) + '</td><td class="n">' + p.rep + '</td><td class="n">' + (p.ageb ? p.ageb.length : '—') + '</td><td>' + e + '</td><td class="n"><b>' + p.puntaje + '</b></td></tr>';
+  }).join('') || '<tr><td colspan="9">Sin zonas críticas en esta alcaldía.</td></tr>';
+  document.getElementById('agebs').innerHTML = top.filter(p => p.ageb && p.ageb.length).map(p => '<p><b>Zona ' + p.id + ':</b> ' + p.ageb.map(a => a[0]).join(', ') + '</p>').join('') || '<p>—</p>';
   document.getElementById('tbA').innerHTML = avs.map(a => '<tr><td>' + esc(a.via) + '</td><td class="n">' + a.km_muy_alta.toFixed(1) + '</td><td class="n">' + a.km.toFixed(1) + '</td><td class="n">' + a.desniveles + '</td><td>' + (a.zonas.slice(0, 8).join(', ') || '—') + '</td></tr>').join('') || '<tr><td colspan="5">—</td></tr>';
 });
 }

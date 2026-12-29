@@ -89,7 +89,7 @@ En el sitio: «Lluvia que la encharca» en las ventanas de celdas y zonas, la gr
 2. Prioridad de zona = suma del impacto de sus celdas, en escala 0–100.
 3. Corta las vialidades primarias de la Red Nacional de Caminos 2025 (INEGI) con las celdas Alta y Muy alta y suma km por vialidad.
 
-Para volver a calcular, desde la carpeta del proyecto: `python procesamiento/00_modelo_v2.py`, `06_modelo_fisico.py`, `01_prioridades.py`, `02_zonas_y_avenidas.py`, `03_datos_simulados.py`, `04_graficos.py`, `05_comparacion_atlas.py`, `07_validacion_sacmex.py` y `08_coladeras_sin_tapa.py`, en ese orden.
+Para volver a calcular, desde la carpeta del proyecto: `python procesamiento/00_modelo_v2.py`, `06_modelo_fisico.py`, `01_prioridades.py`, `02_zonas_y_avenidas.py`, `03_datos_simulados.py`, `04_graficos.py`, `05_comparacion_atlas.py`, `07_validacion_sacmex.py`, `08_coladeras_sin_tapa.py` y `09_ageb_zonas.py`, en ese orden.
 
 ## Validación con datos abiertos de SACMEX (dic 2026)
 
@@ -100,6 +100,10 @@ Para volver a calcular, desde la carpeta del proyecto: `python procesamiento/00_
 - **Capas de zonas de SACMEX** frente a los reportes 2022–2023 (Datos Abiertos CDMX): zonas potenciales de encharcamiento AUC 0.516; zonas inundadas detectadas en junio de 2025 y 2026, 0.481 y 0.486; encharcamientos Sentinel de junio de 2025, 0.500. El índice de esta herramienta, con los mismos reportes, 0.712. Las capas de satélite casi no coinciden con los reportes ciudadanos; falta saber cómo se hicieron antes de usarlas para validar.
 
 AUC: área bajo la curva ROC; 0.5 equivale al azar y 1 a un acierto perfecto.
+
+### AGEB de cada zona
+
+`procesamiento/09_ageb_zonas.py` cruza cada zona crítica con las AGEB del Atlas de Riesgos y guarda las claves CVEGEO que tocan la zona en al menos 2,500 m², con las personas estimadas dentro de la zona y la parte de cada AGEB que queda dentro. Las zonas abarcan de 1 a 26 AGEB (mediana 6; 792 AGEB distintas en total). Aparecen en la ficha de campo de cada zona, en la ficha por alcaldía, en la ventana de cada zona y en `data/descargas/ageb_por_zona.csv`.
 
 ### Coladeras sin tapa
 

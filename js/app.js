@@ -368,6 +368,7 @@ function popupZona(p) {
     (p.cst != null ? '<tr><td>Coladeras sin tapa</td><td><b>' + p.cst + '</b> reportadas 2022–24 (SACMEX); con la calle inundada no se ven</td></tr>' : '') +
     '<tr><td>Índice</td><td>máx. ' + p.idx_max + ' · medio ' + p.idx_med + '</td></tr>' +
     '<tr><td>Expuesto</td><td>' + textoExpuesto(p) + '</td></tr>' +
+    (p.ageb && p.ageb.length ? '<tr><td>AGEB (' + p.ageb.length + ')</td><td style="font-size:11px">' + p.ageb.slice(0, 6).map(x => x[0]).join(', ') + (p.ageb.length > 6 ? ' y ' + (p.ageb.length - 6) + ' más (ver ficha)' : '') + '</td></tr>' : '') +
     (p.est_nom ? '<tr><td>Estaciones</td><td>' + esc(p.est_nom) + '</td></tr>' : '') +
     (avs.length ? '<tr><td>Vialidades</td><td>' + avs.join('<br>') + '</td></tr>' : '') +
     '<tr><td>Ubicación</td><td><a href="https://www.google.com/maps?q=' + p.lat + ',' + p.lon + '" target="_blank" rel="noopener">Abrir en Google Maps</a></td></tr>' +
@@ -450,8 +451,8 @@ function descargarCSV(nombre, cab, filas) {
 }
 const sufijo = () => (ALC || 'CDMX').replace(/[^\wáéíóúñÁÉÍÓÚÑ]+/g, '_');
 $('btnCsvZ').addEventListener('click', () => descargarCSV('zonas_criticas_' + sufijo() + '.csv',
-  ['zona', 'nombre', 'alcaldias', 'prioridad', 'celdas', 'km2', 'muy_alta', 'personas_est', 'viviendas_est', 'escuelas_est', 'hospitales_est', 'estaciones', 'desniveles', 'reportes', 'coladeras_sin_tapa', 'indice_max', 'lat', 'lon'],
-  LZ.map(p => [p.id, p.nombre, p.alcaldias, p.puntaje, p.celdas, p.km2, p.muy_alta, p.pob, p.viv, p.esc, p.hos, p.est_nom || p.est, p.des, p.rep, p.cst, p.idx_max, p.lat, p.lon])));
+  ['zona', 'nombre', 'alcaldias', 'prioridad', 'celdas', 'km2', 'muy_alta', 'personas_est', 'viviendas_est', 'escuelas_est', 'hospitales_est', 'estaciones', 'desniveles', 'reportes', 'coladeras_sin_tapa', 'agebs', 'indice_max', 'lat', 'lon'],
+  LZ.map(p => [p.id, p.nombre, p.alcaldias, p.puntaje, p.celdas, p.km2, p.muy_alta, p.pob, p.viv, p.esc, p.hos, p.est_nom || p.est, p.des, p.rep, p.cst, (p.ageb || []).map(x => x[0]).join(' '), p.idx_max, p.lat, p.lon])));
 $('btnCsvA').addEventListener('click', () => descargarCSV('avenidas_a_vigilar_' + sufijo() + '.csv',
   ['vialidad', 'km_muy_alta', 'km_alta_o_mas', 'km_deprimido', 'desniveles', 'zonas', 'alcaldias'],
   LA.map(a => [a.via, a.km_muy_alta, a.km, a.km_deprimido, a.desniveles, a.zonas.join(' '), a.alcaldias])));

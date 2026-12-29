@@ -1,0 +1,963 @@
+﻿zona,nombre,alcaldia,ageb,alcaldia_ageb,pct_ageb_en_zona,pob_est,viv_est,vul_social
+1,Miravalle – Unidad Modelo,Benito Juárez,0901400011024,Benito Ju�rez,83,3325,1332,Muy bajo
+1,Miravalle – Unidad Modelo,Benito Juárez,0901400010878,Benito Ju�rez,61,2855,1114,Muy bajo
+1,Miravalle – Unidad Modelo,Benito Juárez,0901400010863,Benito Ju�rez,25,1566,674,Muy bajo
+1,Miravalle – Unidad Modelo,Benito Juárez,0900700010657,Iztapalapa,60,1207,391,Muy bajo
+1,Miravalle – Unidad Modelo,Benito Juárez,0901400011005,Benito Ju�rez,19,1187,480,Muy bajo
+1,Miravalle – Unidad Modelo,Benito Juárez,0900700010905,Iztapalapa,32,865,335,Muy bajo
+1,Miravalle – Unidad Modelo,Benito Juárez,0900700010642,Iztapalapa,33,820,311,Muy bajo
+1,Miravalle – Unidad Modelo,Benito Juárez,0900700010515,Iztapalapa,10,740,236,Bajo
+1,Miravalle – Unidad Modelo,Benito Juárez,0900700010816,Iztapalapa,57,727,247,Muy bajo
+1,Miravalle – Unidad Modelo,Benito Juárez,0900700010498,Iztapalapa,10,620,197,Medio
+1,Miravalle – Unidad Modelo,Benito Juárez,0900700010924,Iztapalapa,14,565,199,Bajo
+1,Miravalle – Unidad Modelo,Benito Juárez,0900700012511,Iztapalapa,58,536,200,Muy bajo
+1,Miravalle – Unidad Modelo,Benito Juárez,0900300010094,Coyoac�n,16,529,195,Muy bajo
+1,Miravalle – Unidad Modelo,Benito Juárez,0900700010500,Iztapalapa,8,523,172,Bajo
+1,Miravalle – Unidad Modelo,Benito Juárez,0901400010670,Benito Ju�rez,10,485,191,Muy bajo
+1,Miravalle – Unidad Modelo,Benito Juárez,0900700010801,Iztapalapa,13,443,173,Muy bajo
+1,Miravalle – Unidad Modelo,Benito Juárez,090070001091A,Iztapalapa,25,391,132,Muy bajo
+1,Miravalle – Unidad Modelo,Benito Juárez,0900300010075,Coyoac�n,13,376,144,Muy bajo
+1,Miravalle – Unidad Modelo,Benito Juárez,090140001101A,Benito Ju�rez,8,334,136,Muy bajo
+1,Miravalle – Unidad Modelo,Benito Juárez,0900700012526,Iztapalapa,20,225,81,Muy bajo
+1,Miravalle – Unidad Modelo,Benito Juárez,0901400010774,Benito Ju�rez,2,116,45,Muy bajo
+1,Miravalle – Unidad Modelo,Benito Juárez,090030001008A,Coyoac�n,4,97,32,Muy bajo
+1,Miravalle – Unidad Modelo,Benito Juárez,0901400010789,Benito Ju�rez,3,78,30,Muy bajo
+1,Miravalle – Unidad Modelo,Benito Juárez,0900300010060,Coyoac�n,0,18,6,Bajo
+2,Moctezuma 2da. sección – Federal,Venustiano Carranza,0901700011242,Venustiano Carranza,55,2223,726,Medio
+2,Moctezuma 2da. sección – Federal,Venustiano Carranza,0901700011238,Venustiano Carranza,56,1698,593,Bajo
+2,Moctezuma 2da. sección – Federal,Venustiano Carranza,0901700011168,Venustiano Carranza,74,1548,494,Bajo
+2,Moctezuma 2da. sección – Federal,Venustiano Carranza,0901700010668,Venustiano Carranza,52,1378,476,Bajo
+2,Moctezuma 2da. sección – Federal,Venustiano Carranza,0901700011007,Venustiano Carranza,56,1147,402,Medio
+2,Moctezuma 2da. sección – Federal,Venustiano Carranza,0901700011223,Venustiano Carranza,32,1062,337,Medio
+2,Moctezuma 2da. sección – Federal,Venustiano Carranza,0901700011026,Venustiano Carranza,35,1022,338,Bajo
+2,Moctezuma 2da. sección – Federal,Venustiano Carranza,0901700011172,Venustiano Carranza,26,709,227,Medio
+2,Moctezuma 2da. sección – Federal,Venustiano Carranza,0901700011011,Venustiano Carranza,22,672,221,Bajo
+2,Moctezuma 2da. sección – Federal,Venustiano Carranza,0901700010672,Venustiano Carranza,16,625,214,Bajo
+2,Moctezuma 2da. sección – Federal,Venustiano Carranza,0901700011134,Venustiano Carranza,44,620,237,Muy bajo
+2,Moctezuma 2da. sección – Federal,Venustiano Carranza,0901700010564,Venustiano Carranza,15,569,192,Bajo
+2,Moctezuma 2da. sección – Federal,Venustiano Carranza,0901700010780,Venustiano Carranza,11,505,167,Bajo
+2,Moctezuma 2da. sección – Federal,Venustiano Carranza,0901700011187,Venustiano Carranza,19,479,161,Bajo
+2,Moctezuma 2da. sección – Federal,Venustiano Carranza,0901700011149,Venustiano Carranza,35,452,164,Muy bajo
+2,Moctezuma 2da. sección – Federal,Venustiano Carranza,0901700011204,Venustiano Carranza,14,388,134,Bajo
+2,Moctezuma 2da. sección – Federal,Venustiano Carranza,0901700011153,Venustiano Carranza,86,383,139,Bajo
+2,Moctezuma 2da. sección – Federal,Venustiano Carranza,0901700011257,Venustiano Carranza,11,314,114,Muy bajo
+2,Moctezuma 2da. sección – Federal,Venustiano Carranza,0901700011261,Venustiano Carranza,7,238,76,Bajo
+2,Moctezuma 2da. sección – Federal,Venustiano Carranza,0901700010992,Venustiano Carranza,25,203,76,Muy bajo
+2,Moctezuma 2da. sección – Federal,Venustiano Carranza,0901700011219,Venustiano Carranza,7,144,45,Bajo
+2,Moctezuma 2da. sección – Federal,Venustiano Carranza,0901700010634,Venustiano Carranza,2,87,30,Bajo
+2,Moctezuma 2da. sección – Federal,Venustiano Carranza,0901700010795,Venustiano Carranza,39,69,29,Medio
+2,Moctezuma 2da. sección – Federal,Venustiano Carranza,0901700010140,Venustiano Carranza,3,0,0,N/D
+3,Agricola Pantitlan – Agricola Oriental,Iztacalco,0900600010058,Iztacalco,54,2074,670,Bajo
+3,Agricola Pantitlan – Agricola Oriental,Iztacalco,0901700011308,Venustiano Carranza,66,1820,572,Medio
+3,Agricola Pantitlan – Agricola Oriental,Iztacalco,0900600010185,Iztacalco,31,1774,568,Medio
+3,Agricola Pantitlan – Agricola Oriental,Iztacalco,0901700011295,Venustiano Carranza,41,1707,544,Medio
+3,Agricola Pantitlan – Agricola Oriental,Iztacalco,090060001001A,Iztacalco,37,1539,473,Medio
+3,Agricola Pantitlan – Agricola Oriental,Iztacalco,0900600011200,Iztacalco,43,1534,555,Muy bajo
+3,Agricola Pantitlan – Agricola Oriental,Iztacalco,0901700011030,Venustiano Carranza,35,1282,373,Alto
+3,Agricola Pantitlan – Agricola Oriental,Iztacalco,0900600011198,Iztacalco,60,1197,437,Muy bajo
+3,Agricola Pantitlan – Agricola Oriental,Iztacalco,0900600010166,Iztacalco,44,1113,333,Medio
+3,Agricola Pantitlan – Agricola Oriental,Iztacalco,0901700011280,Venustiano Carranza,25,1030,323,Medio
+3,Agricola Pantitlan – Agricola Oriental,Iztacalco,0900600010128,Iztacalco,18,945,313,Medio
+3,Agricola Pantitlan – Agricola Oriental,Iztacalco,0901700011276,Venustiano Carranza,34,853,269,Medio
+3,Agricola Pantitlan – Agricola Oriental,Iztacalco,0900600011179,Iztacalco,9,566,195,Bajo
+3,Agricola Pantitlan – Agricola Oriental,Iztacalco,0901700011261,Venustiano Carranza,15,548,174,Bajo
+3,Agricola Pantitlan – Agricola Oriental,Iztacalco,090060001019A,Iztacalco,27,533,160,Alto
+3,Agricola Pantitlan – Agricola Oriental,Iztacalco,0901700011257,Venustiano Carranza,13,365,132,Muy bajo
+3,Agricola Pantitlan – Agricola Oriental,Iztacalco,0900600010170,Iztacalco,12,273,83,Medio
+3,Agricola Pantitlan – Agricola Oriental,Iztacalco,0900600010151,Iztacalco,1,4,0,Muy bajo
+3,Agricola Pantitlan – Agricola Oriental,Iztacalco,0901700010140,Venustiano Carranza,0,0,0,N/D
+4,U. H. Aztlan – San Lorenzo la Cebada,Xochimilco,0901300011224,Xochimilco,33,2204,606,Alto
+4,U. H. Aztlan – San Lorenzo la Cebada,Xochimilco,0901200010746,Tlalpan,91,1542,597,Bajo
+4,U. H. Aztlan – San Lorenzo la Cebada,Xochimilco,0901300011065,Xochimilco,29,1205,390,Bajo
+4,U. H. Aztlan – San Lorenzo la Cebada,Xochimilco,0901200010708,Tlalpan,23,1111,321,Alto
+4,U. H. Aztlan – San Lorenzo la Cebada,Xochimilco,0901300010029,Xochimilco,47,1060,330,Bajo
+4,U. H. Aztlan – San Lorenzo la Cebada,Xochimilco,0901200010765,Tlalpan,38,872,344,Muy bajo
+4,U. H. Aztlan – San Lorenzo la Cebada,Xochimilco,0901200011000,Tlalpan,45,811,248,Medio
+4,U. H. Aztlan – San Lorenzo la Cebada,Xochimilco,0901200010981,Tlalpan,32,810,227,Medio
+4,U. H. Aztlan – San Lorenzo la Cebada,Xochimilco,0901300011239,Xochimilco,17,757,222,Medio
+4,U. H. Aztlan – San Lorenzo la Cebada,Xochimilco,0901300010014,Xochimilco,11,709,206,Medio
+4,U. H. Aztlan – San Lorenzo la Cebada,Xochimilco,0901200010591,Tlalpan,64,595,210,Bajo
+4,U. H. Aztlan – San Lorenzo la Cebada,Xochimilco,0901200010731,Tlalpan,31,510,174,Muy bajo
+4,U. H. Aztlan – San Lorenzo la Cebada,Xochimilco,0901200011068,Tlalpan,20,446,149,N/D
+4,U. H. Aztlan – San Lorenzo la Cebada,Xochimilco,090130001121A,Xochimilco,5,356,97,Alto
+4,U. H. Aztlan – San Lorenzo la Cebada,Xochimilco,090130001107A,Xochimilco,7,266,83,Bajo
+4,U. H. Aztlan – San Lorenzo la Cebada,Xochimilco,0901200010712,Tlalpan,10,259,101,Muy bajo
+4,U. H. Aztlan – San Lorenzo la Cebada,Xochimilco,0901200010568,Tlalpan,7,247,74,Bajo
+4,U. H. Aztlan – San Lorenzo la Cebada,Xochimilco,0901200010587,Tlalpan,7,229,84,Muy bajo
+4,U. H. Aztlan – San Lorenzo la Cebada,Xochimilco,0901200010483,Tlalpan,6,229,81,Muy bajo
+4,U. H. Aztlan – San Lorenzo la Cebada,Xochimilco,0901300010033,Xochimilco,6,209,71,Muy bajo
+4,U. H. Aztlan – San Lorenzo la Cebada,Xochimilco,0901200010498,Tlalpan,5,147,54,Muy bajo
+4,U. H. Aztlan – San Lorenzo la Cebada,Xochimilco,0901200010572,Tlalpan,3,115,44,Muy bajo
+4,U. H. Aztlan – San Lorenzo la Cebada,Xochimilco,0901200010750,Tlalpan,9,96,40,Muy bajo
+4,U. H. Aztlan – San Lorenzo la Cebada,Xochimilco,0901200010996,Tlalpan,9,71,18,Medio
+4,U. H. Aztlan – San Lorenzo la Cebada,Xochimilco,0901200012121,Tlalpan,0,50,15,N/D
+4,U. H. Aztlan – San Lorenzo la Cebada,Xochimilco,0901300011243,Xochimilco,1,1,0,Muy bajo
+5,Condesa – Roma Norte,Cuauhtémoc,0901500011178,Cuauht�moc,88,2280,1096,Muy bajo
+5,Condesa – Roma Norte,Cuauhtémoc,0901500011182,Cuauht�moc,53,1395,679,Muy bajo
+5,Condesa – Roma Norte,Cuauhtémoc,0901500011089,Cuauht�moc,51,1178,602,Muy bajo
+5,Condesa – Roma Norte,Cuauhtémoc,0901500011411,Cuauht�moc,46,965,433,Muy bajo
+5,Condesa – Roma Norte,Cuauhtémoc,0901500011197,Cuauht�moc,57,948,501,Muy bajo
+5,Condesa – Roma Norte,Cuauhtémoc,0901500010998,Cuauht�moc,28,848,413,Muy bajo
+5,Condesa – Roma Norte,Cuauhtémoc,0901500011303,Cuauht�moc,38,834,396,Muy bajo
+5,Condesa – Roma Norte,Cuauhtémoc,0901600010891,Miguel Hidalgo,39,821,394,N/D
+5,Condesa – Roma Norte,Cuauhtémoc,0901500010983,Cuauht�moc,44,624,358,Muy bajo
+5,Condesa – Roma Norte,Cuauhtémoc,090160001118A,Miguel Hidalgo,8,588,256,N/D
+5,Condesa – Roma Norte,Cuauhtémoc,0901500011322,Cuauht�moc,34,508,261,Muy bajo
+5,Condesa – Roma Norte,Cuauhtémoc,0901500010926,Cuauht�moc,14,436,259,Muy bajo
+5,Condesa – Roma Norte,Cuauhtémoc,0901500011318,Cuauht�moc,14,397,190,Muy bajo
+5,Condesa – Roma Norte,Cuauhtémoc,0901500011093,Cuauht�moc,26,321,161,Muy bajo
+5,Condesa – Roma Norte,Cuauhtémoc,0901600010711,Miguel Hidalgo,9,251,125,Muy bajo
+5,Condesa – Roma Norte,Cuauhtémoc,0901500011341,Cuauht�moc,6,248,125,Muy bajo
+5,Condesa – Roma Norte,Cuauhtémoc,090160001068A,Miguel Hidalgo,9,211,122,Muy bajo
+5,Condesa – Roma Norte,Cuauhtémoc,090150001120A,Cuauht�moc,8,170,92,Muy bajo
+5,Condesa – Roma Norte,Cuauhtémoc,0901500010930,Cuauht�moc,19,146,97,Muy bajo
+5,Condesa – Roma Norte,Cuauhtémoc,0901600011029,Miguel Hidalgo,4,89,42,N/D
+5,Condesa – Roma Norte,Cuauhtémoc,0901600011160,Miguel Hidalgo,1,83,35,N/D
+5,Condesa – Roma Norte,Cuauhtémoc,0901500010945,Cuauht�moc,6,81,51,Muy bajo
+5,Condesa – Roma Norte,Cuauhtémoc,0901600010798,Miguel Hidalgo,4,11,6,N/D
+6,Alamos – Viaducto Piedad,Benito Juárez,0901400010030,Benito Ju�rez,57,2904,1272,Muy bajo
+6,Alamos – Viaducto Piedad,Benito Juárez,0901400010149,Benito Ju�rez,63,2167,987,Muy bajo
+6,Alamos – Viaducto Piedad,Benito Juárez,0901400010134,Benito Ju�rez,42,1839,806,Muy bajo
+6,Alamos – Viaducto Piedad,Benito Juárez,0901500011407,Cuauht�moc,77,1838,703,Bajo
+6,Alamos – Viaducto Piedad,Benito Juárez,0900600010221,Iztacalco,27,1757,626,Muy bajo
+6,Alamos – Viaducto Piedad,Benito Juárez,0901500011498,Cuauht�moc,28,1580,630,Muy bajo
+6,Alamos – Viaducto Piedad,Benito Juárez,090150001152A,Cuauht�moc,44,1541,532,Bajo
+6,Alamos – Viaducto Piedad,Benito Juárez,0900600010236,Iztacalco,33,1356,506,Bajo
+6,Alamos – Viaducto Piedad,Benito Juárez,0901500011500,Cuauht�moc,35,1025,408,Muy bajo
+6,Alamos – Viaducto Piedad,Benito Juárez,0901500011515,Cuauht�moc,26,932,337,Bajo
+6,Alamos – Viaducto Piedad,Benito Juárez,0901400010115,Benito Ju�rez,16,753,322,Muy bajo
+6,Alamos – Viaducto Piedad,Benito Juárez,0901500011252,Cuauht�moc,11,601,203,Medio
+6,Alamos – Viaducto Piedad,Benito Juárez,0901500011271,Cuauht�moc,28,531,213,Muy bajo
+6,Alamos – Viaducto Piedad,Benito Juárez,0901500011267,Cuauht�moc,11,436,157,Bajo
+6,Alamos – Viaducto Piedad,Benito Juárez,0901400010153,Benito Ju�rez,14,420,146,Muy bajo
+6,Alamos – Viaducto Piedad,Benito Juárez,0901400010026,Benito Ju�rez,8,323,147,Muy bajo
+6,Alamos – Viaducto Piedad,Benito Juárez,0901400010168,Benito Ju�rez,19,304,115,Muy bajo
+6,Alamos – Viaducto Piedad,Benito Juárez,0901400010098,Benito Ju�rez,5,254,109,Muy bajo
+6,Alamos – Viaducto Piedad,Benito Juárez,0901700011399,Venustiano Carranza,6,132,57,Bajo
+6,Alamos – Viaducto Piedad,Benito Juárez,0901500011483,Cuauht�moc,2,124,46,Medio
+6,Alamos – Viaducto Piedad,Benito Juárez,0900600010255,Iztacalco,2,123,35,Medio
+6,Alamos – Viaducto Piedad,Benito Juárez,0901400010172,Benito Ju�rez,5,103,40,Muy bajo
+6,Alamos – Viaducto Piedad,Benito Juárez,090140001012A,Benito Ju�rez,1,62,28,Muy bajo
+6,Alamos – Viaducto Piedad,Benito Juárez,0901400010079,Benito Ju�rez,1,51,21,Muy bajo
+7,Roma Norte – Juarez,Cuauhtémoc,0901500011110,Cuauht�moc,38,2244,1005,Muy bajo
+7,Roma Norte – Juarez,Cuauhtémoc,0901500011017,Cuauht�moc,35,1751,798,Muy bajo
+7,Roma Norte – Juarez,Cuauhtémoc,0901500011214,Cuauht�moc,58,1521,735,Muy bajo
+7,Roma Norte – Juarez,Cuauhtémoc,0901500010998,Cuauht�moc,44,1334,650,Muy bajo
+7,Roma Norte – Juarez,Cuauhtémoc,0901500011106,Cuauht�moc,59,1246,527,Bajo
+7,Roma Norte – Juarez,Cuauhtémoc,0901500011125,Cuauht�moc,15,1027,456,Bajo
+7,Roma Norte – Juarez,Cuauhtémoc,0901500011002,Cuauht�moc,34,997,486,Muy bajo
+7,Roma Norte – Juarez,Cuauhtémoc,0901500011093,Cuauht�moc,72,903,452,Muy bajo
+7,Roma Norte – Juarez,Cuauhtémoc,090150001095A,Cuauht�moc,61,713,403,Muy bajo
+7,Roma Norte – Juarez,Cuauhtémoc,090150001120A,Cuauht�moc,31,677,364,Muy bajo
+7,Roma Norte – Juarez,Cuauhtémoc,0901500010841,Cuauht�moc,22,540,282,Muy bajo
+7,Roma Norte – Juarez,Cuauhtémoc,0901500010983,Cuauht�moc,21,305,175,Muy bajo
+7,Roma Norte – Juarez,Cuauhtémoc,0901500011549,Cuauht�moc,7,203,85,Muy bajo
+7,Roma Norte – Juarez,Cuauhtémoc,0901500010945,Cuauht�moc,10,129,81,Muy bajo
+7,Roma Norte – Juarez,Cuauhtémoc,0901500010930,Cuauht�moc,8,63,42,Muy bajo
+7,Roma Norte – Juarez,Cuauhtémoc,0901500010856,Cuauht�moc,2,50,25,Muy bajo
+7,Roma Norte – Juarez,Cuauhtémoc,0901500011356,Cuauht�moc,1,36,18,Muy bajo
+7,Roma Norte – Juarez,Cuauhtémoc,090150001138A,Cuauht�moc,2,12,6,Muy bajo
+8,Narvarte Poniente – Narvarte Oriente,Benito Juárez,0901400010261,Benito Ju�rez,32,2498,1081,Muy bajo
+8,Narvarte Poniente – Narvarte Oriente,Benito Juárez,0901400010098,Benito Ju�rez,45,2478,1063,Muy bajo
+8,Narvarte Poniente – Narvarte Oriente,Benito Juárez,0901400010083,Benito Ju�rez,49,2249,1005,Muy bajo
+8,Narvarte Poniente – Narvarte Oriente,Benito Juárez,0901400010276,Benito Ju�rez,43,1829,759,Muy bajo
+8,Narvarte Poniente – Narvarte Oriente,Benito Juárez,0901400010026,Benito Ju�rez,47,1807,822,Muy bajo
+8,Narvarte Poniente – Narvarte Oriente,Benito Juárez,0901400010079,Benito Ju�rez,29,1743,709,Muy bajo
+8,Narvarte Poniente – Narvarte Oriente,Benito Juárez,090140001012A,Benito Ju�rez,33,1550,694,Muy bajo
+8,Narvarte Poniente – Narvarte Oriente,Benito Juárez,0901400010435,Benito Ju�rez,20,999,411,Muy bajo
+8,Narvarte Poniente – Narvarte Oriente,Benito Juárez,0901400010420,Benito Ju�rez,19,961,416,Muy bajo
+8,Narvarte Poniente – Narvarte Oriente,Benito Juárez,0901400010100,Benito Ju�rez,55,882,452,Muy bajo
+8,Narvarte Poniente – Narvarte Oriente,Benito Juárez,090140001044A,Benito Ju�rez,15,604,247,Muy bajo
+8,Narvarte Poniente – Narvarte Oriente,Benito Juárez,0901400010064,Benito Ju�rez,11,420,187,Muy bajo
+8,Narvarte Poniente – Narvarte Oriente,Benito Juárez,0901400010257,Benito Ju�rez,5,350,145,Muy bajo
+8,Narvarte Poniente – Narvarte Oriente,Benito Juárez,0901500011483,Cuauht�moc,6,325,121,Medio
+8,Narvarte Poniente – Narvarte Oriente,Benito Juárez,0901400010280,Benito Ju�rez,2,59,22,Muy bajo
+8,Narvarte Poniente – Narvarte Oriente,Benito Juárez,0901400010134,Benito Ju�rez,1,51,22,Muy bajo
+8,Narvarte Poniente – Narvarte Oriente,Benito Juárez,0901500011229,Cuauht�moc,1,7,3,Medio
+9,Santa Martha Acatitla – Pueblo Santa Martha Acatitla,Iztapalapa,0900700011138,Iztapalapa,47,2264,622,Muy alto
+9,Santa Martha Acatitla – Pueblo Santa Martha Acatitla,Iztapalapa,0900700010619,Iztapalapa,34,1924,538,Alto
+9,Santa Martha Acatitla – Pueblo Santa Martha Acatitla,Iztapalapa,090070001134A,Iztapalapa,32,1421,405,Alto
+9,Santa Martha Acatitla – Pueblo Santa Martha Acatitla,Iztapalapa,0900700012507,Iztapalapa,54,1305,314,Alto
+9,Santa Martha Acatitla – Pueblo Santa Martha Acatitla,Iztapalapa,0900700010854,Iztapalapa,29,1185,318,Alto
+9,Santa Martha Acatitla – Pueblo Santa Martha Acatitla,Iztapalapa,0900700010464,Iztapalapa,23,1185,315,Alto
+9,Santa Martha Acatitla – Pueblo Santa Martha Acatitla,Iztapalapa,0900700010784,Iztapalapa,12,849,223,Alto
+9,Santa Martha Acatitla – Pueblo Santa Martha Acatitla,Iztapalapa,0900700010623,Iztapalapa,8,523,147,Muy alto
+9,Santa Martha Acatitla – Pueblo Santa Martha Acatitla,Iztapalapa,0900700010318,Iztapalapa,10,407,107,Muy alto
+9,Santa Martha Acatitla – Pueblo Santa Martha Acatitla,Iztapalapa,0900700015107,Iztapalapa,7,381,134,Medio
+9,Santa Martha Acatitla – Pueblo Santa Martha Acatitla,Iztapalapa,0900700012649,Iztapalapa,3,113,29,N/D
+9,Santa Martha Acatitla – Pueblo Santa Martha Acatitla,Iztapalapa,0900700010638,Iztapalapa,3,112,31,Muy alto
+9,Santa Martha Acatitla – Pueblo Santa Martha Acatitla,Iztapalapa,0900700010479,Iztapalapa,1,77,21,Alto
+9,Santa Martha Acatitla – Pueblo Santa Martha Acatitla,Iztapalapa,090070001084A,Iztapalapa,1,76,20,Alto
+9,Santa Martha Acatitla – Pueblo Santa Martha Acatitla,Iztapalapa,0900700012494,Iztapalapa,3,63,15,Alto
+9,Santa Martha Acatitla – Pueblo Santa Martha Acatitla,Iztapalapa,0900700015253,Iztapalapa,1,48,17,Alto
+9,Santa Martha Acatitla – Pueblo Santa Martha Acatitla,Iztapalapa,0900700011335,Iztapalapa,8,0,0,N/D
+10,Felipe Angeles – Peralvillo,Gustavo A. Madero,0900500012273,Gustavo A. Madero,72,3886,1153,Medio
+10,Felipe Angeles – Peralvillo,Gustavo A. Madero,0900500012288,Gustavo A. Madero,27,2188,702,Medio
+10,Felipe Angeles – Peralvillo,Gustavo A. Madero,0901500010038,Cuauht�moc,79,1925,689,Medio
+10,Felipe Angeles – Peralvillo,Gustavo A. Madero,0901700010047,Venustiano Carranza,44,1785,548,Medio
+10,Felipe Angeles – Peralvillo,Gustavo A. Madero,0901700010028,Venustiano Carranza,30,1489,466,Medio
+10,Felipe Angeles – Peralvillo,Gustavo A. Madero,0900500012199,Gustavo A. Madero,33,1198,378,Medio
+10,Felipe Angeles – Peralvillo,Gustavo A. Madero,0900500012184,Gustavo A. Madero,38,1132,333,Medio
+10,Felipe Angeles – Peralvillo,Gustavo A. Madero,0901500010127,Cuauht�moc,15,1076,364,Medio
+10,Felipe Angeles – Peralvillo,Gustavo A. Madero,0901700010051,Venustiano Carranza,30,1029,307,Medio
+10,Felipe Angeles – Peralvillo,Gustavo A. Madero,0901700010013,Venustiano Carranza,20,929,297,Medio
+10,Felipe Angeles – Peralvillo,Gustavo A. Madero,0900500011773,Gustavo A. Madero,18,780,266,Medio
+10,Felipe Angeles – Peralvillo,Gustavo A. Madero,0900500011769,Gustavo A. Madero,11,610,208,Medio
+10,Felipe Angeles – Peralvillo,Gustavo A. Madero,0900500012201,Gustavo A. Madero,8,393,125,Bajo
+10,Felipe Angeles – Peralvillo,Gustavo A. Madero,090170001016A,Venustiano Carranza,14,279,86,Medio
+10,Felipe Angeles – Peralvillo,Gustavo A. Madero,0901700010066,Venustiano Carranza,12,214,67,Bajo
+10,Felipe Angeles – Peralvillo,Gustavo A. Madero,0901700010189,Venustiano Carranza,11,177,57,Bajo
+10,Felipe Angeles – Peralvillo,Gustavo A. Madero,0901500010023,Cuauht�moc,4,174,59,Bajo
+10,Felipe Angeles – Peralvillo,Gustavo A. Madero,0900500012220,Gustavo A. Madero,2,146,46,Medio
+10,Felipe Angeles – Peralvillo,Gustavo A. Madero,0901700010032,Venustiano Carranza,1,91,40,Bajo
+10,Felipe Angeles – Peralvillo,Gustavo A. Madero,0901700010174,Venustiano Carranza,3,75,25,Medio
+11,Obrera – Centro,Cuauhtémoc,090150001106A,Cuauht�moc,49,2474,840,Medio
+11,Obrera – Centro,Cuauhtémoc,0901500011159,Cuauht�moc,47,2126,771,Bajo
+11,Obrera – Centro,Cuauhtémoc,0901500011144,Cuauht�moc,23,1667,588,Medio
+11,Obrera – Centro,Cuauhtémoc,0901500010964,Cuauht�moc,36,1233,457,Medio
+11,Obrera – Centro,Cuauhtémoc,0901500011267,Cuauht�moc,32,1232,443,Bajo
+11,Obrera – Centro,Cuauhtémoc,0901500010979,Cuauht�moc,52,1228,426,Alto
+11,Obrera – Centro,Cuauhtémoc,0901500010894,Cuauht�moc,45,1199,466,Medio
+11,Obrera – Centro,Cuauhtémoc,0901500011163,Cuauht�moc,35,962,324,Medio
+11,Obrera – Centro,Cuauhtémoc,0901500011055,Cuauht�moc,40,811,304,Bajo
+11,Obrera – Centro,Cuauhtémoc,0901500011248,Cuauht�moc,13,807,296,Bajo
+11,Obrera – Centro,Cuauhtémoc,0901500011252,Cuauht�moc,10,547,184,Medio
+11,Obrera – Centro,Cuauhtémoc,0901500011271,Cuauht�moc,26,486,195,Muy bajo
+11,Obrera – Centro,Cuauhtémoc,0901500011290,Cuauht�moc,9,468,142,Medio
+11,Obrera – Centro,Cuauhtémoc,090150001113A,Cuauht�moc,1,84,33,Bajo
+11,Obrera – Centro,Cuauhtémoc,0901500011074,Cuauht�moc,1,63,23,Bajo
+11,Obrera – Centro,Cuauhtémoc,0901500010907,Cuauht�moc,3,62,20,Alto
+11,Obrera – Centro,Cuauhtémoc,0901500011040,Cuauht�moc,1,38,13,Bajo
+12,Roma Sur – Del Valle Sur,Benito Juárez,090140001005A,Benito Ju�rez,65,3024,1335,Muy bajo
+12,Roma Sur – Del Valle Sur,Benito Juárez,0901400010011,Benito Ju�rez,69,2702,1283,Muy bajo
+12,Roma Sur – Del Valle Sur,Benito Juárez,0901500011464,Cuauht�moc,97,2481,1209,Muy bajo
+12,Roma Sur – Del Valle Sur,Benito Juárez,0901400010026,Benito Ju�rez,33,1267,577,Muy bajo
+12,Roma Sur – Del Valle Sur,Benito Juárez,0901400010242,Benito Ju�rez,31,1180,538,Muy bajo
+12,Roma Sur – Del Valle Sur,Benito Juárez,0901400010064,Benito Ju�rez,27,1047,467,Muy bajo
+12,Roma Sur – Del Valle Sur,Benito Juárez,090150001145A,Cuauht�moc,27,832,380,Muy bajo
+12,Roma Sur – Del Valle Sur,Benito Juárez,0901500011375,Cuauht�moc,18,594,258,Muy bajo
+12,Roma Sur – Del Valle Sur,Benito Juárez,0901400010079,Benito Ju�rez,8,493,200,Muy bajo
+12,Roma Sur – Del Valle Sur,Benito Juárez,0901400010045,Benito Ju�rez,13,460,196,Muy bajo
+12,Roma Sur – Del Valle Sur,Benito Juárez,0901400010257,Benito Ju�rez,5,392,163,Muy bajo
+12,Roma Sur – Del Valle Sur,Benito Juárez,0901500011479,Cuauht�moc,14,359,161,Muy bajo
+12,Roma Sur – Del Valle Sur,Benito Juárez,0901500011445,Cuauht�moc,5,91,44,Muy bajo
+12,Roma Sur – Del Valle Sur,Benito Juárez,0901500011229,Cuauht�moc,2,14,5,Medio
+12,Roma Sur – Del Valle Sur,Benito Juárez,090150001138A,Cuauht�moc,2,10,5,Muy bajo
+13,San Miguel Chapultepec 1ra. sección – Observatorio,Miguel Hidalgo,0901600011156,Miguel Hidalgo,39,2963,1063,N/D
+13,San Miguel Chapultepec 1ra. sección – Observatorio,Miguel Hidalgo,0901600011141,Miguel Hidalgo,49,1723,642,N/D
+13,San Miguel Chapultepec 1ra. sección – Observatorio,Miguel Hidalgo,0901600011137,Miguel Hidalgo,41,1526,520,N/D
+13,San Miguel Chapultepec 1ra. sección – Observatorio,Miguel Hidalgo,0901000010027,�lvaro Obreg�n,47,1210,441,N/D
+13,San Miguel Chapultepec 1ra. sección – Observatorio,Miguel Hidalgo,0901600011122,Miguel Hidalgo,45,991,316,N/D
+13,San Miguel Chapultepec 1ra. sección – Observatorio,Miguel Hidalgo,0901600011194,Miguel Hidalgo,69,980,368,N/D
+13,San Miguel Chapultepec 1ra. sección – Observatorio,Miguel Hidalgo,0901600011211,Miguel Hidalgo,19,954,387,N/D
+13,San Miguel Chapultepec 1ra. sección – Observatorio,Miguel Hidalgo,0901600011160,Miguel Hidalgo,13,889,371,N/D
+13,San Miguel Chapultepec 1ra. sección – Observatorio,Miguel Hidalgo,0901000010065,�lvaro Obreg�n,13,729,244,N/D
+13,San Miguel Chapultepec 1ra. sección – Observatorio,Miguel Hidalgo,0901600011175,Miguel Hidalgo,41,657,258,N/D
+13,San Miguel Chapultepec 1ra. sección – Observatorio,Miguel Hidalgo,0901600011207,Miguel Hidalgo,8,582,241,N/D
+13,San Miguel Chapultepec 1ra. sección – Observatorio,Miguel Hidalgo,0901600010798,Miguel Hidalgo,3,8,4,N/D
+13,San Miguel Chapultepec 1ra. sección – Observatorio,Miguel Hidalgo,0901600011014,Miguel Hidalgo,2,5,2,N/D
+14,Tepeyac Insurgentes – Santa Isabel Tola,Gustavo A. Madero,0900500011260,Gustavo A. Madero,59,1423,526,Bajo
+14,Tepeyac Insurgentes – Santa Isabel Tola,Gustavo A. Madero,090050001128A,Gustavo A. Madero,15,1176,353,Medio
+14,Tepeyac Insurgentes – Santa Isabel Tola,Gustavo A. Madero,0900500011400,Gustavo A. Madero,17,714,241,Medio
+14,Tepeyac Insurgentes – Santa Isabel Tola,Gustavo A. Madero,0900500010775,Gustavo A. Madero,36,709,230,Medio
+14,Tepeyac Insurgentes – Santa Isabel Tola,Gustavo A. Madero,0900500011129,Gustavo A. Madero,38,678,237,Bajo
+14,Tepeyac Insurgentes – Santa Isabel Tola,Gustavo A. Madero,0900500011415,Gustavo A. Madero,14,560,205,Bajo
+14,Tepeyac Insurgentes – Santa Isabel Tola,Gustavo A. Madero,0900500011561,Gustavo A. Madero,13,523,198,Bajo
+14,Tepeyac Insurgentes – Santa Isabel Tola,Gustavo A. Madero,0900500011275,Gustavo A. Madero,17,464,177,Bajo
+14,Tepeyac Insurgentes – Santa Isabel Tola,Gustavo A. Madero,0900500011434,Gustavo A. Madero,24,404,150,Bajo
+14,Tepeyac Insurgentes – Santa Isabel Tola,Gustavo A. Madero,0900500011114,Gustavo A. Madero,16,332,125,Bajo
+14,Tepeyac Insurgentes – Santa Isabel Tola,Gustavo A. Madero,0900500011453,Gustavo A. Madero,9,282,84,Medio
+14,Tepeyac Insurgentes – Santa Isabel Tola,Gustavo A. Madero,0900500010968,Gustavo A. Madero,16,245,93,Muy bajo
+14,Tepeyac Insurgentes – Santa Isabel Tola,Gustavo A. Madero,0900500010760,Gustavo A. Madero,8,195,54,Alto
+14,Tepeyac Insurgentes – Santa Isabel Tola,Gustavo A. Madero,0900500010741,Gustavo A. Madero,8,183,64,Bajo
+14,Tepeyac Insurgentes – Santa Isabel Tola,Gustavo A. Madero,0900500010972,Gustavo A. Madero,5,150,43,Medio
+14,Tepeyac Insurgentes – Santa Isabel Tola,Gustavo A. Madero,0900500011256,Gustavo A. Madero,5,55,21,Medio
+14,Tepeyac Insurgentes – Santa Isabel Tola,Gustavo A. Madero,0900500011449,Gustavo A. Madero,2,48,17,Bajo
+14,Tepeyac Insurgentes – Santa Isabel Tola,Gustavo A. Madero,090050001142A,Gustavo A. Madero,2,36,14,Bajo
+14,Tepeyac Insurgentes – Santa Isabel Tola,Gustavo A. Madero,0900500010756,Gustavo A. Madero,14,5,1,Bajo
+15,Escandon – Del Valle,Benito Juárez,0901600011226,Miguel Hidalgo,61,3199,1481,Muy bajo
+15,Escandon – Del Valle,Benito Juárez,0901400010045,Benito Ju�rez,45,1609,686,Muy bajo
+15,Escandon – Del Valle,Benito Juárez,0901400010204,Benito Ju�rez,35,1450,781,Muy bajo
+15,Escandon – Del Valle,Benito Juárez,0901500011341,Cuauht�moc,28,1165,588,Muy bajo
+15,Escandon – Del Valle,Benito Juárez,0901500011445,Cuauht�moc,69,1158,555,Muy bajo
+15,Escandon – Del Valle,Benito Juárez,0901400010187,Benito Ju�rez,13,736,331,N/D
+15,Escandon – Del Valle,Benito Juárez,0901500011430,Cuauht�moc,65,721,448,Muy bajo
+15,Escandon – Del Valle,Benito Juárez,0901600011211,Miguel Hidalgo,12,625,253,N/D
+15,Escandon – Del Valle,Benito Juárez,0901400010219,Benito Ju�rez,19,441,252,Muy bajo
+15,Escandon – Del Valle,Benito Juárez,0901500011356,Cuauht�moc,14,440,216,Muy bajo
+15,Escandon – Del Valle,Benito Juárez,0901500011426,Cuauht�moc,24,360,165,Muy bajo
+15,Escandon – Del Valle,Benito Juárez,0901400010191,Benito Ju�rez,10,355,174,N/D
+15,Escandon – Del Valle,Benito Juárez,090160001118A,Miguel Hidalgo,5,348,151,N/D
+15,Escandon – Del Valle,Benito Juárez,0901400010223,Benito Ju�rez,14,170,88,Muy bajo
+15,Escandon – Del Valle,Benito Juárez,0901500011337,Cuauht�moc,9,167,86,Muy bajo
+15,Escandon – Del Valle,Benito Juárez,090150001145A,Cuauht�moc,4,119,55,Muy bajo
+15,Escandon – Del Valle,Benito Juárez,0901600011207,Miguel Hidalgo,1,68,28,N/D
+15,Escandon – Del Valle,Benito Juárez,0901400010238,Benito Ju�rez,1,65,31,Muy bajo
+16,Vallejo Poniente – Peralvillo,Gustavo A. Madero,0900500011735,Gustavo A. Madero,44,2115,782,Medio
+16,Vallejo Poniente – Peralvillo,Gustavo A. Madero,0900500011754,Gustavo A. Madero,35,1672,592,Bajo
+16,Vallejo Poniente – Peralvillo,Gustavo A. Madero,0901500010076,Cuauht�moc,23,1496,591,Bajo
+16,Vallejo Poniente – Peralvillo,Gustavo A. Madero,090050001174A,Gustavo A. Madero,28,1321,433,Medio
+16,Vallejo Poniente – Peralvillo,Gustavo A. Madero,0901500010080,Cuauht�moc,17,1223,399,Medio
+16,Vallejo Poniente – Peralvillo,Gustavo A. Madero,0901500010019,Cuauht�moc,32,1211,399,Medio
+16,Vallejo Poniente – Peralvillo,Gustavo A. Madero,0900500011398,Gustavo A. Madero,34,1066,325,Medio
+16,Vallejo Poniente – Peralvillo,Gustavo A. Madero,0900200010788,Azcapotzalco,25,665,221,Bajo
+16,Vallejo Poniente – Peralvillo,Gustavo A. Madero,0900500011557,Gustavo A. Madero,15,561,180,Medio
+16,Vallejo Poniente – Peralvillo,Gustavo A. Madero,0900500011561,Gustavo A. Madero,14,541,205,Bajo
+16,Vallejo Poniente – Peralvillo,Gustavo A. Madero,0900500011720,Gustavo A. Madero,17,537,182,Bajo
+16,Vallejo Poniente – Peralvillo,Gustavo A. Madero,0900500011400,Gustavo A. Madero,9,376,127,Medio
+16,Vallejo Poniente – Peralvillo,Gustavo A. Madero,0901500010061,Cuauht�moc,16,232,92,Muy bajo
+16,Vallejo Poniente – Peralvillo,Gustavo A. Madero,0900500011256,Gustavo A. Madero,2,19,7,Medio
+17,Portales Sur – General Anaya,Benito Juárez,0901400010990,Benito Ju�rez,63,3217,1340,Muy bajo
+17,Portales Sur – General Anaya,Benito Juárez,090140001101A,Benito Ju�rez,59,2587,1052,Muy bajo
+17,Portales Sur – General Anaya,Benito Juárez,0901400010986,Benito Ju�rez,30,1516,608,Muy bajo
+17,Portales Sur – General Anaya,Benito Juárez,0901400011005,Benito Ju�rez,24,1467,593,Muy bajo
+17,Portales Sur – General Anaya,Benito Juárez,0901400010971,Benito Ju�rez,31,1006,392,Muy bajo
+17,Portales Sur – General Anaya,Benito Juárez,0900300010060,Coyoac�n,14,547,166,Bajo
+17,Portales Sur – General Anaya,Benito Juárez,0900300010041,Coyoac�n,14,528,199,Muy bajo
+17,Portales Sur – General Anaya,Benito Juárez,0901400010863,Benito Ju�rez,6,408,176,Muy bajo
+17,Portales Sur – General Anaya,Benito Juárez,0900300010022,Coyoac�n,17,285,108,N/D
+17,Portales Sur – General Anaya,Benito Juárez,0901400010859,Benito Ju�rez,5,252,100,Muy bajo
+17,Portales Sur – General Anaya,Benito Juárez,0900300010037,Coyoac�n,11,145,53,N/D
+17,Portales Sur – General Anaya,Benito Juárez,0901400010967,Benito Ju�rez,12,76,25,N/D
+17,Portales Sur – General Anaya,Benito Juárez,0900300010075,Coyoac�n,1,21,8,Muy bajo
+18,Pensador Mexicano – Ampliacion Fernando Casas Aleman,Venustiano Carranza,0901700010329,Venustiano Carranza,55,2066,665,Medio
+18,Pensador Mexicano – Ampliacion Fernando Casas Aleman,Venustiano Carranza,0900500012305,Gustavo A. Madero,42,1648,473,Alto
+18,Pensador Mexicano – Ampliacion Fernando Casas Aleman,Venustiano Carranza,0901700010121,Venustiano Carranza,28,1514,445,Medio
+18,Pensador Mexicano – Ampliacion Fernando Casas Aleman,Venustiano Carranza,0901700010314,Venustiano Carranza,35,1275,441,Bajo
+18,Pensador Mexicano – Ampliacion Fernando Casas Aleman,Venustiano Carranza,0901700010102,Venustiano Carranza,42,1161,350,Alto
+18,Pensador Mexicano – Ampliacion Fernando Casas Aleman,Venustiano Carranza,0901700010333,Venustiano Carranza,34,1073,330,Medio
+18,Pensador Mexicano – Ampliacion Fernando Casas Aleman,Venustiano Carranza,0900500012292,Gustavo A. Madero,19,825,235,Medio
+18,Pensador Mexicano – Ampliacion Fernando Casas Aleman,Venustiano Carranza,0900500012343,Gustavo A. Madero,22,758,216,Medio
+18,Pensador Mexicano – Ampliacion Fernando Casas Aleman,Venustiano Carranza,0901700010085,Venustiano Carranza,22,654,195,Medio
+18,Pensador Mexicano – Ampliacion Fernando Casas Aleman,Venustiano Carranza,0901700010051,Venustiano Carranza,15,518,155,Medio
+18,Pensador Mexicano – Ampliacion Fernando Casas Aleman,Venustiano Carranza,090050001231A,Gustavo A. Madero,13,477,129,Medio
+18,Pensador Mexicano – Ampliacion Fernando Casas Aleman,Venustiano Carranza,0901700010117,Venustiano Carranza,14,412,133,Medio
+18,Pensador Mexicano – Ampliacion Fernando Casas Aleman,Venustiano Carranza,0901700010070,Venustiano Carranza,14,365,127,Bajo
+18,Pensador Mexicano – Ampliacion Fernando Casas Aleman,Venustiano Carranza,0900500012288,Gustavo A. Madero,4,345,111,Medio
+18,Pensador Mexicano – Ampliacion Fernando Casas Aleman,Venustiano Carranza,0901700010437,Venustiano Carranza,8,313,91,Medio
+18,Pensador Mexicano – Ampliacion Fernando Casas Aleman,Venustiano Carranza,0901700010441,Venustiano Carranza,12,299,143,Muy bajo
+18,Pensador Mexicano – Ampliacion Fernando Casas Aleman,Venustiano Carranza,0901700010136,Venustiano Carranza,5,1,0,Muy alto
+19,Huipulco – Toriello Guerra,Tlalpan,0901200010430,Tlalpan,53,1389,496,N/D
+19,Huipulco – Toriello Guerra,Tlalpan,0901200010445,Tlalpan,35,909,295,N/D
+19,Huipulco – Toriello Guerra,Tlalpan,0901200010182,Tlalpan,12,773,218,N/D
+19,Huipulco – Toriello Guerra,Tlalpan,090120001045A,Tlalpan,17,604,188,Bajo
+19,Huipulco – Toriello Guerra,Tlalpan,0901200010426,Tlalpan,22,461,141,N/D
+19,Huipulco – Toriello Guerra,Tlalpan,0900300011124,Coyoac�n,7,440,138,N/D
+19,Huipulco – Toriello Guerra,Tlalpan,0901200010411,Tlalpan,20,244,88,N/D
+19,Huipulco – Toriello Guerra,Tlalpan,0901200010695,Tlalpan,61,185,30,N/D
+19,Huipulco – Toriello Guerra,Tlalpan,0900300011660,Coyoac�n,4,140,42,N/D
+19,Huipulco – Toriello Guerra,Tlalpan,0901200010981,Tlalpan,4,89,25,Medio
+19,Huipulco – Toriello Guerra,Tlalpan,0901200010977,Tlalpan,33,85,33,N/D
+19,Huipulco – Toriello Guerra,Tlalpan,0901200010549,Tlalpan,2,70,22,Bajo
+19,Huipulco – Toriello Guerra,Tlalpan,0901200010534,Tlalpan,4,66,21,Bajo
+20,Jardin Balbuena – La Cruz,Venustiano Carranza,0901700010935,Venustiano Carranza,59,1823,724,Muy bajo
+20,Jardin Balbuena – La Cruz,Venustiano Carranza,0900600010274,Iztacalco,35,1762,534,Medio
+20,Jardin Balbuena – La Cruz,Venustiano Carranza,0901700011416,Venustiano Carranza,25,1745,488,Alto
+20,Jardin Balbuena – La Cruz,Venustiano Carranza,090170001144A,Venustiano Carranza,24,1341,506,Muy bajo
+20,Jardin Balbuena – La Cruz,Venustiano Carranza,0901700011079,Venustiano Carranza,44,1069,391,Muy bajo
+20,Jardin Balbuena – La Cruz,Venustiano Carranza,0900600010255,Iztacalco,9,606,174,Medio
+20,Jardin Balbuena – La Cruz,Venustiano Carranza,0901700011399,Venustiano Carranza,25,551,237,Bajo
+20,Jardin Balbuena – La Cruz,Venustiano Carranza,0901700010738,Venustiano Carranza,44,512,195,Muy bajo
+20,Jardin Balbuena – La Cruz,Venustiano Carranza,0901700011420,Venustiano Carranza,59,410,100,Alto
+20,Jardin Balbuena – La Cruz,Venustiano Carranza,0901700011346,Venustiano Carranza,28,393,136,Bajo
+20,Jardin Balbuena – La Cruz,Venustiano Carranza,0901700010742,Venustiano Carranza,21,391,154,Muy bajo
+20,Jardin Balbuena – La Cruz,Venustiano Carranza,0901700010719,Venustiano Carranza,16,343,141,Bajo
+20,Jardin Balbuena – La Cruz,Venustiano Carranza,0901700011083,Venustiano Carranza,26,332,107,Bajo
+20,Jardin Balbuena – La Cruz,Venustiano Carranza,090170001094A,Venustiano Carranza,13,141,59,Muy bajo
+20,Jardin Balbuena – La Cruz,Venustiano Carranza,0900600010293,Iztacalco,2,110,32,Alto
+20,Jardin Balbuena – La Cruz,Venustiano Carranza,0900600010132,Iztacalco,2,107,31,Medio
+20,Jardin Balbuena – La Cruz,Venustiano Carranza,0901700010920,Venustiano Carranza,52,107,29,Medio
+20,Jardin Balbuena – La Cruz,Venustiano Carranza,0901700010757,Venustiano Carranza,10,73,24,Muy bajo
+21,Atlampa – Arenal,Cuauhtémoc,0901500010184,Cuauht�moc,43,2571,810,Medio
+21,Atlampa – Arenal,Cuauhtémoc,0901500010076,Cuauht�moc,35,2316,915,Bajo
+21,Atlampa – Arenal,Cuauhtémoc,0900200010773,Azcapotzalco,39,1064,323,Bajo
+21,Atlampa – Arenal,Cuauhtémoc,0901500010042,Cuauht�moc,34,1035,370,Bajo
+21,Atlampa – Arenal,Cuauhtémoc,0900200010769,Azcapotzalco,18,912,307,Medio
+21,Atlampa – Arenal,Cuauhtémoc,0900200010858,Azcapotzalco,18,825,269,Bajo
+21,Atlampa – Arenal,Cuauhtémoc,0901500010061,Cuauht�moc,44,650,257,Muy bajo
+21,Atlampa – Arenal,Cuauhtémoc,090150001017A,Cuauht�moc,6,331,112,Bajo
+21,Atlampa – Arenal,Cuauhtémoc,0901500010216,Cuauht�moc,19,273,111,Muy bajo
+21,Atlampa – Arenal,Cuauhtémoc,0900200010788,Azcapotzalco,10,262,87,Bajo
+21,Atlampa – Arenal,Cuauhtémoc,0901500010199,Cuauht�moc,38,186,78,Muy bajo
+21,Atlampa – Arenal,Cuauhtémoc,0900200010542,Azcapotzalco,5,149,71,Medio
+21,Atlampa – Arenal,Cuauhtémoc,0901500010057,Cuauht�moc,28,2,1,Alto
+22,Mixcoac – Credito Constructor,Benito Juárez,0901400010933,Benito Ju�rez,51,1461,644,N/D
+22,Mixcoac – Credito Constructor,Benito Juárez,0901000010648,�lvaro Obreg�n,67,1089,479,N/D
+22,Mixcoac – Credito Constructor,Benito Juárez,0901400010793,Benito Ju�rez,25,928,423,N/D
+22,Mixcoac – Credito Constructor,Benito Juárez,0901400010929,Benito Ju�rez,27,888,408,N/D
+22,Mixcoac – Credito Constructor,Benito Juárez,0901400010685,Benito Ju�rez,21,823,317,N/D
+22,Mixcoac – Credito Constructor,Benito Juárez,090140001069A,Benito Ju�rez,45,775,370,N/D
+22,Mixcoac – Credito Constructor,Benito Juárez,0901400010897,Benito Ju�rez,30,448,188,N/D
+22,Mixcoac – Credito Constructor,Benito Juárez,0901000010525,�lvaro Obreg�n,16,377,127,N/D
+22,Mixcoac – Credito Constructor,Benito Juárez,0901400010914,Benito Ju�rez,12,251,134,N/D
+22,Mixcoac – Credito Constructor,Benito Juárez,0901000011006,�lvaro Obreg�n,7,199,64,N/D
+22,Mixcoac – Credito Constructor,Benito Juárez,0901400010702,Benito Ju�rez,4,170,73,N/D
+22,Mixcoac – Credito Constructor,Benito Juárez,0901400010882,Benito Ju�rez,5,136,62,N/D
+22,Mixcoac – Credito Constructor,Benito Juárez,0901400010806,Benito Ju�rez,3,132,61,N/D
+22,Mixcoac – Credito Constructor,Benito Juárez,0901400010717,Benito Ju�rez,9,119,50,N/D
+22,Mixcoac – Credito Constructor,Benito Juárez,0900300010018,Coyoac�n,5,83,31,N/D
+22,Mixcoac – Credito Constructor,Benito Juárez,0901400010967,Benito Ju�rez,7,42,14,N/D
+22,Mixcoac – Credito Constructor,Benito Juárez,0901000010811,�lvaro Obreg�n,4,39,16,N/D
+23,Granjas México – Granjas Mexico,Iztacalco,0900600011094,Iztacalco,28,1042,357,Bajo
+23,Granjas México – Granjas Mexico,Iztacalco,0900600010452,Iztacalco,43,904,264,Medio
+23,Granjas México – Granjas Mexico,Iztacalco,090170001144A,Venustiano Carranza,16,873,330,Muy bajo
+23,Granjas México – Granjas Mexico,Iztacalco,0901700011242,Venustiano Carranza,19,748,244,Medio
+23,Granjas México – Granjas Mexico,Iztacalco,0900600010679,Iztacalco,25,696,194,Medio
+23,Granjas México – Granjas Mexico,Iztacalco,0900600010132,Iztacalco,13,612,180,Medio
+23,Granjas México – Granjas Mexico,Iztacalco,0901700011454,Venustiano Carranza,28,478,171,Muy bajo
+23,Granjas México – Granjas Mexico,Iztacalco,0901700011191,Venustiano Carranza,16,371,112,Medio
+23,Granjas México – Granjas Mexico,Iztacalco,0901700011219,Venustiano Carranza,16,359,112,Bajo
+23,Granjas México – Granjas Mexico,Iztacalco,0901700011168,Venustiano Carranza,17,356,114,Bajo
+23,Granjas México – Granjas Mexico,Iztacalco,0901700011223,Venustiano Carranza,10,339,108,Medio
+23,Granjas México – Granjas Mexico,Iztacalco,0901700011172,Venustiano Carranza,10,284,91,Medio
+23,Granjas México – Granjas Mexico,Iztacalco,0901700011187,Venustiano Carranza,11,265,89,Bajo
+23,Granjas México – Granjas Mexico,Iztacalco,0900600010630,Iztacalco,8,196,56,Medio
+23,Granjas México – Granjas Mexico,Iztacalco,0901700011384,Venustiano Carranza,11,159,56,Muy bajo
+23,Granjas México – Granjas Mexico,Iztacalco,090060001065A,Iztacalco,7,147,38,Medio
+23,Granjas México – Granjas Mexico,Iztacalco,0900600010151,Iztacalco,9,25,0,Muy bajo
+23,Granjas México – Granjas Mexico,Iztacalco,0900600010467,Iztacalco,41,7,1,Medio
+23,Granjas México – Granjas Mexico,Iztacalco,0900600010147,Iztacalco,38,0,0,N/D
+23,Granjas México – Granjas Mexico,Iztacalco,0901700011435,Venustiano Carranza,20,0,0,N/D
+24,Barrio Santa Barbara – Sector Popular,Iztapalapa,0900700015431,Iztapalapa,74,1522,584,Bajo
+24,Barrio Santa Barbara – Sector Popular,Iztapalapa,0900700012460,Iztapalapa,37,1329,391,Muy alto
+24,Barrio Santa Barbara – Sector Popular,Iztapalapa,0900700010534,Iztapalapa,25,1090,334,Bajo
+24,Barrio Santa Barbara – Sector Popular,Iztapalapa,090070001038A,Iztapalapa,19,1039,278,Alto
+24,Barrio Santa Barbara – Sector Popular,Iztapalapa,0900700010695,Iztapalapa,25,825,274,Medio
+24,Barrio Santa Barbara – Sector Popular,Iztapalapa,0900700010680,Iztapalapa,26,730,266,Medio
+24,Barrio Santa Barbara – Sector Popular,Iztapalapa,0900700015446,Iztapalapa,19,696,229,Bajo
+24,Barrio Santa Barbara – Sector Popular,Iztapalapa,0900700010676,Iztapalapa,26,667,242,Bajo
+24,Barrio Santa Barbara – Sector Popular,Iztapalapa,0900700010708,Iztapalapa,15,637,200,Medio
+24,Barrio Santa Barbara – Sector Popular,Iztapalapa,0900700012456,Iztapalapa,14,532,163,Muy alto
+24,Barrio Santa Barbara – Sector Popular,Iztapalapa,0900700010375,Iztapalapa,7,511,130,Alto
+24,Barrio Santa Barbara – Sector Popular,Iztapalapa,0900700015287,Iztapalapa,10,348,138,Bajo
+24,Barrio Santa Barbara – Sector Popular,Iztapalapa,0900700015272,Iztapalapa,5,162,51,Medio
+24,Barrio Santa Barbara – Sector Popular,Iztapalapa,0900700012526,Iztapalapa,12,140,51,Muy bajo
+24,Barrio Santa Barbara – Sector Popular,Iztapalapa,0900700010515,Iztapalapa,1,91,29,Bajo
+25,Agricola Oriental – Juan Escutia,Iztacalco,0900600010217,Iztacalco,42,2877,1044,Medio
+25,Agricola Oriental – Juan Escutia,Iztacalco,0900600010363,Iztacalco,42,2422,752,Medio
+25,Agricola Oriental – Juan Escutia,Iztacalco,0900700010017,Iztapalapa,31,1849,568,Alto
+25,Agricola Oriental – Juan Escutia,Iztacalco,0900700010036,Iztapalapa,15,1450,433,Medio
+25,Agricola Oriental – Juan Escutia,Iztacalco,0900600010202,Iztacalco,27,1412,426,Medio
+25,Agricola Oriental – Juan Escutia,Iztacalco,0900600010128,Iztacalco,21,1116,369,Medio
+25,Agricola Oriental – Juan Escutia,Iztacalco,0900700010021,Iztapalapa,15,1101,329,Alto
+25,Agricola Oriental – Juan Escutia,Iztacalco,0900700010040,Iztapalapa,10,388,110,Alto
+25,Agricola Oriental – Juan Escutia,Iztacalco,0900600010109,Iztacalco,4,188,62,Medio
+25,Agricola Oriental – Juan Escutia,Iztacalco,0900700010074,Iztapalapa,3,81,21,Alto
+26,Del Lago – Americas Unidas,Benito Juárez,0901400010651,Benito Ju�rez,31,1945,742,Muy bajo
+26,Del Lago – Americas Unidas,Benito Juárez,0901400010670,Benito Ju�rez,29,1447,570,Muy bajo
+26,Del Lago – Americas Unidas,Benito Juárez,0901400010539,Benito Ju�rez,40,1104,384,Muy bajo
+26,Del Lago – Americas Unidas,Benito Juárez,0901400010308,Benito Ju�rez,28,1063,442,Muy bajo
+26,Del Lago – Americas Unidas,Benito Juárez,0901400010524,Benito Ju�rez,27,869,319,Muy bajo
+26,Del Lago – Americas Unidas,Benito Juárez,0901400010492,Benito Ju�rez,34,840,349,Muy bajo
+26,Del Lago – Americas Unidas,Benito Juárez,0901400010666,Benito Ju�rez,28,787,310,Muy bajo
+26,Del Lago – Americas Unidas,Benito Juárez,090140001051A,Benito Ju�rez,19,567,195,Bajo
+26,Del Lago – Americas Unidas,Benito Juárez,0901400010505,Benito Ju�rez,20,537,215,Muy bajo
+26,Del Lago – Americas Unidas,Benito Juárez,0900700010498,Iztapalapa,6,387,123,Medio
+26,Del Lago – Americas Unidas,Benito Juárez,0900700010483,Iztapalapa,4,323,109,Medio
+26,Del Lago – Americas Unidas,Benito Juárez,0901400010331,Benito Ju�rez,10,283,106,Muy bajo
+26,Del Lago – Americas Unidas,Benito Juárez,0901400010327,Benito Ju�rez,7,120,44,Muy bajo
+26,Del Lago – Americas Unidas,Benito Juárez,0901400010789,Benito Ju�rez,3,72,28,Muy bajo
+27,Ex Hacienda Coapa – San Ignacio,Coyoacán,0900300011425,Coyoac�n,38,2643,757,Medio
+27,Ex Hacienda Coapa – San Ignacio,Coyoacán,0900300011410,Coyoac�n,23,865,322,Bajo
+27,Ex Hacienda Coapa – San Ignacio,Coyoacán,0900300011124,Coyoac�n,12,818,257,N/D
+27,Ex Hacienda Coapa – San Ignacio,Coyoacán,0900300011020,Coyoac�n,15,490,168,N/D
+27,Ex Hacienda Coapa – San Ignacio,Coyoacán,090120001045A,Tlalpan,13,436,136,Bajo
+27,Ex Hacienda Coapa – San Ignacio,Coyoacán,0900300011675,Coyoac�n,10,401,127,Bajo
+27,Ex Hacienda Coapa – San Ignacio,Coyoacán,0901200010197,Tlalpan,14,324,110,Muy bajo
+27,Ex Hacienda Coapa – San Ignacio,Coyoacán,090030001168A,Coyoac�n,15,276,110,Muy bajo
+27,Ex Hacienda Coapa – San Ignacio,Coyoacán,0901200010445,Tlalpan,5,137,45,N/D
+27,Ex Hacienda Coapa – San Ignacio,Coyoacán,090120001020A,Tlalpan,3,49,16,Muy bajo
+28,Juan Gonzalez Romero – El Risco CTM,Gustavo A. Madero,0900500012682,Gustavo A. Madero,37,2022,584,Medio
+28,Juan Gonzalez Romero – El Risco CTM,Gustavo A. Madero,0900500012644,Gustavo A. Madero,77,1783,516,N/D
+28,Juan Gonzalez Romero – El Risco CTM,Gustavo A. Madero,0900500012663,Gustavo A. Madero,60,1720,500,N/D
+28,Juan Gonzalez Romero – El Risco CTM,Gustavo A. Madero,0900500010703,Gustavo A. Madero,10,786,225,Medio
+28,Juan Gonzalez Romero – El Risco CTM,Gustavo A. Madero,0900500012659,Gustavo A. Madero,31,723,215,N/D
+28,Juan Gonzalez Romero – El Risco CTM,Gustavo A. Madero,0900500010826,Gustavo A. Madero,17,710,206,Alto
+28,Juan Gonzalez Romero – El Risco CTM,Gustavo A. Madero,0900500012697,Gustavo A. Madero,21,661,207,Medio
+28,Juan Gonzalez Romero – El Risco CTM,Gustavo A. Madero,0900500010830,Gustavo A. Madero,10,451,128,Medio
+28,Juan Gonzalez Romero – El Risco CTM,Gustavo A. Madero,090050001263A,Gustavo A. Madero,5,122,36,N/D
+29,Doctores – Juarez,Cuauhtémoc,0901500010875,Cuauht�moc,39,3216,1342,Bajo
+29,Doctores – Juarez,Cuauhtémoc,0901500011036,Cuauht�moc,16,992,384,Muy bajo
+29,Doctores – Juarez,Cuauhtémoc,0901500011534,Cuauht�moc,26,792,307,Bajo
+29,Doctores – Juarez,Cuauhtémoc,0901500010964,Cuauht�moc,20,701,260,Medio
+29,Doctores – Juarez,Cuauhtémoc,0901500010860,Cuauht�moc,35,692,273,Bajo
+29,Doctores – Juarez,Cuauhtémoc,090150001088A,Cuauht�moc,23,518,186,Medio
+29,Doctores – Juarez,Cuauhtémoc,0901500011017,Cuauht�moc,9,443,202,Muy bajo
+29,Doctores – Juarez,Cuauhtémoc,0901500010856,Cuauht�moc,6,175,86,Muy bajo
+29,Doctores – Juarez,Cuauhtémoc,0901500011040,Cuauht�moc,3,141,50,Bajo
+30,Tlaxpana – Veronica Anzures,Miguel Hidalgo,0901600010213,Miguel Hidalgo,21,1683,658,Bajo
+30,Tlaxpana – Veronica Anzures,Miguel Hidalgo,090160001050A,Miguel Hidalgo,30,1471,559,Bajo
+30,Tlaxpana – Veronica Anzures,Miguel Hidalgo,0901500010678,Cuauht�moc,17,1468,632,Muy bajo
+30,Tlaxpana – Veronica Anzures,Miguel Hidalgo,0901500010822,Cuauht�moc,23,936,572,Muy bajo
+30,Tlaxpana – Veronica Anzures,Miguel Hidalgo,0901600010603,Miguel Hidalgo,38,899,484,N/D
+30,Tlaxpana – Veronica Anzures,Miguel Hidalgo,0901600010711,Miguel Hidalgo,26,756,377,Muy bajo
+30,Tlaxpana – Veronica Anzures,Miguel Hidalgo,0901500010926,Cuauht�moc,23,699,414,Muy bajo
+30,Tlaxpana – Veronica Anzures,Miguel Hidalgo,090160001029A,Miguel Hidalgo,2,152,65,N/D
+30,Tlaxpana – Veronica Anzures,Miguel Hidalgo,0901500010790,Cuauht�moc,5,140,83,Muy bajo
+30,Tlaxpana – Veronica Anzures,Miguel Hidalgo,0901500010593,Cuauht�moc,1,55,21,Muy bajo
+30,Tlaxpana – Veronica Anzures,Miguel Hidalgo,0901600010088,Miguel Hidalgo,3,4,2,Muy bajo
+31,Carola – Santa Maria Nonoalco,Benito Juárez,0901000010135,�lvaro Obreg�n,22,2349,952,N/D
+31,Carola – Santa Maria Nonoalco,Benito Juárez,0901400010346,Benito Ju�rez,38,1565,799,N/D
+31,Carola – Santa Maria Nonoalco,Benito Juárez,0901400010543,Benito Ju�rez,20,857,402,N/D
+31,Carola – Santa Maria Nonoalco,Benito Juárez,0901000010421,�lvaro Obreg�n,12,706,182,N/D
+31,Carola – Santa Maria Nonoalco,Benito Juárez,0901400010365,Benito Ju�rez,33,524,235,N/D
+31,Carola – Santa Maria Nonoalco,Benito Juárez,0901400010558,Benito Ju�rez,32,517,224,N/D
+31,Carola – Santa Maria Nonoalco,Benito Juárez,0901400010562,Benito Ju�rez,14,468,212,N/D
+31,Carola – Santa Maria Nonoalco,Benito Juárez,0901000012150,�lvaro Obreg�n,6,255,95,N/D
+32,Juan Escutia – Chinampac de Juarez,Iztapalapa,0900700010286,Iztapalapa,40,984,279,Medio
+32,Juan Escutia – Chinampac de Juarez,Iztapalapa,0900700013562,Iztapalapa,52,938,263,Alto
+32,Juan Escutia – Chinampac de Juarez,Iztapalapa,0900700010178,Iztapalapa,29,879,280,Alto
+32,Juan Escutia – Chinampac de Juarez,Iztapalapa,0900700012386,Iztapalapa,19,816,234,Alto
+32,Juan Escutia – Chinampac de Juarez,Iztapalapa,0900700010445,Iztapalapa,17,649,182,Alto
+32,Juan Escutia – Chinampac de Juarez,Iztapalapa,0900700010074,Iztapalapa,24,634,168,Alto
+32,Juan Escutia – Chinampac de Juarez,Iztapalapa,0900700013577,Iztapalapa,28,631,166,Alto
+32,Juan Escutia – Chinampac de Juarez,Iztapalapa,0900700010089,Iztapalapa,21,508,145,Alto
+32,Juan Escutia – Chinampac de Juarez,Iztapalapa,0900700010271,Iztapalapa,8,390,112,Alto
+32,Juan Escutia – Chinampac de Juarez,Iztapalapa,0900700013558,Iztapalapa,11,160,47,Alto
+32,Juan Escutia – Chinampac de Juarez,Iztapalapa,0900700010040,Iztapalapa,4,137,39,Alto
+32,Juan Escutia – Chinampac de Juarez,Iztapalapa,0900700013613,Iztapalapa,9,119,38,Medio
+32,Juan Escutia – Chinampac de Juarez,Iztapalapa,0900700015592,Iztapalapa,6,115,33,Medio
+33,Moctezuma 2da. sección – Simon Bolivar,Venustiano Carranza,0901700010545,Venustiano Carranza,52,1734,603,Bajo
+33,Moctezuma 2da. sección – Simon Bolivar,Venustiano Carranza,0901700010437,Venustiano Carranza,28,1047,303,Medio
+33,Moctezuma 2da. sección – Simon Bolivar,Venustiano Carranza,0901700010441,Venustiano Carranza,36,903,433,Muy bajo
+33,Moctezuma 2da. sección – Simon Bolivar,Venustiano Carranza,0901700010422,Venustiano Carranza,13,822,253,Medio
+33,Moctezuma 2da. sección – Simon Bolivar,Venustiano Carranza,0901700010653,Venustiano Carranza,17,784,253,Bajo
+33,Moctezuma 2da. sección – Simon Bolivar,Venustiano Carranza,0901700010526,Venustiano Carranza,11,544,196,Bajo
+33,Moctezuma 2da. sección – Simon Bolivar,Venustiano Carranza,0901700010530,Venustiano Carranza,26,500,176,Bajo
+33,Moctezuma 2da. sección – Simon Bolivar,Venustiano Carranza,0901700010649,Venustiano Carranza,7,367,117,Medio
+33,Moctezuma 2da. sección – Simon Bolivar,Venustiano Carranza,0901700010418,Venustiano Carranza,9,236,66,Medio
+34,Los Cipreses – Barrio San Lucas,Iztapalapa,0900700010962,Iztapalapa,20,1534,439,Alto
+34,Los Cipreses – Barrio San Lucas,Iztapalapa,0900700011227,Iztapalapa,22,1158,338,Medio
+34,Los Cipreses – Barrio San Lucas,Iztapalapa,0900700010977,Iztapalapa,14,893,253,Medio
+34,Los Cipreses – Barrio San Lucas,Iztapalapa,0900700011195,Iztapalapa,16,533,190,Bajo
+34,Los Cipreses – Barrio San Lucas,Iztapalapa,0900700010958,Iztapalapa,9,493,158,Medio
+34,Los Cipreses – Barrio San Lucas,Iztapalapa,0900700013740,Iztapalapa,11,445,142,Medio
+34,Los Cipreses – Barrio San Lucas,Iztapalapa,0900700011180,Iztapalapa,15,306,100,Medio
+34,Los Cipreses – Barrio San Lucas,Iztapalapa,0900700011208,Iztapalapa,21,175,55,Medio
+34,Los Cipreses – Barrio San Lucas,Iztapalapa,0900700010746,Iztapalapa,2,164,43,Alto
+34,Los Cipreses – Barrio San Lucas,Iztapalapa,0900700010727,Iztapalapa,5,115,43,Bajo
+35,Jardin Balbuena – 7 de Julio,Venustiano Carranza,0901700010634,Venustiano Carranza,43,1567,532,Bajo
+35,Jardin Balbuena – 7 de Julio,Venustiano Carranza,0901700010615,Venustiano Carranza,59,965,340,Muy bajo
+35,Jardin Balbuena – 7 de Julio,Venustiano Carranza,0901700010776,Venustiano Carranza,31,623,225,Muy bajo
+35,Jardin Balbuena – 7 de Julio,Venustiano Carranza,0901700010742,Venustiano Carranza,34,615,242,Muy bajo
+35,Jardin Balbuena – 7 de Julio,Venustiano Carranza,090170001062A,Venustiano Carranza,32,597,207,Medio
+35,Jardin Balbuena – 7 de Julio,Venustiano Carranza,0901700010526,Venustiano Carranza,11,530,191,Bajo
+35,Jardin Balbuena – 7 de Julio,Venustiano Carranza,0901700010600,Venustiano Carranza,24,404,151,Muy bajo
+35,Jardin Balbuena – 7 de Julio,Venustiano Carranza,0901700010761,Venustiano Carranza,29,373,133,Bajo
+35,Jardin Balbuena – 7 de Julio,Venustiano Carranza,0901700010780,Venustiano Carranza,7,292,97,Bajo
+35,Jardin Balbuena – 7 de Julio,Venustiano Carranza,0901700010507,Venustiano Carranza,6,124,46,Medio
+35,Jardin Balbuena – 7 de Julio,Venustiano Carranza,0901700010723,Venustiano Carranza,5,54,17,Bajo
+35,Jardin Balbuena – 7 de Julio,Venustiano Carranza,0901700010757,Venustiano Carranza,4,30,10,Muy bajo
+35,Jardin Balbuena – 7 de Julio,Venustiano Carranza,0901700010511,Venustiano Carranza,42,4,0,Medio
+35,Jardin Balbuena – 7 de Julio,Venustiano Carranza,0901700010598,Venustiano Carranza,13,0,0,N/D
+36,San Juan de Aragon,Gustavo A. Madero,0900500012485,Gustavo A. Madero,24,1620,459,Medio
+36,San Juan de Aragon,Gustavo A. Madero,0900500012470,Gustavo A. Madero,26,1577,462,Medio
+36,San Juan de Aragon,Gustavo A. Madero,0900500012466,Gustavo A. Madero,27,882,253,Medio
+36,San Juan de Aragon,Gustavo A. Madero,0900500012447,Gustavo A. Madero,29,813,234,Bajo
+36,San Juan de Aragon,Gustavo A. Madero,0900500012451,Gustavo A. Madero,24,800,238,Bajo
+36,San Juan de Aragon,Gustavo A. Madero,0900500012432,Gustavo A. Madero,23,628,179,Bajo
+36,San Juan de Aragon,Gustavo A. Madero,0900500012428,Gustavo A. Madero,21,557,144,Medio
+36,San Juan de Aragon,Gustavo A. Madero,0901700010140,Venustiano Carranza,1,0,0,N/D
+37,Lomas de Virreyes – Bosque de Chapultepec 3ra. sección,Miguel Hidalgo,0901600010637,Miguel Hidalgo,17,589,249,N/D
+37,Lomas de Virreyes – Bosque de Chapultepec 3ra. sección,Miguel Hidalgo,0901600010849,Miguel Hidalgo,41,420,179,N/D
+37,Lomas de Virreyes – Bosque de Chapultepec 3ra. sección,Miguel Hidalgo,0901600010730,Miguel Hidalgo,12,369,176,N/D
+37,Lomas de Virreyes – Bosque de Chapultepec 3ra. sección,Miguel Hidalgo,0901600010622,Miguel Hidalgo,3,129,51,N/D
+37,Lomas de Virreyes – Bosque de Chapultepec 3ra. sección,Miguel Hidalgo,0901600010745,Miguel Hidalgo,3,91,41,N/D
+37,Lomas de Virreyes – Bosque de Chapultepec 3ra. sección,Miguel Hidalgo,0901600011014,Miguel Hidalgo,12,27,10,N/D
+37,Lomas de Virreyes – Bosque de Chapultepec 3ra. sección,Miguel Hidalgo,0901600010798,Miguel Hidalgo,9,24,12,N/D
+38,Del Valle Centro – Narvarte Poniente,Benito Juárez,0901400010420,Benito Ju�rez,26,1289,558,Muy bajo
+38,Del Valle Centro – Narvarte Poniente,Benito Juárez,0901400010628,Benito Ju�rez,18,919,367,Muy bajo
+38,Del Valle Centro – Narvarte Poniente,Benito Juárez,0901400010416,Benito Ju�rez,26,719,328,Muy bajo
+38,Del Valle Centro – Narvarte Poniente,Benito Juárez,090140001076A,Benito Ju�rez,20,639,277,Muy bajo
+38,Del Valle Centro – Narvarte Poniente,Benito Juárez,0901400010257,Benito Ju�rez,9,638,265,Muy bajo
+38,Del Valle Centro – Narvarte Poniente,Benito Juárez,0901400010613,Benito Ju�rez,9,452,199,Muy bajo
+38,Del Valle Centro – Narvarte Poniente,Benito Juárez,0901400010238,Benito Ju�rez,4,270,130,Muy bajo
+38,Del Valle Centro – Narvarte Poniente,Benito Juárez,0901400010242,Benito Ju�rez,3,124,57,Muy bajo
+39,Año de Juarez – U. H. Mirasoles,Iztapalapa,090070001198A,Iztapalapa,28,1687,505,Alto
+39,Año de Juarez – U. H. Mirasoles,Iztapalapa,0900700013897,Iztapalapa,33,1387,378,Medio
+39,Año de Juarez – U. H. Mirasoles,Iztapalapa,090070001390A,Iztapalapa,17,701,197,Medio
+39,Año de Juarez – U. H. Mirasoles,Iztapalapa,0900700013914,Iztapalapa,12,639,177,Medio
+39,Año de Juarez – U. H. Mirasoles,Iztapalapa,0900700011975,Iztapalapa,16,532,208,Bajo
+39,Año de Juarez – U. H. Mirasoles,Iztapalapa,0900700011960,Iztapalapa,13,524,161,Medio
+39,Año de Juarez – U. H. Mirasoles,Iztapalapa,0900700015357,Iztapalapa,10,293,84,Medio
+39,Año de Juarez – U. H. Mirasoles,Iztapalapa,0900700015361,Iztapalapa,7,148,37,Bajo
+40,San Andres Tomatlan – San Francisco Culhuacan,Iztapalapa,0900700011848,Iztapalapa,50,1653,427,Medio
+40,San Andres Tomatlan – San Francisco Culhuacan,Iztapalapa,0900700011852,Iztapalapa,26,1352,354,Alto
+40,San Andres Tomatlan – San Francisco Culhuacan,Iztapalapa,0900300011317,Coyoac�n,37,1009,302,Bajo
+40,San Andres Tomatlan – San Francisco Culhuacan,Iztapalapa,0900300011764,Coyoac�n,31,972,307,Bajo
+40,San Andres Tomatlan – San Francisco Culhuacan,Iztapalapa,0900700011833,Iztapalapa,24,855,219,Medio
+40,San Andres Tomatlan – San Francisco Culhuacan,Iztapalapa,0900700011778,Iztapalapa,3,201,59,Medio
+40,San Andres Tomatlan – San Francisco Culhuacan,Iztapalapa,0900300010605,Coyoac�n,3,126,35,Alto
+40,San Andres Tomatlan – San Francisco Culhuacan,Iztapalapa,0900700011566,Iztapalapa,1,104,30,Medio
+41,Tierra Nueva – Santa Maria Tepepan,Xochimilco,0901300010160,Xochimilco,34,1476,468,Muy bajo
+41,Tierra Nueva – Santa Maria Tepepan,Xochimilco,0901300011050,Xochimilco,17,762,210,Alto
+41,Tierra Nueva – Santa Maria Tepepan,Xochimilco,0901300010086,Xochimilco,27,707,233,Bajo
+41,Tierra Nueva – Santa Maria Tepepan,Xochimilco,0901300010211,Xochimilco,6,269,76,Medio
+41,Tierra Nueva – Santa Maria Tepepan,Xochimilco,0901300010207,Xochimilco,9,268,88,Muy bajo
+41,Tierra Nueva – Santa Maria Tepepan,Xochimilco,090130001107A,Xochimilco,5,195,61,Bajo
+41,Tierra Nueva – Santa Maria Tepepan,Xochimilco,0901300010688,Xochimilco,1,70,18,Alto
+41,Tierra Nueva – Santa Maria Tepepan,Xochimilco,0901300010175,Xochimilco,2,13,4,Muy bajo
+42,Tlalpan Centro – Barrio de la Fama,Tlalpan,0901200010375,Tlalpan,59,1152,412,N/D
+42,Tlalpan Centro – Barrio de la Fama,Tlalpan,0901200010680,Tlalpan,27,442,161,N/D
+42,Tlalpan Centro – Barrio de la Fama,Tlalpan,0901200010144,Tlalpan,22,381,116,N/D
+42,Tlalpan Centro – Barrio de la Fama,Tlalpan,0901200010360,Tlalpan,9,368,125,N/D
+42,Tlalpan Centro – Barrio de la Fama,Tlalpan,0901200011903,Tlalpan,16,232,78,N/D
+42,Tlalpan Centro – Barrio de la Fama,Tlalpan,090120001038A,Tlalpan,9,105,17,N/D
+42,Tlalpan Centro – Barrio de la Fama,Tlalpan,0901200010924,Tlalpan,2,90,32,N/D
+42,Tlalpan Centro – Barrio de la Fama,Tlalpan,0901200010958,Tlalpan,5,73,21,N/D
+43,Barrio del Niño Jesus – Belisario Dominguez,Tlalpan,0901200010962,Tlalpan,45,1022,280,N/D
+43,Barrio del Niño Jesus – Belisario Dominguez,Tlalpan,090120001102A,Tlalpan,28,888,311,N/D
+43,Barrio del Niño Jesus – Belisario Dominguez,Tlalpan,0901200011034,Tlalpan,27,317,108,N/D
+43,Barrio del Niño Jesus – Belisario Dominguez,Tlalpan,0901200010958,Tlalpan,11,180,52,N/D
+43,Barrio del Niño Jesus – Belisario Dominguez,Tlalpan,0901200010426,Tlalpan,6,135,41,N/D
+43,Barrio del Niño Jesus – Belisario Dominguez,Tlalpan,0901200010943,Tlalpan,2,39,12,N/D
+44,Conjunto Residencial Pedregal – Popular Santa Teresa,Tlalpan,0900800010495,La Magdalena Contreras,17,673,190,N/D
+44,Conjunto Residencial Pedregal – Popular Santa Teresa,Tlalpan,0901200012066,Tlalpan,17,605,217,N/D
+44,Conjunto Residencial Pedregal – Popular Santa Teresa,Tlalpan,0900800010283,La Magdalena Contreras,11,495,162,N/D
+44,Conjunto Residencial Pedregal – Popular Santa Teresa,Tlalpan,0901200010017,Tlalpan,20,382,163,N/D
+44,Conjunto Residencial Pedregal – Popular Santa Teresa,Tlalpan,0901200010021,Tlalpan,23,151,45,N/D
+44,Conjunto Residencial Pedregal – Popular Santa Teresa,Tlalpan,0901000011307,�lvaro Obreg�n,7,143,43,N/D
+44,Conjunto Residencial Pedregal – Popular Santa Teresa,Tlalpan,0901200012070,Tlalpan,5,113,41,N/D
+44,Conjunto Residencial Pedregal – Popular Santa Teresa,Tlalpan,090100001128A,�lvaro Obreg�n,1,19,7,N/D
+45,Buenavista – Atlampa,Cuauhtémoc,0901500010485,Cuauht�moc,23,2313,933,Bajo
+45,Buenavista – Atlampa,Cuauhtémoc,0901500010470,Cuauht�moc,19,1197,476,Bajo
+45,Buenavista – Atlampa,Cuauhtémoc,0901500010184,Cuauht�moc,5,322,102,Medio
+45,Buenavista – Atlampa,Cuauhtémoc,090150001049A,Cuauht�moc,19,286,107,Bajo
+45,Buenavista – Atlampa,Cuauhtémoc,0901500010606,Cuauht�moc,5,246,101,Muy bajo
+45,Buenavista – Atlampa,Cuauhtémoc,0901500010199,Cuauht�moc,47,228,95,Muy bajo
+45,Buenavista – Atlampa,Cuauhtémoc,0901500010502,Cuauht�moc,2,211,78,Bajo
+46,Infonavit Ignacio Chavez – Granjas Coapa,Tlalpan,0901200011975,Tlalpan,27,1241,437,Muy bajo
+46,Infonavit Ignacio Chavez – Granjas Coapa,Tlalpan,0901200011994,Tlalpan,20,651,212,Muy bajo
+46,Infonavit Ignacio Chavez – Granjas Coapa,Tlalpan,090120001198A,Tlalpan,33,554,185,Bajo
+46,Infonavit Ignacio Chavez – Granjas Coapa,Tlalpan,0901200010498,Tlalpan,5,153,56,Muy bajo
+46,Infonavit Ignacio Chavez – Granjas Coapa,Tlalpan,0901300010052,Xochimilco,5,7,2,Muy alto
+46,Infonavit Ignacio Chavez – Granjas Coapa,Tlalpan,0901300011243,Xochimilco,7,4,2,Muy bajo
+46,Infonavit Ignacio Chavez – Granjas Coapa,Tlalpan,0901300011277,Xochimilco,1,0,0,Bajo
+47,Centro – Tabacalera,Cuauhtémoc,0901500010714,Cuauht�moc,35,950,460,Muy bajo
+47,Centro – Tabacalera,Cuauhtémoc,0901500010610,Cuauht�moc,8,750,282,Bajo
+47,Centro – Tabacalera,Cuauhtémoc,0901500010625,Cuauht�moc,32,451,182,Medio
+47,Centro – Tabacalera,Cuauhtémoc,0901500010856,Cuauht�moc,7,215,105,Muy bajo
+47,Centro – Tabacalera,Cuauhtémoc,0901500010860,Cuauht�moc,6,116,46,Bajo
+47,Centro – Tabacalera,Cuauhtémoc,090150001070A,Cuauht�moc,4,83,42,Bajo
+47,Centro – Tabacalera,Cuauhtémoc,0901500010803,Cuauht�moc,11,66,66,Muy bajo
+47,Centro – Tabacalera,Cuauhtémoc,0901500010733,Cuauht�moc,17,56,32,Muy bajo
+47,Centro – Tabacalera,Cuauhtémoc,0901500010729,Cuauht�moc,39,6,4,Bajo
+48,U. H. Vicente Guerrero,Iztapalapa,0900700011049,Iztapalapa,48,2220,600,Alto
+48,U. H. Vicente Guerrero,Iztapalapa,090070001472A,Iztapalapa,29,1565,399,Muy alto
+48,U. H. Vicente Guerrero,Iztapalapa,0900700015200,Iztapalapa,15,779,186,Muy alto
+48,U. H. Vicente Guerrero,Iztapalapa,0900700011034,Iztapalapa,6,393,119,Medio
+49,La Joya – Santa Ursula Xitla,Tlalpan,0901200011104,Tlalpan,22,685,211,N/D
+49,La Joya – Santa Ursula Xitla,Tlalpan,0901200011091,Tlalpan,57,602,272,N/D
+49,La Joya – Santa Ursula Xitla,Tlalpan,0901200011015,Tlalpan,32,541,170,N/D
+49,La Joya – Santa Ursula Xitla,Tlalpan,0901200010939,Tlalpan,12,389,137,N/D
+49,La Joya – Santa Ursula Xitla,Tlalpan,0901200011072,Tlalpan,4,344,105,N/D
+49,La Joya – Santa Ursula Xitla,Tlalpan,090120001102A,Tlalpan,9,283,99,N/D
+49,La Joya – Santa Ursula Xitla,Tlalpan,0901200010943,Tlalpan,6,164,51,N/D
+49,La Joya – Santa Ursula Xitla,Tlalpan,0901200011123,Tlalpan,4,160,46,N/D
+49,La Joya – Santa Ursula Xitla,Tlalpan,0901200012244,Tlalpan,4,90,33,N/D
+50,Heroes de Padierna – Lomas de Padierna,Tlalpan,0901200010642,Tlalpan,34,893,256,N/D
+50,Heroes de Padierna – Lomas de Padierna,Tlalpan,0901200010820,Tlalpan,24,776,222,N/D
+50,Heroes de Padierna – Lomas de Padierna,Tlalpan,0901200010638,Tlalpan,15,452,129,N/D
+50,Heroes de Padierna – Lomas de Padierna,Tlalpan,0901200010835,Tlalpan,11,246,67,N/D
+50,Heroes de Padierna – Lomas de Padierna,Tlalpan,090120001084A,Tlalpan,9,205,60,N/D
+50,Heroes de Padierna – Lomas de Padierna,Tlalpan,0901200010657,Tlalpan,10,174,55,N/D
+51,Popotla – Pueblo Tacuba,Miguel Hidalgo,0901600010158,Miguel Hidalgo,44,1486,659,N/D
+51,Popotla – Pueblo Tacuba,Miguel Hidalgo,0901600010177,Miguel Hidalgo,18,1295,525,N/D
+51,Popotla – Pueblo Tacuba,Miguel Hidalgo,0901600010162,Miguel Hidalgo,18,854,310,N/D
+51,Popotla – Pueblo Tacuba,Miguel Hidalgo,0901600010270,Miguel Hidalgo,7,598,210,N/D
+51,Popotla – Pueblo Tacuba,Miguel Hidalgo,0901600010054,Miguel Hidalgo,5,238,99,Bajo
+51,Popotla – Pueblo Tacuba,Miguel Hidalgo,0901600010181,Miguel Hidalgo,2,177,69,N/D
+52,Agricultura – Santa Maria la Ribera,Cuauhtémoc,0901500010466,Cuauht�moc,16,1561,555,Bajo
+52,Agricultura – Santa Maria la Ribera,Cuauhtémoc,0901500010555,Cuauht�moc,20,1105,437,Muy bajo
+52,Agricultura – Santa Maria la Ribera,Cuauhtémoc,0901600010213,Miguel Hidalgo,12,975,381,Bajo
+52,Agricultura – Santa Maria la Ribera,Cuauhtémoc,0901500010593,Cuauht�moc,5,247,94,Muy bajo
+52,Agricultura – Santa Maria la Ribera,Cuauhtémoc,0901600010073,Miguel Hidalgo,7,128,44,Muy bajo
+52,Agricultura – Santa Maria la Ribera,Cuauhtémoc,090150001017A,Cuauht�moc,1,79,27,Bajo
+52,Agricultura – Santa Maria la Ribera,Cuauhtémoc,0900200010858,Azcapotzalco,1,46,15,Bajo
+52,Agricultura – Santa Maria la Ribera,Cuauhtémoc,0901600010088,Miguel Hidalgo,8,11,6,Muy bajo
+53,Tablas de San Agustin – Guadalupe Tepeyac,Gustavo A. Madero,090050001217A,Gustavo A. Madero,41,1950,609,Medio
+53,Tablas de San Agustin – Guadalupe Tepeyac,Gustavo A. Madero,0900500012057,Gustavo A. Madero,26,718,225,Medio
+53,Tablas de San Agustin – Guadalupe Tepeyac,Gustavo A. Madero,0900500012201,Gustavo A. Madero,14,688,218,Bajo
+53,Tablas de San Agustin – Guadalupe Tepeyac,Gustavo A. Madero,0900500012061,Gustavo A. Madero,13,374,118,Medio
+53,Tablas de San Agustin – Guadalupe Tepeyac,Gustavo A. Madero,090050001181A,Gustavo A. Madero,7,295,107,Bajo
+53,Tablas de San Agustin – Guadalupe Tepeyac,Gustavo A. Madero,0900500012199,Gustavo A. Madero,3,106,33,Medio
+53,Tablas de San Agustin – Guadalupe Tepeyac,Gustavo A. Madero,0900500011805,Gustavo A. Madero,10,56,24,Muy bajo
+53,Tablas de San Agustin – Guadalupe Tepeyac,Gustavo A. Madero,0900500011824,Gustavo A. Madero,1,41,17,Bajo
+54,Santa Cruz Acalpixca – Pueblo Santa Cruz Acalpixca,Xochimilco,0901300011370,Xochimilco,30,1291,329,Alto
+54,Santa Cruz Acalpixca – Pueblo Santa Cruz Acalpixca,Xochimilco,0901300011154,Xochimilco,17,1182,308,Alto
+55,Paseos de Churubusco – Cuchilla del Moral,Iztapalapa,0900700014908,Iztapalapa,40,2338,656,Alto
+55,Paseos de Churubusco – Cuchilla del Moral,Iztapalapa,0900700014895,Iztapalapa,24,811,297,Bajo
+55,Paseos de Churubusco – Cuchilla del Moral,Iztapalapa,0900700012390,Iztapalapa,6,236,71,Medio
+55,Paseos de Churubusco – Cuchilla del Moral,Iztapalapa,0900600010541,Iztacalco,5,182,52,Alto
+56,Polanco – Anahuac,Miguel Hidalgo,0901600010478,Miguel Hidalgo,21,707,388,N/D
+56,Polanco – Anahuac,Miguel Hidalgo,0901600010571,Miguel Hidalgo,32,607,352,N/D
+56,Polanco – Anahuac,Miguel Hidalgo,0901600010656,Miguel Hidalgo,17,574,262,N/D
+56,Polanco – Anahuac,Miguel Hidalgo,0901600010660,Miguel Hidalgo,11,458,255,Muy bajo
+56,Polanco – Anahuac,Miguel Hidalgo,0901600010552,Miguel Hidalgo,6,11,0,N/D
+57,Jardines del Pedregal – Insurgentes Cuicuilco,Tlalpan,0901200010074,Tlalpan,26,485,161,N/D
+57,Jardines del Pedregal – Insurgentes Cuicuilco,Tlalpan,0900300011105,Coyoac�n,8,225,70,N/D
+57,Jardines del Pedregal – Insurgentes Cuicuilco,Tlalpan,0901200011956,Tlalpan,8,222,76,N/D
+58,Tres Estrellas,Gustavo A. Madero,0900500011839,Gustavo A. Madero,39,1689,552,Medio
+58,Tres Estrellas,Gustavo A. Madero,0900500011843,Gustavo A. Madero,17,768,240,Bajo
+58,Tres Estrellas,Gustavo A. Madero,0900500011788,Gustavo A. Madero,15,464,156,Bajo
+58,Tres Estrellas,Gustavo A. Madero,0900500011627,Gustavo A. Madero,11,66,25,Bajo
+58,Tres Estrellas,Gustavo A. Madero,0900500011646,Gustavo A. Madero,5,1,0,Muy bajo
+59,Barrio San Miguel – Barrio San Lucas,Iztapalapa,0900700014927,Iztapalapa,41,1431,438,Medio
+59,Barrio San Miguel – Barrio San Lucas,Iztapalapa,090070001255A,Iztapalapa,25,1155,346,Medio
+59,Barrio San Miguel – Barrio San Lucas,Iztapalapa,0900700013774,Iztapalapa,9,343,95,Medio
+59,Barrio San Miguel – Barrio San Lucas,Iztapalapa,0900700013971,Iztapalapa,4,156,50,Medio
+59,Barrio San Miguel – Barrio San Lucas,Iztapalapa,0900700010981,Iztapalapa,1,71,20,Medio
+59,Barrio San Miguel – Barrio San Lucas,Iztapalapa,090070001497A,Iztapalapa,4,51,17,Medio
+60,Pedregal de San Nicolas – Pedregal de San Nicolas 2da. sección,Tlalpan,090120001052A,Tlalpan,47,1486,422,N/D
+60,Pedregal de San Nicolas – Pedregal de San Nicolas 2da. sección,Tlalpan,0901200010619,Tlalpan,30,964,264,N/D
+60,Pedregal de San Nicolas – Pedregal de San Nicolas 2da. sección,Tlalpan,0901200010623,Tlalpan,12,418,116,N/D
+60,Pedregal de San Nicolas – Pedregal de San Nicolas 2da. sección,Tlalpan,0901200010318,Tlalpan,2,96,27,N/D
+61,San Jeronimo Lidice – Puente Sierra-Fracc,Álvaro Obregón,0901000011237,�lvaro Obreg�n,18,738,245,N/D
+61,San Jeronimo Lidice – Puente Sierra-Fracc,Álvaro Obregón,0900800010086,La Magdalena Contreras,8,280,103,N/D
+61,San Jeronimo Lidice – Puente Sierra-Fracc,Álvaro Obregón,0900800010033,La Magdalena Contreras,31,182,69,N/D
+61,San Jeronimo Lidice – Puente Sierra-Fracc,Álvaro Obregón,0901000011260,�lvaro Obreg�n,4,143,40,N/D
+61,San Jeronimo Lidice – Puente Sierra-Fracc,Álvaro Obregón,0900800010029,La Magdalena Contreras,7,100,36,N/D
+62,Nueva Vallejo,Gustavo A. Madero,090050001092A,Gustavo A. Madero,37,1025,334,Bajo
+62,Nueva Vallejo,Gustavo A. Madero,0900500011063,Gustavo A. Madero,32,778,314,Muy bajo
+62,Nueva Vallejo,Gustavo A. Madero,0900500010915,Gustavo A. Madero,35,682,294,Muy bajo
+62,Nueva Vallejo,Gustavo A. Madero,0900500011082,Gustavo A. Madero,20,572,199,Bajo
+62,Nueva Vallejo,Gustavo A. Madero,0900500010900,Gustavo A. Madero,9,191,78,Muy bajo
+62,Nueva Vallejo,Gustavo A. Madero,0900500011078,Gustavo A. Madero,7,0,0,N/D
+63,San Lorenzo la Cebada – Barrio 18,Xochimilco,0901300011239,Xochimilco,32,1397,410,Medio
+63,San Lorenzo la Cebada – Barrio 18,Xochimilco,0901300011385,Xochimilco,46,821,258,Bajo
+63,San Lorenzo la Cebada – Barrio 18,Xochimilco,0901300011065,Xochimilco,13,526,170,Bajo
+63,San Lorenzo la Cebada – Barrio 18,Xochimilco,0901300010090,Xochimilco,2,67,18,Muy alto
+64,San Rafael – Juarez,Cuauhtémoc,0901500010697,Cuauht�moc,17,1200,523,Bajo
+64,San Rafael – Juarez,Cuauhtémoc,090150001070A,Cuauht�moc,9,167,85,Bajo
+64,San Rafael – Juarez,Cuauhtémoc,0901500010803,Cuauht�moc,24,150,148,Muy bajo
+64,San Rafael – Juarez,Cuauhtémoc,0901500010837,Cuauht�moc,16,130,93,Muy bajo
+64,San Rafael – Juarez,Cuauhtémoc,0901500010841,Cuauht�moc,5,119,62,Muy bajo
+64,San Rafael – Juarez,Cuauhtémoc,0901500010729,Cuauht�moc,24,4,3,Bajo
+65,Lomas de Sotelo. – Periodista,Miguel Hidalgo,0901600010425,Miguel Hidalgo,21,527,244,N/D
+65,Lomas de Sotelo. – Periodista,Miguel Hidalgo,0901600010410,Miguel Hidalgo,27,449,175,N/D
+65,Lomas de Sotelo. – Periodista,Miguel Hidalgo,0901600010321,Miguel Hidalgo,20,412,183,N/D
+65,Lomas de Sotelo. – Periodista,Miguel Hidalgo,0901600010514,Miguel Hidalgo,10,47,13,N/D
+65,Lomas de Sotelo. – Periodista,Miguel Hidalgo,0901600010533,Miguel Hidalgo,7,1,0,N/D
+65,Lomas de Sotelo. – Periodista,Miguel Hidalgo,0901600010529,Miguel Hidalgo,32,0,0,N/D
+66,San Francisco Culhuacan – Reforma Politica,Iztapalapa,0900700011763,Iztapalapa,10,635,172,Muy alto
+66,San Francisco Culhuacan – Reforma Politica,Iztapalapa,0900700011674,Iztapalapa,19,606,153,Alto
+66,San Francisco Culhuacan – Reforma Politica,Iztapalapa,0900700011689,Iztapalapa,20,568,136,Alto
+66,San Francisco Culhuacan – Reforma Politica,Iztapalapa,0900700011693,Iztapalapa,23,459,127,Alto
+66,San Francisco Culhuacan – Reforma Politica,Iztapalapa,0900700014999,Iztapalapa,9,312,89,Alto
+66,San Francisco Culhuacan – Reforma Politica,Iztapalapa,0900700011706,Iztapalapa,2,116,31,Muy alto
+66,San Francisco Culhuacan – Reforma Politica,Iztapalapa,0900700012899,Iztapalapa,2,100,26,Alto
+66,San Francisco Culhuacan – Reforma Politica,Iztapalapa,0900700011759,Iztapalapa,3,88,25,Muy alto
+66,San Francisco Culhuacan – Reforma Politica,Iztapalapa,090070001166A,Iztapalapa,2,57,13,Alto
+67,Jardines En la Montaña – Jardines En Al Montaña,Tlalpan,0901200011956,Tlalpan,11,311,107,N/D
+67,Jardines En la Montaña – Jardines En Al Montaña,Tlalpan,0901000011307,�lvaro Obreg�n,9,190,57,N/D
+67,Jardines En la Montaña – Jardines En Al Montaña,Tlalpan,0900300011105,Coyoac�n,2,57,18,N/D
+67,Jardines En la Montaña – Jardines En Al Montaña,Tlalpan,0901200012070,Tlalpan,2,49,18,N/D
+67,Jardines En la Montaña – Jardines En Al Montaña,Tlalpan,0901200011960,Tlalpan,1,20,7,N/D
+67,Jardines En la Montaña – Jardines En Al Montaña,Tlalpan,0901000011294,�lvaro Obreg�n,0,7,2,N/D
+68,Nueva Atzacoalco – San Felipe de Jesus,Gustavo A. Madero,090050001085A,Gustavo A. Madero,33,1776,507,Medio
+68,Nueva Atzacoalco – San Felipe de Jesus,Gustavo A. Madero,0900500010703,Gustavo A. Madero,9,739,212,Medio
+69,Los Alpes – Merced Gomez,Benito Juárez,0901400010882,Benito Ju�rez,21,635,289,N/D
+69,Los Alpes – Merced Gomez,Benito Juárez,0901000010845,�lvaro Obreg�n,31,435,161,N/D
+69,Los Alpes – Merced Gomez,Benito Juárez,0901000010972,�lvaro Obreg�n,13,323,119,N/D
+69,Los Alpes – Merced Gomez,Benito Juárez,0901000010987,�lvaro Obreg�n,11,190,85,N/D
+69,Los Alpes – Merced Gomez,Benito Juárez,0901400010914,Benito Ju�rez,7,136,73,N/D
+70,Santa Maria Aztahuacan – Citlali,Iztapalapa,0900700012691,Iztapalapa,16,1085,288,N/D
+70,Santa Maria Aztahuacan – Citlali,Iztapalapa,0900700011710,Iztapalapa,12,917,247,Alto
+70,Santa Maria Aztahuacan – Citlali,Iztapalapa,0900700012757,Iztapalapa,16,885,237,N/D
+70,Santa Maria Aztahuacan – Citlali,Iztapalapa,0900700012600,Iztapalapa,9,413,114,Alto
+70,Santa Maria Aztahuacan – Citlali,Iztapalapa,0900700012776,Iztapalapa,2,122,35,Alto
+71,U. H. Vicente Guerrero – Vicente Guerrero,Iztapalapa,0900700014734,Iztapalapa,32,3701,995,Alto
+71,U. H. Vicente Guerrero – Vicente Guerrero,Iztapalapa,0900700011053,Iztapalapa,20,1581,429,Medio
+71,U. H. Vicente Guerrero – Vicente Guerrero,Iztapalapa,0900700011049,Iztapalapa,2,95,26,Alto
+71,U. H. Vicente Guerrero – Vicente Guerrero,Iztapalapa,090070001472A,Iztapalapa,2,91,23,Muy alto
+71,U. H. Vicente Guerrero – Vicente Guerrero,Iztapalapa,0900700014715,Iztapalapa,0,0,0,N/D
+72,San Juan de Aragon Iv sección – San Juan de Aragon Vi sección,Gustavo A. Madero,0900500012042,Gustavo A. Madero,14,554,154,Medio
+72,San Juan de Aragon Iv sección – San Juan de Aragon Vi sección,Gustavo A. Madero,0900500012038,Gustavo A. Madero,7,238,73,Medio
+72,San Juan de Aragon Iv sección – San Juan de Aragon Vi sección,Gustavo A. Madero,0900500012377,Gustavo A. Madero,7,200,60,Bajo
+72,San Juan de Aragon Iv sección – San Juan de Aragon Vi sección,Gustavo A. Madero,0900500012165,Gustavo A. Madero,4,46,11,Alto
+73,Gabriel Ramos Millan,Iztacalco,0900600010842,Iztacalco,49,1056,305,Bajo
+73,Gabriel Ramos Millan,Iztacalco,0900600011130,Iztacalco,22,768,183,Alto
+73,Gabriel Ramos Millan,Iztacalco,0900600010946,Iztacalco,27,680,209,Bajo
+73,Gabriel Ramos Millan,Iztacalco,0900600010683,Iztacalco,9,395,117,Alto
+73,Gabriel Ramos Millan,Iztacalco,0900600011164,Iztacalco,15,127,33,Alto
+73,Gabriel Ramos Millan,Iztacalco,0900600010664,Iztacalco,2,105,30,Bajo
+74,Arenal 4ta. sección,Venustiano Carranza,0901700010865,Venustiano Carranza,51,2448,694,Alto
+74,Arenal 4ta. sección,Venustiano Carranza,0901700010831,Venustiano Carranza,9,490,130,Alto
+74,Arenal 4ta. sección,Venustiano Carranza,0900600010039,Iztacalco,4,189,61,Medio
+75,Emiliano Zapata Fraccionamiento Popular,Iztapalapa,0900700011566,Iztapalapa,17,1506,433,Medio
+75,Emiliano Zapata Fraccionamiento Popular,Iztapalapa,0900300010357,Coyoac�n,14,678,183,Alto
+75,Emiliano Zapata Fraccionamiento Popular,Iztapalapa,0900700011778,Iztapalapa,5,379,111,Medio
+76,Santiago Zapotitlan – Santa Ana Centro,Tláhuac,0901100010039,Tl�huac,12,767,260,Medio
+76,Santiago Zapotitlan – Santa Ana Centro,Tláhuac,0901100010128,Tl�huac,9,326,82,Alto
+76,Santiago Zapotitlan – Santa Ana Centro,Tláhuac,0901100010043,Tl�huac,6,295,80,Alto
+76,Santiago Zapotitlan – Santa Ana Centro,Tláhuac,0901100010113,Tl�huac,9,245,69,Alto
+77,U. H. Ermita Zaragoza – U. H. la Colmena,Iztapalapa,090070001369A,Iztapalapa,53,1661,430,Alto
+77,U. H. Ermita Zaragoza – U. H. la Colmena,Iztapalapa,0900700013702,Iztapalapa,35,1003,244,Alto
+77,U. H. Ermita Zaragoza – U. H. la Colmena,Iztapalapa,0900700015107,Iztapalapa,6,303,107,Medio
+77,U. H. Ermita Zaragoza – U. H. la Colmena,Iztapalapa,0900700012494,Iztapalapa,4,78,19,Alto
+78,Jardines del Pedregal – Tizapan – Pueblo,Álvaro Obregón,0901000011222,�lvaro Obreg�n,28,1147,377,N/D
+78,Jardines del Pedregal – Tizapan – Pueblo,Álvaro Obregón,0900800010048,La Magdalena Contreras,20,505,182,N/D
+78,Jardines del Pedregal – Tizapan – Pueblo,Álvaro Obregón,0901000011237,�lvaro Obreg�n,9,383,127,N/D
+78,Jardines del Pedregal – Tizapan – Pueblo,Álvaro Obregón,0901000011190,�lvaro Obreg�n,3,97,34,N/D
+79,Nueva Industrial Vallejo – Cuautepec de Madero,Gustavo A. Madero,0900500010489,Gustavo A. Madero,16,560,218,N/D
+79,Nueva Industrial Vallejo – Cuautepec de Madero,Gustavo A. Madero,0900500010455,Gustavo A. Madero,6,257,74,N/D
+79,Nueva Industrial Vallejo – Cuautepec de Madero,Gustavo A. Madero,0900500010506,Gustavo A. Madero,9,215,67,N/D
+79,Nueva Industrial Vallejo – Cuautepec de Madero,Gustavo A. Madero,0900500010440,Gustavo A. Madero,4,198,58,N/D
+79,Nueva Industrial Vallejo – Cuautepec de Madero,Gustavo A. Madero,0900500010525,Gustavo A. Madero,8,95,29,Bajo
+80,Pueblo San Francisco Tlaltenco – Selene 2da. sección,Tláhuac,0901100010132,Tl�huac,12,568,185,Alto
+80,Pueblo San Francisco Tlaltenco – Selene 2da. sección,Tláhuac,0901100010147,Tl�huac,13,411,112,Medio
+80,Pueblo San Francisco Tlaltenco – Selene 2da. sección,Tláhuac,0901100010043,Tl�huac,7,345,93,Alto
+80,Pueblo San Francisco Tlaltenco – Selene 2da. sección,Tláhuac,0901100010753,Tl�huac,0,28,7,Alto
+81,Martin Carrera – Constitucion de la Republica,Gustavo A. Madero,0900500011294,Gustavo A. Madero,30,2073,656,Medio
+81,Martin Carrera – Constitucion de la Republica,Gustavo A. Madero,0900500011472,Gustavo A. Madero,14,443,131,Medio
+81,Martin Carrera – Constitucion de la Republica,Gustavo A. Madero,0900500011468,Gustavo A. Madero,21,264,72,Alto
+81,Martin Carrera – Constitucion de la Republica,Gustavo A. Madero,0900500011307,Gustavo A. Madero,2,179,70,Medio
+81,Martin Carrera – Constitucion de la Republica,Gustavo A. Madero,090050001128A,Gustavo A. Madero,2,177,53,Medio
+81,Martin Carrera – Constitucion de la Republica,Gustavo A. Madero,0900500011148,Gustavo A. Madero,2,96,28,Medio
+81,Martin Carrera – Constitucion de la Republica,Gustavo A. Madero,0900500012907,Gustavo A. Madero,1,63,21,Bajo
+82,Villa Coapa,La Magdalena Contreras,090080001018A,La Magdalena Contreras,37,848,236,N/D
+82,Villa Coapa,La Magdalena Contreras,0900800010175,La Magdalena Contreras,37,487,162,N/D
+82,Villa Coapa,La Magdalena Contreras,0900800010122,La Magdalena Contreras,12,220,63,N/D
+82,Villa Coapa,La Magdalena Contreras,0900800010194,La Magdalena Contreras,5,146,42,N/D
+82,Villa Coapa,La Magdalena Contreras,0900800010160,La Magdalena Contreras,2,94,27,N/D
+83,El Rodeo,Iztacalco,0900600010503,Iztacalco,21,941,269,Medio
+83,El Rodeo,Iztacalco,0900600010490,Iztacalco,23,906,259,Medio
+83,El Rodeo,Iztacalco,0900600010486,Iztacalco,33,605,189,Alto
+83,El Rodeo,Iztacalco,0900700010055,Iztapalapa,15,434,186,Bajo
+83,El Rodeo,Iztacalco,0900600010151,Iztacalco,1,3,0,Muy bajo
+84,El Retoño,Coyoacán,090030001022A,Coyoac�n,17,1401,437,Medio
+84,El Retoño,Coyoacán,0900300010215,Coyoac�n,18,1134,460,Muy bajo
+84,El Retoño,Coyoacán,0900300010200,Coyoac�n,3,197,74,Muy bajo
+85,Zona sin reporte cercano,Azcapotzalco,0900200010504,Azcapotzalco,17,808,271,Bajo
+85,Zona sin reporte cercano,Azcapotzalco,0900200010699,Azcapotzalco,14,377,134,Muy bajo
+85,Zona sin reporte cercano,Azcapotzalco,0900200010519,Azcapotzalco,14,355,128,Bajo
+85,Zona sin reporte cercano,Azcapotzalco,0900200010716,Azcapotzalco,6,241,82,Bajo
+85,Zona sin reporte cercano,Azcapotzalco,090020001067A,Azcapotzalco,4,223,79,Bajo
+86,Villa Prados Coapa – Arboledas del Sur,Tlalpan,0901200010553,Tlalpan,28,1108,397,Bajo
+86,Villa Prados Coapa – Arboledas del Sur,Tlalpan,0901200010568,Tlalpan,13,480,144,Bajo
+86,Villa Prados Coapa – Arboledas del Sur,Tlalpan,0901200010708,Tlalpan,3,142,41,Alto
+86,Villa Prados Coapa – Arboledas del Sur,Tlalpan,0901200010549,Tlalpan,3,93,30,Bajo
+87,Las Campanas – Popular Emiliano Zapata,Coyoacán,0900300011181,Coyoac�n,24,1042,328,Bajo
+87,Las Campanas – Popular Emiliano Zapata,Coyoacán,0900300011069,Coyoac�n,21,377,123,Muy bajo
+87,Las Campanas – Popular Emiliano Zapata,Coyoacán,090030001093A,Coyoac�n,12,163,51,Muy bajo
+87,Las Campanas – Popular Emiliano Zapata,Coyoacán,090030001143A,Coyoac�n,3,94,31,Bajo
+88,Nueva Santa Anita,Iztacalco,0900600010397,Iztacalco,14,1013,291,Medio
+88,Nueva Santa Anita,Iztacalco,0900600011111,Iztacalco,27,404,139,Muy bajo
+88,Nueva Santa Anita,Iztacalco,090060001026A,Iztacalco,10,392,127,Medio
+88,Nueva Santa Anita,Iztacalco,0900600010240,Iztacalco,9,244,92,Muy bajo
+89,Santiago Acahualtepec – Pueblo Santiago Acahualtepec,Iztapalapa,0900700012564,Iztapalapa,14,956,268,Alto
+89,Santiago Acahualtepec – Pueblo Santiago Acahualtepec,Iztapalapa,0900700011138,Iztapalapa,6,293,80,Muy alto
+89,Santiago Acahualtepec – Pueblo Santiago Acahualtepec,Iztapalapa,0900700012579,Iztapalapa,4,190,51,Alto
+89,Santiago Acahualtepec – Pueblo Santiago Acahualtepec,Iztapalapa,0900700011335,Iztapalapa,25,0,0,N/D
+90,Centro,Cuauhtémoc,0901500010536,Cuauht�moc,21,1232,477,Medio
+90,Centro,Cuauhtémoc,0901500010574,Cuauht�moc,12,1142,415,Medio
+90,Centro,Cuauhtémoc,0901500010521,Cuauht�moc,5,397,151,Bajo
+90,Centro,Cuauhtémoc,090150001063A,Cuauht�moc,8,337,120,Medio
+91,Olimpica,Coyoacán,0901200010163,Tlalpan,27,794,235,N/D
+91,Olimpica,Coyoacán,0900300011641,Coyoac�n,11,215,76,N/D
+91,Olimpica,Coyoacán,0900300011618,Coyoac�n,17,170,52,N/D
+91,Olimpica,Coyoacán,0901200010182,Tlalpan,2,145,41,N/D
+92,San Andres Tetepilco,Iztapalapa,0900700010483,Iztapalapa,23,1771,601,Medio
+92,San Andres Tetepilco,Iztapalapa,0900700010500,Iztapalapa,9,616,203,Bajo
+92,San Andres Tetepilco,Iztapalapa,0900600010965,Iztacalco,2,38,14,Muy bajo
+93,Pedregal de Santa Ursula – Bosque de Tetlameya,Coyoacán,0900300011001,Coyoac�n,19,1420,389,N/D
+93,Pedregal de Santa Ursula – Bosque de Tetlameya,Coyoacán,0900300011124,Coyoac�n,4,247,78,N/D
+93,Pedregal de Santa Ursula – Bosque de Tetlameya,Coyoacán,0900300011656,Coyoac�n,6,187,60,N/D
+94,San Pedro el Chico,Gustavo A. Madero,0900500013055,Gustavo A. Madero,26,729,204,Medio
+94,San Pedro el Chico,Gustavo A. Madero,0900500011909,Gustavo A. Madero,9,596,177,Medio
+94,San Pedro el Chico,Gustavo A. Madero,0900500013407,Gustavo A. Madero,6,445,196,Muy bajo
+94,San Pedro el Chico,Gustavo A. Madero,0900500011650,Gustavo A. Madero,5,279,134,Muy bajo
+95,Torre Blanca,Miguel Hidalgo,0901600010139,Miguel Hidalgo,33,1619,599,N/D
+95,Torre Blanca,Miguel Hidalgo,090160001004A,Miguel Hidalgo,7,521,179,N/D
+95,Torre Blanca,Miguel Hidalgo,0901600010143,Miguel Hidalgo,6,342,131,N/D
+95,Torre Blanca,Miguel Hidalgo,0901600010124,Miguel Hidalgo,3,153,52,N/D
+96,Merced Balbuena – Del Parque,Venustiano Carranza,0901700010691,Venustiano Carranza,50,1175,381,Alto
+96,Merced Balbuena – Del Parque,Venustiano Carranza,0901700010901,Venustiano Carranza,19,289,113,Bajo
+96,Merced Balbuena – Del Parque,Venustiano Carranza,0901700010704,Venustiano Carranza,13,4,1,Medio
+97,Santa Fe – Pueblo el Contadero,Álvaro Obregón,0901000011472,�lvaro Obreg�n,5,200,51,N/D
+97,Santa Fe – Pueblo el Contadero,Álvaro Obregón,0900400010195,Cuajimalpa de Morelos,1,123,38,N/D
+97,Santa Fe – Pueblo el Contadero,Álvaro Obregón,0901000011379,�lvaro Obreg�n,10,90,25,N/D
+97,Santa Fe – Pueblo el Contadero,Álvaro Obregón,0901000011542,�lvaro Obreg�n,2,30,17,N/D
+98,Lomas Estrella 2da. sección,Iztapalapa,0900700011941,Iztapalapa,10,441,149,Muy bajo
+98,Lomas Estrella 2da. sección,Iztapalapa,0900700014429,Iztapalapa,14,287,116,Muy bajo
+98,Lomas Estrella 2da. sección,Iztapalapa,0900300011463,Coyoac�n,9,282,103,Bajo
+98,Lomas Estrella 2da. sección,Iztapalapa,0900700011867,Iztapalapa,2,253,66,Alto
+98,Lomas Estrella 2da. sección,Iztapalapa,0900700014965,Iztapalapa,5,185,56,Medio
+98,Lomas Estrella 2da. sección,Iztapalapa,0901300011277,Xochimilco,0,0,0,Bajo
+99,Defensores de la República,Gustavo A. Madero,0900500011720,Gustavo A. Madero,23,707,240,Bajo
+99,Defensores de la República,Gustavo A. Madero,0900200010415,Azcapotzalco,11,456,146,Bajo
+99,Defensores de la República,Gustavo A. Madero,0900500011557,Gustavo A. Madero,10,365,117,Medio
+99,Defensores de la República,Gustavo A. Madero,0900200010580,Azcapotzalco,8,325,98,Medio
+100,Mariano Escobedo – Anahuac,Miguel Hidalgo,0901600010285,Miguel Hidalgo,11,707,284,N/D
+100,Mariano Escobedo – Anahuac,Miguel Hidalgo,0901600010482,Miguel Hidalgo,15,662,306,N/D
+100,Mariano Escobedo – Anahuac,Miguel Hidalgo,0901600010181,Miguel Hidalgo,4,325,127,N/D
+101,Ampliacion Michoacana,Venustiano Carranza,090170001016A,Venustiano Carranza,29,556,172,Medio
+101,Ampliacion Michoacana,Venustiano Carranza,0901700010174,Venustiano Carranza,22,528,173,Medio
+101,Ampliacion Michoacana,Venustiano Carranza,0901700010047,Venustiano Carranza,10,397,122,Medio
+101,Ampliacion Michoacana,Venustiano Carranza,0901700010032,Venustiano Carranza,5,335,148,Bajo
+101,Ampliacion Michoacana,Venustiano Carranza,090170001023A,Venustiano Carranza,5,97,29,Alto
+102,Fraccionamiento los Girasoles – Girasoles,Coyoacán,0901200010233,Tlalpan,9,350,121,Muy bajo
+102,Fraccionamiento los Girasoles – Girasoles,Coyoacán,0900300011694,Coyoac�n,18,292,121,Muy bajo
+102,Fraccionamiento los Girasoles – Girasoles,Coyoacán,0900300011444,Coyoac�n,6,147,60,Muy bajo
+102,Fraccionamiento los Girasoles – Girasoles,Coyoacán,090030001168A,Coyoac�n,7,122,48,Muy bajo
+102,Fraccionamiento los Girasoles – Girasoles,Coyoacán,090120001020A,Tlalpan,5,100,33,Muy bajo
+102,Fraccionamiento los Girasoles – Girasoles,Coyoacán,0901200011918,Tlalpan,3,78,26,Muy bajo
+103,8 de Agosto,Benito Juárez,0901400010191,Benito Ju�rez,24,877,430,N/D
+103,8 de Agosto,Benito Juárez,0901400010350,Benito Ju�rez,23,721,334,N/D
+103,8 de Agosto,Benito Juárez,0901400010187,Benito Ju�rez,4,204,92,N/D
+104,Atlantida – Campestre Churubusco,Coyoacán,0900300010319,Coyoac�n,11,286,111,Muy bajo
+104,Atlantida – Campestre Churubusco,Coyoacán,0900300010304,Coyoac�n,17,271,96,Bajo
+104,Atlantida – Campestre Churubusco,Coyoacán,0900300010164,Coyoac�n,6,157,60,Muy bajo
+104,Atlantida – Campestre Churubusco,Coyoacán,0900300010323,Coyoac�n,3,81,29,Muy bajo
+105,Miguel Hidalgo 3A Secc. – Miguel Hidalgo,Tlalpan,0901200012189,Tlalpan,19,855,248,N/D
+105,Miguel Hidalgo 3A Secc. – Miguel Hidalgo,Tlalpan,0901200010869,Tlalpan,8,359,101,N/D
+105,Miguel Hidalgo 3A Secc. – Miguel Hidalgo,Tlalpan,0901200010661,Tlalpan,3,39,12,N/D
+105,Miguel Hidalgo 3A Secc. – Miguel Hidalgo,Tlalpan,0901200010854,Tlalpan,4,38,12,N/D
+105,Miguel Hidalgo 3A Secc. – Miguel Hidalgo,Tlalpan,0901200011960,Tlalpan,0,5,2,N/D
+106,Residencial Zacatenco,Gustavo A. Madero,0900500010633,Gustavo A. Madero,20,524,172,Bajo
+106,Residencial Zacatenco,Gustavo A. Madero,0900500010629,Gustavo A. Madero,44,371,147,Bajo
+106,Residencial Zacatenco,Gustavo A. Madero,0900500010722,Gustavo A. Madero,8,271,97,Muy bajo
+106,Residencial Zacatenco,Gustavo A. Madero,0900500010741,Gustavo A. Madero,5,115,40,Bajo
+106,Residencial Zacatenco,Gustavo A. Madero,0900500010756,Gustavo A. Madero,4,1,0,Bajo
+107,Zona Urbana Ejidal Santa Maria Aztahuacan – Santa Maria Aztahuacan,Iztapalapa,0900700011087,Iztapalapa,9,509,128,Muy alto
+107,Zona Urbana Ejidal Santa Maria Aztahuacan – Santa Maria Aztahuacan,Iztapalapa,0900700011509,Iztapalapa,10,481,120,Muy alto
+107,Zona Urbana Ejidal Santa Maria Aztahuacan – Santa Maria Aztahuacan,Iztapalapa,0900700014715,Iztapalapa,1,0,0,N/D
+108,Santa Maria la Ribera – San Rafael,Cuauhtémoc,0901500010697,Cuauht�moc,12,836,364,Bajo
+108,Santa Maria la Ribera – San Rafael,Cuauhtémoc,090150001070A,Cuauht�moc,17,310,157,Bajo
+108,Santa Maria la Ribera – San Rafael,Cuauhtémoc,0901500010606,Cuauht�moc,3,133,55,Muy bajo
+108,Santa Maria la Ribera – San Rafael,Cuauhtémoc,090150001049A,Cuauht�moc,4,55,21,Bajo
+109,U. H. Nativitas,Xochimilco,0901300010419,Xochimilco,13,607,195,Muy bajo
+109,U. H. Nativitas,Xochimilco,0901300010334,Xochimilco,6,357,101,Alto
+109,U. H. Nativitas,Xochimilco,0901300010404,Xochimilco,4,100,36,Muy bajo
+110,Pueblo San Gregorio Atlapulco,Xochimilco,0901300010279,Xochimilco,11,465,114,N/D
+110,Pueblo San Gregorio Atlapulco,Xochimilco,0901300010368,Xochimilco,2,185,49,Muy alto
+110,Pueblo San Gregorio Atlapulco,Xochimilco,0901300010353,Xochimilco,2,96,24,Alto
+110,Pueblo San Gregorio Atlapulco,Xochimilco,090131281,Xochimilco,0,0,0,N/D
+111,Campestre Churubusco,Coyoacán,0900300010319,Coyoac�n,9,242,94,Muy bajo
+111,Campestre Churubusco,Coyoacán,0900300010164,Coyoac�n,8,239,91,Muy bajo
+111,Campestre Churubusco,Coyoacán,0900300010179,Coyoac�n,6,134,51,Muy bajo
+111,Campestre Churubusco,Coyoacán,0900300010183,Coyoac�n,4,131,48,Muy bajo
+111,Campestre Churubusco,Coyoacán,0900300010075,Coyoac�n,1,42,16,Muy bajo
+112,Barrio la Asuncion – Barrio Calyequita,Tláhuac,0901100010433,Tl�huac,32,808,233,Alto
+112,Barrio la Asuncion – Barrio Calyequita,Tláhuac,0901100011427,Tl�huac,2,100,28,Alto
+112,Barrio la Asuncion – Barrio Calyequita,Tláhuac,090111107,Tl�huac,0,1,0,N/D
+113,Lomas de Padierna – Heroes de Padierna,Tlalpan,0901200010341,Tlalpan,21,615,186,N/D
+113,Lomas de Padierna – Heroes de Padierna,Tlalpan,0901200011960,Tlalpan,1,24,8,N/D
+114,Lomas de Zaragoza,Iztapalapa,0900700010407,Iztapalapa,4,251,65,Alto
+114,Lomas de Zaragoza,Iztapalapa,0900700010750,Iztapalapa,3,206,50,Muy alto
+114,Lomas de Zaragoza,Iztapalapa,0900700013651,Iztapalapa,5,132,39,Medio
+114,Lomas de Zaragoza,Iztapalapa,0900700012403,Iztapalapa,5,20,6,Muy alto
+115,Jardines del Pedregal – Villa Coapa,La Magdalena Contreras,0900800010194,La Magdalena Contreras,7,207,59,N/D
+115,Jardines del Pedregal – Villa Coapa,La Magdalena Contreras,0900800010086,La Magdalena Contreras,6,205,75,N/D
+115,Jardines del Pedregal – Villa Coapa,La Magdalena Contreras,090100001128A,�lvaro Obreg�n,4,96,34,N/D
+116,Copilco Universidad – Barrio la Otra Banda,Coyoacán,0901000011241,�lvaro Obreg�n,5,206,78,N/D
+116,Copilco Universidad – Barrio la Otra Banda,Coyoacán,090030001054A,Coyoac�n,8,102,45,N/D
+116,Copilco Universidad – Barrio la Otra Banda,Coyoacán,0901000011133,�lvaro Obreg�n,1,11,4,N/D
+116,Copilco Universidad – Barrio la Otra Banda,Coyoacán,0901000011203,�lvaro Obreg�n,3,7,3,N/D
+116,Copilco Universidad – Barrio la Otra Banda,Coyoacán,0900300010770,Coyoac�n,1,2,1,N/D
+117,Arenal 4ta. sección,Venustiano Carranza,0901700010827,Venustiano Carranza,7,286,74,Alto
+118,Nueva Vallejo,Gustavo A. Madero,0900500010883,Gustavo A. Madero,15,123,38,Bajo
+118,Nueva Vallejo,Gustavo A. Madero,0900200010877,Azcapotzalco,2,14,4,Alto
+118,Nueva Vallejo,Gustavo A. Madero,0900200011165,Azcapotzalco,1,4,1,Medio
+118,Nueva Vallejo,Gustavo A. Madero,0900500011078,Gustavo A. Madero,3,0,0,N/D
+119,Bosque de Chapultepec 1ra. sección – Bosque de Chapultepec 2da. sección,Miguel Hidalgo,0901600010798,Miguel Hidalgo,4,10,5,N/D

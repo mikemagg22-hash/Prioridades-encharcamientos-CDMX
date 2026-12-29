@@ -39,6 +39,10 @@ td.c { text-align: center; width: 54px; font-size: 13px; color: #8a96a0; }
 .firmas { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; margin-top: 14px; font-size: 10px; color: #56636f; }
 .firmas div { border-top: 1px solid #14202b; padding-top: 3px; }
 .nota { font-size: 9px; color: #56636f; margin-top: 8px; }
+.agebs { columns: 3; column-gap: 14px; font-size: 9.5px; line-height: 1.45; }
+.agebs div { break-inside: avoid; }
+.agebs b { font-variant-numeric: tabular-nums; }
+@media screen and (max-width: 860px) { .agebs { columns: 1; } }
 @media print { body { background: #fff; } .hoja { margin: 0; box-shadow: none; width: auto; min-height: 0; padding: 0; } .barra { display: none; } }
 @media screen and (max-width: 860px) { .hoja { width: auto; margin: 8px; padding: 12px; } .arriba, .listas { grid-template-columns: 1fr; } }
 </style>
@@ -56,10 +60,12 @@ td.c { text-align: center; width: 54px; font-size: 13px; color: #8a96a0; }
     <div><h2>Vialidades primarias en la zona</h2><ul id="vias"></ul></div>
     <div><h2>Estaciones de transporte</h2><ul id="ests"></ul></div>
   </div>
+  <h2>AGEB que abarca la zona <span style="font-weight:400;color:#56636f">(INEGI · personas estimadas dentro de la zona · parte de la AGEB en la zona)</span></h2>
+  <div class="agebs" id="agebs"></div>
   <h2>Revisión de coladeras <span style="font-weight:400;color:#56636f">(marca con ✓)</span></h2>
   <table><thead><tr><th>Calle y esquina</th><th>Limpia</th><th>Azolvada</th><th>Sin tapa</th><th>Acción u observaciones</th></tr></thead><tbody id="filas"></tbody></table>
   <div class="firmas"><div>Cuadrilla</div><div>Fecha</div><div>Firma del responsable</div></div>
-  <p class="nota" id="nota">Herramienta de apoyo, no oficial. © 2026 Miguel Ángel González García (CC BY 4.0). Probabilidad: de al menos un reporte de encharcamiento en la zona en una temporada de lluvias (modelo calibrado). Personas y escuelas: estimación con indicadores por AGEB del Atlas de Riesgos. Vialidades: Red Nacional de Caminos 2025 (INEGI). Estaciones: GTFS CDMX. Coladeras sin tapa: incidentes atendidos y reportes ciudadanos 2022–2024, servidor de mapas abierto de SACMEX.</p>
+  <p class="nota" id="nota">Herramienta de apoyo, no oficial. © 2026 Miguel Ángel González García (CC BY 4.0). Probabilidad: de al menos un reporte de encharcamiento en la zona en una temporada de lluvias (modelo calibrado). Personas y escuelas: estimación con indicadores por AGEB del Atlas de Riesgos. Vialidades: Red Nacional de Caminos 2025 (INEGI). Estaciones: GTFS CDMX. AGEB: claves CVEGEO del Atlas de Riesgos que tocan la zona en al menos 2,500 m². Coladeras sin tapa: incidentes atendidos y reportes ciudadanos 2022–2024, servidor de mapas abierto de SACMEX.</p>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
@@ -93,6 +99,7 @@ Promise.all([J('data/zonas_criticas.geojson'), J('data/celdas_prioridad.geojson'
     '<div class="qr"><div id="qr"></div><div><b>Reportar desde campo</b>Escanea con el celular para registrar la revisión o un encharcamiento en esta zona.<br><span style="color:#56636f;font-size:9px;word-break:break-all">' + esc(BASE + 'campo.html?zona=' + p.id) + '</span></div></div>';
   new QRCode($('qr'), { text: BASE + 'campo.html?zona=' + p.id, width: 86, height: 86, correctLevel: QRCode.CorrectLevel.M });
   $('vias').innerHTML = avs.slice(0, 8).map(a => '<li>' + esc(a.via) + '</li>').join('') || '<li>Sin vialidades primarias en tramos expuestos</li>';
+  $('agebs').innerHTML = (p.ageb || []).map(a => '<div><b>' + a[0] + '</b> · ' + fmt(a[1]) + ' pers. · ' + a[2] + ' %</div>').join('') || '<div>—</div>';
   $('ests').innerHTML = ests.slice(0, 8).map(e => '<li>' + esc(e.nombre) + ' <span style="color:#56636f">(' + esc(e.sistema) + ' · ' + esc(e.linea) + ')</span></li>').join('') || '<li>Sin estaciones dentro de la zona</li>';
   $('filas').innerHTML = Array.from({ length: 11 }, () => '<tr><td></td><td class="c">☐</td><td class="c">☐</td><td class="c">☐</td><td></td></tr>').join('');
   // ---- mapa en SVG con escala y norte ----
