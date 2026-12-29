@@ -84,8 +84,9 @@ Promise.all([J('data/zonas_criticas.geojson'), J('data/celdas_prioridad.geojson'
   $('sub').textContent = p.alcaldias + ' · ficha de campo del ' + new Date().toLocaleDateString('es-MX', { day: 'numeric', month: 'long', year: 'numeric' });
   const s = $('sello'); s.textContent = n[0] + ' · lugar ' + p.id + ' de ' + zs.length; s.style.background = n[1]; s.style.color = n[2];
   const avs = av.filter(a => a.zonas.includes(p.id)), ests = est.filter(e => e.zona === p.id);
-  $('datos').innerHTML = [['f', fmt1(p.prob) + ' %', 'probabilidad de reporte por temporada'], ['f', fmt(p.pob), 'personas (est.)'], ['', fmt1(p.km2) + ' km²', p.celdas + ' celdas · ' + p.muy_alta + ' Muy alta'],
-    ['', p.rep, 'reportes 2016–2018'], ['', fmt(p.viv), 'viviendas (est.)'], ['', fmt(p.esc), 'escuelas (est.)'], ['', p.est, 'estaciones de transporte'], ['', p.des, 'pasos a desnivel']]
+  $('datos').innerHTML = [['f', fmt1(p.prob) + ' %', 'probabilidad de reporte por temporada'], ['f', fmt(p.pob), 'personas (est.) · ' + fmt1(p.km2) + ' km²'],
+    ['f', p.u10 >= 200 ? '> 150 mm' : p.u10 + ' mm', 'en 1 h bastan para 10 cm en su parte baja'], ['f', (p.h40 || 0) + ' cm', 'de agua con 40 mm en 1 h (máx.)'],
+    ['', p.rep, 'reportes 2016–2018'], ['', fmt(p.esc), 'escuelas (est.)'], ['', p.est, 'estaciones de transporte'], ['', p.des, 'pasos a desnivel']]
     .map(d => '<div class="dato ' + d[0] + '"><b>' + d[1] + '</b><span>' + d[2] + '</span></div>').join('') +
     '<div class="qr"><div id="qr"></div><div><b>Reportar desde campo</b>Escanea con el celular para registrar la revisión o un encharcamiento en esta zona.<br><span style="color:#56636f;font-size:9px;word-break:break-all">' + esc(BASE + 'campo.html?zona=' + p.id) + '</span></div></div>';
   new QRCode($('qr'), { text: BASE + 'campo.html?zona=' + p.id, width: 86, height: 86, correctLevel: QRCode.CorrectLevel.M });

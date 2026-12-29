@@ -1,0 +1,107 @@
+{
+ "parametros": {
+  "q0_mm_h": 18.4,
+  "beta": 0.0,
+  "A_cap_ha": 2.0,
+  "T_h": 1.0,
+  "guarnicion_m": 0.15,
+  "dotacion_L_hab_d": 200.0
+ },
+ "validacion": {
+  "auc_oof": 0.611,
+  "pr_auc_oof": 0.067,
+  "recall_25_oof": 0.366,
+  "parametros_por_grupo": [
+   [
+    0.0,
+    20000.0
+   ],
+   [
+    0.0,
+    20000.0
+   ],
+   [
+    0.2,
+    20000.0
+   ],
+   [
+    0.2,
+    20000.0
+   ],
+   [
+    0.0,
+    20000.0
+   ]
+  ]
+ },
+ "sensibilidad_q0": [
+  {
+   "q0": 10.0,
+   "u10_mediana": 45.8,
+   "auc": 0.614
+  },
+  {
+   "q0": 15.0,
+   "u10_mediana": 53.0,
+   "auc": 0.614
+  },
+  {
+   "q0": 18.4,
+   "u10_mediana": 57.7,
+   "auc": 0.614
+  },
+  {
+   "q0": 25.0,
+   "u10_mediana": 66.3,
+   "auc": 0.613
+  },
+  {
+   "q0": 30.0,
+   "u10_mediana": 72.6,
+   "auc": 0.613
+  }
+ ],
+ "por_umbral": [
+  {
+   "rango": "0–20 mm",
+   "celdas": 0,
+   "con_reporte_pct": null
+  },
+  {
+   "rango": "20–30 mm",
+   "celdas": 61,
+   "con_reporte_pct": 4.9
+  },
+  {
+   "rango": "30–40 mm",
+   "celdas": 2008,
+   "con_reporte_pct": 8.3
+  },
+  {
+   "rango": "40–60 mm",
+   "celdas": 6390,
+   "con_reporte_pct": 5.7
+  },
+  {
+   "rango": "60–más mm",
+   "celdas": 7459,
+   "con_reporte_pct": 3.3
+  }
+ ],
+ "referencia_atarjea": {
+  "Q_atarjea_m3s": 0.1275,
+  "area_servida_ha": 2.5,
+  "q0_mm_h": 18.4
+ },
+ "resumen": {
+  "u10_mediana": 57.7,
+  "celdas_u10_menor_30": 61,
+  "celdas_h40_10cm": 2069,
+  "cn_mediana": 85.4,
+  "capacidad_mediana_mm_h": 18.3
+ },
+ "zonas": {
+  "u10_mediana": 41.0,
+  "zonas_u10_menor_30": 4
+ }
+}

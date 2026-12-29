@@ -94,7 +94,7 @@ def geojson(gdf, props, nombre):
 
 for v in ['pob', 'viv', 'dis']: cel[v] = cel[v].round(0).astype(int)
 for v in ['esc', 'hos', 'mer']: cel[v] = cel[v].round(2)
-PROPS = ['id', 'p', 'c', 'pr', 'pf', 'sub', 'hc', 'a', 'col', 'CVEGEO', 'n', 'conf', 'pob', 'viv', 'dis', 'esc', 'hos', 'mer', 'est', 'est_nom', 'des', 'VUL_SOCIAL', 'imp', 'lat', 'lon']
+PROPS = ['id', 'p', 'c', 'pr', 'pf', 'sub', 'hc', 'u10', 'u30', 'h40', 'a', 'col', 'CVEGEO', 'n', 'conf', 'pob', 'viv', 'dis', 'esc', 'hos', 'mer', 'est', 'est_nom', 'des', 'VUL_SOCIAL', 'imp', 'lat', 'lon']
 web = cel[cel.c >= 3].copy()   # el sitio dibuja de clase Media hacia arriba (25 % del área)
 geojson(web, PROPS, 'celdas_prioridad.geojson')
 # celdas posiblemente subreportadas (modelo v2): muy susceptibles por su terreno, con índice principal bajo
@@ -121,7 +121,7 @@ cc = alc.geometry.representative_point().to_crs('EPSG:4326')
 json.dump([{'a': n, 'lat': round(p.y, 4), 'lon': round(p.x, 4)} for n, p in zip(alc.nombre, cc)], open(OUT + 'centros.json', 'w', encoding='utf-8'), ensure_ascii=False)
 
 # Descargas para SIG: CSV, GeoPackage y Shapefile (campos de 10 caracteres)
-COLS = {'id': 'id_celda', 'p': 'indice', 'clase': 'clase', 'pr': 'prob_temp', 'pf': 'indice_fis', 'sub': 'subreport', 'hc': 'hund_cm', 'a': 'alcaldia', 'col': 'colonia_ref', 'CVEGEO': 'ageb', 'n': 'reportes',
+COLS = {'id': 'id_celda', 'p': 'indice', 'clase': 'clase', 'pr': 'prob_temp', 'pf': 'indice_fis', 'sub': 'subreport', 'hc': 'hund_cm', 'u10': 'lluvia_10cm', 'u30': 'lluvia_30cm', 'h40': 'tirante_40mm', 'a': 'alcaldia', 'col': 'colonia_ref', 'CVEGEO': 'ageb', 'n': 'reportes',
         'conf': 'confianza', 'pob': 'pob_est', 'viv': 'viv_est', 'dis': 'pob_disc', 'esc': 'escuelas', 'hos': 'hospital', 'mer': 'mercados',
         'est': 'estaciones', 'est_nom': 'est_nombre', 'des': 'desniveles', 'VUL_SOCIAL': 'vul_social', 'imp': 'impacto', 'lat': 'lat', 'lon': 'lon'}
 out = cel[list(COLS) + ['geometry']].rename(columns=COLS).sort_values('indice', ascending=False)

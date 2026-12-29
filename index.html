@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<link rel="stylesheet" href="css/estilo.css?v=5">
+<link rel="stylesheet" href="css/estilo.css?v=6">
 </head>
 <body>
 <header id="barra">
@@ -44,6 +44,11 @@
       <div class="graf">
         <h2>¿Dónde? Área de alta susceptibilidad por alcaldía</h2>
         <div id="gAlc"></div>
+      </div>
+      <div class="graf">
+        <h2>¿Cuánta lluvia aguanta cada zona?</h2>
+        <div id="gUmbral"></div>
+        <p class="pie">Modelo físico: escurrimiento (Número de Curva), capacidad del drenaje combinado (atarjea de 45 cm) y llenado de las partes bajas del terreno. Supone coladeras y tubos limpios: con azolve o basura basta menos lluvia.</p>
       </div>
       <div class="graf">
         <h2>¿Quién vive ahí? Vulnerabilidad social</h2>
@@ -133,6 +138,8 @@
       <h2>¿A qué hora llueve más?</h2>
       <p class="nota" style="margin-top:0">Lluvia por hora en cada alcaldía (mm). La celda más oscura de cada fila es la hora pico.</p>
       <div class="scroll"><div id="horas"></div></div>
+      <h2>¿Qué zonas se encharcarían?</h2>
+      <div id="zonasHoy"></div>
       <details class="nota"><summary>Fuente y aviso</summary>Pronóstico de Open-Meteo (modelos meteorológicos globales y regionales) en un punto central de cada alcaldía. Es una ayuda para planear cuadrillas, <b>no una alerta oficial</b>: los avisos y alertas los emite la Secretaría de Gestión Integral de Riesgos y Protección Civil, y el pronóstico oficial es del Servicio Meteorológico Nacional. Los umbrales son una propuesta para calibrar con los datos del Operativo Tlaloque.</details>
     </div>
 
@@ -171,6 +178,6 @@
   <main id="mapa" aria-label="Mapa"></main>
 </div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="js/app.js?v=6"></script>
+<script src="js/app.js?v=7"></script>
 </body>
 </html>
