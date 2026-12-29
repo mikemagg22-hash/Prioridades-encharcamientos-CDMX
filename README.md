@@ -12,7 +12,7 @@ GitHub también ofrece la cita lista en el botón «Cite this repository» (arch
 
 ## Licencia
 
-Código: licencia MIT. Resultados, mapas, textos y documentos: CC BY 4.0. Ambas permiten usar y adaptar el trabajo **siempre que se dé crédito al autor**. Detalle en `LICENSE`.
+Código: licencia MIT. Resultados, mapas, textos y documentos: CC BY 4.0. Ambas permiten usar y adaptar el trabajo **siempre que se dé crédito al autor**. Detalle en `LICENSE` y `LICENSE-contenido.md`.
 
 ## Qué hace
 
