@@ -2,7 +2,7 @@
 
 Herramienta de apoyo para priorizar la limpieza de coladeras, el desazolve y la vigilancia en temporada de lluvias en la Ciudad de México. Es un proyecto aparte, derivado de [«¿Dónde se encharca la CDMX?»](https://mikemagg22-hash.github.io/Proyecto-final-inundacion-cdmx/) (proyecto final de Web Mapping, MIIGAiK · IPN ESIA Ticomán).
 
-**Autor:** Miguel Ángel González García · Ingeniería Topográfica y Fotogramétrica, IPN ESIA Unidad Ticomán.
+**Autor:** Miguel Ángel González García ([ORCID 0009-0001-2959-7440](https://orcid.org/0009-0001-2959-7440)) · Ingeniería Topográfica y Fotogramétrica, IPN ESIA Unidad Ticomán.
 
 ## Cómo citar
 
