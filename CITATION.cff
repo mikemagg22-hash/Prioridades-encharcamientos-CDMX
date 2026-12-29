@@ -8,6 +8,14 @@ authors:
     affiliation: "Instituto Politécnico Nacional, ESIA Unidad Ticomán"
     email: "mgonzalezg2307@alumno.ipn.mx"
 version: "2.1"
+doi: "10.5281/zenodo.25740098"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25740098"
+    description: "DOI de todas las versiones (siempre la más reciente)"
+  - type: doi
+    value: "10.5281/zenodo.25740099"
+    description: "DOI de la versión 2.1"
 date-released: "2026-12-28"
 license: MIT
 repository-code: "https://github.com/mikemagg22-hash/Prioridades-encharcamientos-CDMX"

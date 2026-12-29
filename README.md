@@ -1,12 +1,14 @@
 # Prioridades ante encharcamientos · CDMX
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25740098.svg)](https://doi.org/10.5281/zenodo.25740098) [![ORCID](https://img.shields.io/badge/ORCID-0009--0001--2959--7440-A6CE39?logo=orcid&logoColor=white)](https://orcid.org/0009-0001-2959-7440)
+
 Herramienta de apoyo para priorizar la limpieza de coladeras, el desazolve y la vigilancia en temporada de lluvias en la Ciudad de México. Es un proyecto aparte, derivado de [«¿Dónde se encharca la CDMX?»](https://mikemagg22-hash.github.io/Proyecto-final-inundacion-cdmx/) (proyecto final de Web Mapping, MIIGAiK · IPN ESIA Ticomán).
 
 **Autor:** Miguel Ángel González García ([ORCID 0009-0001-2959-7440](https://orcid.org/0009-0001-2959-7440)) · Ingeniería Topográfica y Fotogramétrica, IPN ESIA Unidad Ticomán.
 
 ## Cómo citar
 
-> González García, M. Á. (2026). *Prioridades ante encharcamientos · CDMX* (versión 2.1) [software y datos]. https://github.com/mikemagg22-hash/Prioridades-encharcamientos-CDMX
+> González García, M. Á. (2026). *Prioridades ante encharcamientos · CDMX* (versión 2.1) [software y datos]. Zenodo. https://doi.org/10.5281/zenodo.25740098
 
 GitHub también ofrece la cita lista en el botón «Cite this repository» (archivo `CITATION.cff`).
 
