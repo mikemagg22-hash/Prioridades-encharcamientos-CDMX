@@ -13,7 +13,8 @@
 #          Exceso que no entra al drenaje en una tormenta de t = 1 h:  E = max(0, Q − q·t)
 #  Paso 3. Llenado de la depresión (paraboloide de profundidad d y huella de 4 ha, r = 112.8 m):
 #          V = E·A_aport/1000 ;  V(h) = π r² h² / (2d)  →  h = sqrt(2 d V / (π r²)),  h ≤ d (luego se desborda)
-#  Paso 4. q0 sale de la capacidad de una atarjea de 45 cm (Manning); β y A_cap se calibran con los
+#  Paso 4. q0 sale de la capacidad de una atarjea de 30 cm (Manning), el diámetro del 76.8 % de la red
+#          secundaria según la capa pública de SACMEX (ver 07_validacion_sacmex.py); β y A_cap se calibran con los
 #          reportes 2016–2018 (validación espacial de 5 grupos).
 #  Paso 5. Lluvia umbral (h = 10 y 30 cm) despejando P de la ecuación del Paso 1 (fórmula cerrada) y
 #          tirante para tormentas de 20, 40 y 60 mm en una hora.
@@ -87,13 +88,15 @@ def umbral(hobj, q0, beta, acap):
 # 4a) q0 NO se puede calibrar con la ubicación de los reportes: subir o bajar q0 mueve la lluvia umbral de todas
 #     las celdas casi por igual y no cambia su orden (se comprobó: el AUC queda en 0.605–0.607 de q0 = 10 a 80 mm/h).
 #     Para fijar su NIVEL hace falta saber cuánto llovió en cada reporte (hora y pluviógrafo). Mientras tanto se toma
-#     de la hidráulica: una atarjea de 45 cm (red secundaria de la CDMX) a tubo lleno, Manning n = 0.013, S = 0.002,
-#     sirviendo 2.5 ha (SUPUESTO de área servida por tramo).
-n_m, D45, S0, A_SERV = 0.013, 0.45, 0.002, 2.5e4
-Qt = (1 / n_m) * (np.pi * D45 ** 2 / 4) * (D45 / 4) ** (2 / 3) * S0 ** 0.5    # m³/s
+#     de la hidráulica: una atarjea de 30 cm a tubo lleno, Manning n = 0.013, S = 0.002, sirviendo 2.5 ha
+#     (SUPUESTO de área servida por tramo). El diámetro de 30 cm se tomó de la red secundaria publicada por SACMEX
+#     (capa drainage_secondary_network, 299,534 tramos): por longitud, 76.8 % es de 30 cm, 14.0 % de 38 cm y
+#     7.7 % de 45 cm. La versión anterior suponía 45 cm (q0 = 18.4 mm/h).
+n_m, D_AT, S0, A_SERV = 0.013, 0.30, 0.002, 2.5e4
+Qt = (1 / n_m) * (np.pi * D_AT ** 2 / 4) * (D_AT / 4) ** (2 / 3) * S0 ** 0.5    # m³/s
 q0 = round(Qt * 3600 / A_SERV * 1000, 1)                                       # mm/h
-ref = {'Q_atarjea_m3s': round(Qt, 4), 'area_servida_ha': A_SERV / 1e4, 'q0_mm_h': q0}
-print('referencia atarjea 45 cm:', ref)
+ref = {'diametro_m': D_AT, 'Q_atarjea_m3s': round(Qt, 4), 'area_servida_ha': A_SERV / 1e4, 'q0_mm_h': q0}
+print('referencia atarjea 30 cm:', ref)
 
 # 4b) beta (efecto del hundimiento) y A_cap (área máxima que aporta a un charco) sí cambian el orden: se calibran
 #     con los reportes 2016–2018 y se validan en bloques espaciales de 3 km (mismos 5 grupos que el modelo v2).
@@ -122,7 +125,7 @@ print('validación fuera de muestra:', val)
 
 # sensibilidad: cuánto cambia la lluvia umbral mediana si q0 fuera otro (para leer los umbrales con cautela)
 sens = []
-for q in (10.0, 15.0, q0, 25.0, 30.0):
+for q in (q0, 10.0, 15.0, 18.4, 25.0):
     u = umbral(0.10, q, beta, acap)
     sens.append({'q0': float(q), 'u10_mediana': round(float(np.median(u[np.isfinite(u)])), 1), 'auc': round(auc(y, puntaje(u)), 3)})
 print('sensibilidad a q0:', sens)

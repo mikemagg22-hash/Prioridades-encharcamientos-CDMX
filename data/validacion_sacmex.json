@@ -1,0 +1,73 @@
+{
+ "fuente": "https://charcos.sacmex.cdmx.gob.mx/geoserver/sacmex-open/wfs",
+ "reportes_2022_2023_en_malla": 2798,
+ "reportes_2024_2026_total": 348,
+ "reportes_2024_2026_en_malla": 306,
+ "auc_ciudad_2022_2023": {
+  "p": 0.712,
+  "pr": 0.68,
+  "pf": 0.615,
+  "u10": 0.594
+ },
+ "iztapalapa_2024_2026": {
+  "celdas": 2547,
+  "celdas_con_reporte": 209,
+  "reportes": 296,
+  "auc": {
+   "p": 0.706,
+   "pr": 0.684,
+   "pf": 0.633,
+   "u10": 0.549
+  },
+  "auc_p_por_anio": {
+   "2024": 0.753,
+   "2025": 0.739,
+   "2026": 0.696
+  },
+  "pct_reportes_en_25pct_mas_riesgoso": 59.8,
+  "auc_p_celdas_sin_reporte_previo": 0.645,
+  "celdas_sin_reporte_previo": 2219,
+  "de_ellas_con_reporte_2024_2026": 123
+ },
+ "red_secundaria": {
+  "tramos": 299534,
+  "pct_tramos_con_diametro": 59.9,
+  "pct_longitud_sin_diametro": 24.5,
+  "reparto_longitud_pct": {
+   "30 cm": 76.8,
+   "38 cm": 14.0,
+   "45 cm": 7.7,
+   "25 cm": 0.8,
+   "20 cm": 0.6,
+   "15 cm": 0.1
+  },
+  "celdas_con_diametro": 11628,
+  "auc_diametro_max_menor_mas_riesgo": 0.463
+ },
+ "capas_sacmex": {
+  "encharcamientos": {
+   "poligonos": 28576,
+   "area_km2": 25.36,
+   "celdas_tocadas": 8339,
+   "auc_para_reportes_2022_2023": 0.516
+  },
+  "zonas_inundacion_cdmx_junio_2025": {
+   "poligonos": 14451,
+   "area_km2": 4.16,
+   "celdas_tocadas": 2955,
+   "auc_para_reportes_2022_2023": 0.481
+  },
+  "zonas_inundacion_cdmx_junio_2026": {
+   "poligonos": 9844,
+   "area_km2": 3.86,
+   "celdas_tocadas": 1587,
+   "auc_para_reportes_2022_2023": 0.486
+  },
+  "encharcamientos_sentinel_junio_2025": {
+   "poligonos": 1124,
+   "area_km2": 0.39,
+   "celdas_tocadas": 384,
+   "auc_para_reportes_2022_2023": 0.5
+  }
+ }
+}

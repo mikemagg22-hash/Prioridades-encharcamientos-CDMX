@@ -46,7 +46,7 @@ Métricas con validación espacial: v1 AUC 0.743 · PR-AUC 0.132; v2 AUC 0.745 �
 `procesamiento/06_modelo_fisico.py` calcula, para cada celda de 200 m, la lluvia en una hora que deja 10 y 30 cm de agua en su parte baja, y el agua que dejaría una tormenta de 40 mm en una hora:
 
 1. Escurrimiento con el Número de Curva del SCS: `Q = (P − 0.2S)² / (P + 0.8S)`, `S = 25400/CN − 254`.
-2. Drenaje combinado (aguas negras y lluvia en el mismo tubo): capacidad de una atarjea de 45 cm por Manning (18.4 mm/h sirviendo 2.5 ha), menos el gasto de aguas negras.
+2. Drenaje combinado (aguas negras y lluvia en el mismo tubo): capacidad de una atarjea de 30 cm por Manning (6.2 mm/h sirviendo 2.5 ha), menos el gasto de aguas negras. El diámetro sale de la red secundaria publicada por SACMEX: por longitud, 76.8 % es de 30 cm, 14.0 % de 38 cm y 7.7 % de 45 cm. La primera versión suponía 45 cm (18.4 mm/h); el cambio baja la lluvia umbral mediana de 57.7 a 39.8 mm en una hora, pero casi no cambia el orden de las zonas (AUC 0.614 en ambos casos).
 3. Lo que no entra al drenaje llena las partes bajas del terreno (paraboloide con la profundidad de depresión del MDE más 15 cm de guarnición).
 4. Lluvia umbral despejando P de la ecuación del Número de Curva (fórmula cerrada).
 
@@ -89,14 +89,24 @@ En el sitio: «Lluvia que la encharca» en las ventanas de celdas y zonas, la gr
 2. Prioridad de zona = suma del impacto de sus celdas, en escala 0–100.
 3. Corta las vialidades primarias de la Red Nacional de Caminos 2025 (INEGI) con las celdas Alta y Muy alta y suma km por vialidad.
 
-Para volver a calcular, desde la carpeta del proyecto: `python procesamiento/00_modelo_v2.py`, `06_modelo_fisico.py`, `01_prioridades.py`, `02_zonas_y_avenidas.py`, `03_datos_simulados.py`, `04_graficos.py` y `05_comparacion_atlas.py`, en ese orden.
+Para volver a calcular, desde la carpeta del proyecto: `python procesamiento/00_modelo_v2.py`, `06_modelo_fisico.py`, `01_prioridades.py`, `02_zonas_y_avenidas.py`, `03_datos_simulados.py`, `04_graficos.py`, `05_comparacion_atlas.py` y `07_validacion_sacmex.py`, en ese orden.
+
+## Validación con datos abiertos de SACMEX (dic 2026)
+
+`procesamiento/07_validacion_sacmex.py` descarga del servidor de mapas público de SACMEX (`sacmex-open`) los reportes de encharcamiento 2024–2026, la red secundaria de drenaje y las zonas de encharcamiento que publica SACMEX, y guarda el resultado en `data/validacion_sacmex.json`.
+
+- **Reportes 2024–2026, que no se usaron para hacer el modelo**: 348 puntos publicados, casi todos de Iztapalapa y de junio; 296 caen en celdas de Iztapalapa de la malla. AUC del índice: 0.753 (2024), 0.739 (2025), 0.696 (2026); 0.706 los tres años juntos. El 25 % del área de Iztapalapa con índice más alto concentró el 59.8 % de esos reportes. En celdas sin ningún reporte previo (2016–2018 ni 2022–2023) el AUC fue 0.645.
+- **Red secundaria de drenaje** (299,534 tramos, 59.9 % con diámetro): de aquí sale la atarjea de 30 cm del modelo físico. El diámetro de cada celda no ayuda a predecir dónde se reporta (AUC 0.463): los tubos más grandes están donde ya había problemas.
+- **Capas de zonas de SACMEX** frente a los reportes 2022–2023 (Datos Abiertos CDMX): zonas potenciales de encharcamiento AUC 0.516; zonas inundadas detectadas en junio de 2025 y 2026, 0.481 y 0.486; encharcamientos Sentinel de junio de 2025, 0.500. El índice de esta herramienta, con los mismos reportes, 0.712. Las capas de satélite casi no coinciden con los reportes ciudadanos; falta saber cómo se hicieron antes de usarlas para validar.
+
+AUC: área bajo la curva ROC; 0.5 equivale al azar y 1 a un acierto perfecto.
 
 ## Advertencias
 
 - El índice ordena celdas de menor a mayor susceptibilidad; **no es una probabilidad**.
 - La exposición por AGEB es una estimación por área, no un conteo exacto.
 - El modo «Lluvia de hoy» es una ayuda para planear cuadrillas, **no una alerta oficial**. Los avisos los emite la SGIRPC y el pronóstico oficial es del SMN. Los umbrales (5, 20 y 40 mm en 24 h) son una propuesta para calibrar con los registros del Operativo Tlaloque.
-- El modelo no incluye el estado de coladeras, la basura ni la red de drenaje; con esos datos la lista mejoraría.
+- El modelo no incluye el estado de coladeras ni la basura; con esos datos la lista mejoraría. La red de drenaje sólo entra en el modelo físico, como diámetro típico de 30 cm.
 
 ## Fuentes
 
@@ -106,5 +116,7 @@ Para volver a calcular, desde la carpeta del proyecto: `python procesamiento/00_
 - Pasos a desnivel: OpenStreetMap (cobertura parcial).
 - Vialidades primarias: Red Nacional de Caminos 2025, INEGI (extracto de la CDMX en `fuentes/vias_rnc_cdmx.csv`).
 - Pronóstico: Open-Meteo (consulta en vivo desde el navegador).
+- Reportes de encharcamiento 2022–2023: Datos Abiertos CDMX (SACMEX), copia en `fuentes/reportes_sacmex_2022_2023.csv`.
+- Reportes 2024–2026, red secundaria de drenaje y zonas de encharcamiento: servidor de mapas público de SACMEX/SEGIAGUA (`https://charcos.sacmex.cdmx.gob.mx/geoserver/sacmex-open/wfs`).
 
 Elaboró: Miguel Ángel González García · Ingeniería Topográfica y Fotogramétrica, IPN ESIA Ticomán · 2026.
