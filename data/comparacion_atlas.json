@@ -1,0 +1,27 @@
+{
+ "celdas": 15471,
+ "atlas_pct": {
+  "Muy Alto": 53.4,
+  "Alto": 8.9,
+  "Medio": 3.4,
+  "Bajo": 3.4,
+  "Muy Bajo": 28.9,
+  "Sin dato": 2.1
+ },
+ "atlas_alto_pct": 62.3,
+ "atlas_alto_km2": 385.6,
+ "nuestro_alto_pct": 10.0,
+ "nuestro_alto_km2": 62.2,
+ "coinciden_pct_de_nuestras": 79.4,
+ "nuestras_dentro_atlas_alto_pct": 12.8,
+ "nuevas_celdas": 214,
+ "auc": {
+  "atlas": 0.582,
+  "modelo": 0.745
+ },
+ "pr_auc": {
+  "atlas": 0.059,
+  "modelo": 0.132,
+  "azar": 0.049
+ }
+}

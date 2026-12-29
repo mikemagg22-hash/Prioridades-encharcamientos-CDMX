@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atlas de Riesgos frente a esta herramienta · Encharcamientos CDMX</title>
+<meta name="description" content="Comparación visual entre el peligro por inundación del Atlas de Riesgos de la CDMX y las prioridades de esta herramienta.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="css/estilo.css?v=5">
+<style>
+.versus { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.lado { border-radius: 10px; padding: 12px; color: #fff; }
+.lado.atlas { background: #6b2c1f; } .lado.nuestro { background: #14202b; }
+.lado small { display: block; font-size: 12px; opacity: .8; }
+.lado b { display: block; font-size: 30px; line-height: 1.1; }
+.lado span { font-size: 13px; opacity: .9; }
+.divisor { position: absolute; top: 0; bottom: 0; width: 4px; background: #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.3); z-index: 650; cursor: ew-resize; left: 50%; touch-action: none; }
+.divisor::after { content: "⟷"; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 38px; height: 38px; border-radius: 50%; background: #fff; display: grid; place-items: center; font-size: 18px; box-shadow: 0 1px 4px rgba(0,0,0,.4); }
+.etq-lado { position: absolute; top: 10px; z-index: 640; background: rgba(20,32,43,.88); color: #fff; padding: 5px 10px; border-radius: 6px; font: 600 13px Inter, sans-serif; pointer-events: none; }
+.etq-lado.izq { left: 54px; } .etq-lado.der { right: 54px; }
+#mapa { position: relative; }
+</style>
+</head>
+<body>
+<header id="barra">
+  <div class="marca"><img src="assets/logo_magg.png" alt="MÁGG"><div><b>¿Qué aporta frente al Atlas de Riesgos?</b><span>Peligro por inundación del Atlas (por AGEB) frente a las prioridades de esta herramienta</span></div></div>
+  <a class="campo" href="index.html">Volver a la herramienta</a>
+</header>
+<div id="cuerpo">
+  <section id="panel">
+    <h1>Del "dónde hay peligro" al "por dónde empezar"</h1>
+    <p class="lead">Arrastra la línea del mapa para comparar. Izquierda: Atlas de Riesgos. Derecha: esta herramienta.</p>
+    <div class="versus" id="versus"></div>
+    <div class="graf"><h2>¿Cuánta ciudad marca cada uno como alta?</h2><div id="gArea"></div></div>
+    <div class="graf"><h2>¿Coinciden?</h2><div id="gCoin"></div></div>
+    <div class="graf"><h2>¿Cuál anticipa mejor los reportes?</h2><div id="gAcierto"></div><p class="pie">AUC: 0.5 es azar y 1 es perfecto. Ambos se miden con los mismos reportes 2016–2018; esta herramienta con validación espacial (zonas que el modelo no vio).</p></div>
+    <details class="nota"><summary>Cómo se comparó</summary>Se tomó el centro de cada celda de 200 m de la zona urbana analizada (15,471 celdas) y se le asignó el nivel de peligro por inundación del AGEB del Atlas de Riesgos de la CDMX donde cae. "Alta" en el Atlas = niveles Alto y Muy Alto; en esta herramienta = clases Alta y Muy alta (10 % del área). El Atlas es la referencia oficial y mide peligro; esta herramienta prioriza dónde actuar primero, y ambos son complementarios.</details>
+  </section>
+  <main id="mapa" aria-label="Mapa comparativo"><div class="etq-lado izq">Atlas de Riesgos</div><div class="etq-lado der">Esta herramienta</div><div class="divisor" id="divisor" role="slider" aria-label="Línea de comparación" tabindex="0"></div></main>
+</div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const fmt = n => Math.round(n).toLocaleString('es-MX'), fmt1 = n => (Math.round(n * 10) / 10).toLocaleString('es-MX');
+const J = u => fetch(u).then(r => { if (!r.ok) throw new Error(u); return r.json(); });
+const ATL = { 'Muy Alto': '#a50f15', 'Alto': '#ef3b2c', 'Medio': '#fc9272', 'Bajo': '#fee0d2', 'Muy Bajo': '#fff5f0' };
+const PRIO = ['#fecc5c', '#fd8d3c', '#e6461f', '#a50026'], nivelZ = id => id <= 12 ? 3 : id <= 35 ? 2 : id <= 70 ? 1 : 0;
+const map = L.map('mapa', { zoomControl: true }).setView([19.39, -99.13], 11);
+L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', { maxZoom: 17, attribution: 'Esri' }).addTo(map);
+map.createPane('izq').style.zIndex = 420; map.createPane('der').style.zIndex = 430;
+const rIzq = L.svg({ pane: 'izq' }), rDer = L.svg({ pane: 'der' });
+function barras(filas, W) {   // [{et, v, max, col, txt}]
+  const et = 150, alto = 32, H = filas.length * alto + 6, an = W - et - 70;
+  return '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;height:auto">' + filas.map((f, i) => { const y = i * alto + 3, w = an * f.v / f.max;
+    return '<text x="' + (et - 8) + '" y="' + (y + 20) + '" font-size="13" text-anchor="end" fill="#14202b" font-family="Inter">' + f.et + '</text><rect x="' + et + '" y="' + (y + 5) + '" width="' + w.toFixed(1) + '" height="20" rx="3" fill="' + f.col + '"/><text x="' + (et + w + 6).toFixed(1) + '" y="' + (y + 20) + '" font-size="13" font-weight="700" fill="#14202b" font-family="Inter">' + f.txt + '</text>'; }).join('') + '</svg>';
+}
+Promise.all([J('data/atlas_inundacion_ageb.geojson'), J('data/celdas_prioridad.geojson'), J('data/zonas_criticas.geojson'), J('data/comparacion_atlas.json')]).then(([atl, cel, zon, C]) => {
+  L.geoJSON(atl, { renderer: rIzq, pane: 'izq', style: f => ({ stroke: true, color: '#fff', weight: .3, fillColor: ATL[f.properties.INUNDACION] || '#eee', fillOpacity: .8 }),
+    onEachFeature: (f, l) => l.bindTooltip('Atlas: peligro ' + f.properties.INUNDACION.toLowerCase() + ' · ' + f.properties.ALCALDIA, { sticky: true }) }).addTo(map);
+  L.geoJSON({ type: 'FeatureCollection', features: cel.features.filter(f => f.properties.c >= 4) }, { renderer: rDer, pane: 'der', style: f => ({ stroke: false, fillColor: f.properties.c === 5 ? '#253494' : '#2c7fb8', fillOpacity: .45 }), interactive: false }).addTo(map);
+  L.geoJSON(zon, { renderer: rDer, pane: 'der', style: f => ({ color: PRIO[nivelZ(f.properties.id)], weight: 1.5, fillColor: PRIO[nivelZ(f.properties.id)], fillOpacity: .8 }),
+    onEachFeature: (f, l) => l.bindTooltip('Zona ' + f.properties.id + ' · ' + f.properties.nombre, { sticky: true }) }).addTo(map);
+  const W = Math.max(320, Math.min(600, $('panel').clientWidth - 34));
+  $('versus').innerHTML = '<div class="lado atlas"><small>Atlas de Riesgos</small><b>' + fmt(C.atlas_alto_km2) + ' km²</b><span>con peligro alto o muy alto (' + fmt(C.atlas_alto_pct) + ' % del área)</span></div>' +
+    '<div class="lado nuestro"><small>Esta herramienta</small><b>' + fmt(C.nuestro_alto_km2) + ' km²</b><span>para atender primero, en 119 zonas (' + fmt(C.nuestro_alto_pct) + ' % del área)</span></div>';
+  $('gArea').innerHTML = barras([{ et: 'Atlas de Riesgos', v: C.atlas_alto_pct, max: 100, col: '#a50f15', txt: fmt1(C.atlas_alto_pct) + ' %' },
+    { et: 'Esta herramienta', v: C.nuestro_alto_pct, max: 100, col: '#14202b', txt: fmt1(C.nuestro_alto_pct) + ' %' }], W) +
+    '<p class="pie">El Atlas dice <b>dónde hay peligro</b>; con más de la mitad de la ciudad marcada, no dice por dónde empezar. Esta herramienta enfoca el 10 % más urgente.</p>';
+  $('gCoin').innerHTML = '<svg viewBox="0 0 ' + W + ' 120" style="width:100%;height:auto"><circle cx="' + (W / 2 - 40) + '" cy="60" r="56" fill="#a50f15" fill-opacity=".25" stroke="#a50f15"/><circle cx="' + (W / 2 + 30) + '" cy="60" r="34" fill="#14202b" fill-opacity=".35" stroke="#14202b"/>' +
+    '<text x="' + (W / 2 - 70) + '" y="64" font-size="12" text-anchor="middle" fill="#6b2c1f" font-family="Inter">Atlas alto</text><text x="' + (W / 2 + 30) + '" y="58" font-size="15" font-weight="700" text-anchor="middle" fill="#14202b" font-family="Inter">' + fmt(C.coinciden_pct_de_nuestras) + ' %</text><text x="' + (W / 2 + 30) + '" y="74" font-size="11" text-anchor="middle" fill="#14202b" font-family="Inter">coincide</text></svg>' +
+    '<p class="pie"><b>' + fmt(C.coinciden_pct_de_nuestras) + ' %</b> de lo que esta herramienta marca como alta también lo marca el Atlas: no lo contradice, lo <b>afina</b>. Además señala <b>' + fmt(C.nuevas_celdas) + ' celdas</b> (' + fmt1(C.nuevas_celdas * 0.04) + ' km²) que el Atlas tiene en peligro bajo o muy bajo.</p>';
+  $('gAcierto').innerHTML = barras([{ et: 'Azar', v: 0.5, max: 1, col: '#c9d1d7', txt: '0.50' }, { et: 'Atlas de Riesgos', v: C.auc.atlas, max: 1, col: '#a50f15', txt: C.auc.atlas.toFixed(2) },
+    { et: 'Esta herramienta', v: C.auc.modelo, max: 1, col: '#14202b', txt: C.auc.modelo.toFixed(2) }], W);
+  colocar(window.innerWidth > 900 ? 0.5 : 0.5);
+}).catch(e => { $('versus').innerHTML = '<div class="aviso">No se pudieron cargar los datos: ' + e.message + '</div>'; });
+// cortina: recorta cada pane según la posición del divisor
+let frac = 0.5;
+function colocar(f) {
+  frac = Math.min(.95, Math.max(.05, f));
+  const w = $('mapa').clientWidth, x = w * frac; $('divisor').style.left = x + 'px';
+  const nw = map.containerPointToLayerPoint([0, 0]), se = map.containerPointToLayerPoint(map.getSize()), xl = map.containerPointToLayerPoint([x, 0]).x;
+  map.getPane('izq').style.clip = 'rect(' + nw.y + 'px,' + xl + 'px,' + se.y + 'px,' + nw.x + 'px)';
+  map.getPane('der').style.clip = 'rect(' + nw.y + 'px,' + se.x + 'px,' + se.y + 'px,' + xl + 'px)';
+}
+map.on('move zoom resize', () => colocar(frac));
+const d = $('divisor'); let arr = false;
+d.addEventListener('pointerdown', e => { arr = true; d.setPointerCapture(e.pointerId); map.dragging.disable(); });
+d.addEventListener('pointermove', e => { if (!arr) return; const r = $('mapa').getBoundingClientRect(); colocar((e.clientX - r.left) / r.width); });
+d.addEventListener('pointerup', () => { arr = false; map.dragging.enable(); });
+d.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') colocar(frac - .05); if (e.key === 'ArrowRight') colocar(frac + .05); });
+}
+</script>
+</body>
+</html>

@@ -324,7 +324,7 @@ function popupZona(p) {
     (p.est_nom ? '<tr><td>Estaciones</td><td>' + esc(p.est_nom) + '</td></tr>' : '') +
     (avs.length ? '<tr><td>Vialidades</td><td>' + avs.join('<br>') + '</td></tr>' : '') +
     '<tr><td>Ubicación</td><td><a href="https://www.google.com/maps?q=' + p.lat + ',' + p.lon + '" target="_blank" rel="noopener">Abrir en Google Maps</a></td></tr>' +
-    '<tr><td>Campo</td><td><a href="campo.html?zona=' + p.id + '">Reportar revisión o encharcamiento</a></td></tr></table></div>';
+    '<tr><td>Campo</td><td><a href="zona.html?z=' + p.id + '" target="_blank" rel="noopener">Ficha para imprimir (con QR)</a><br><a href="campo.html?zona=' + p.id + '">Reportar revisión o encharcamiento</a></td></tr></table></div>';
 }
 let LZ = [];
 function pintarZonas() {
