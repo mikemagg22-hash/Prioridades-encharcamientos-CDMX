@@ -1,9 +1,9 @@
 {
- "generado": "2026-12-30T18:57-06:00",
+ "generado": "2026-12-31T13:46-06:00",
  "fuente": "Open-Meteo (pronóstico)",
  "sitio": "https://mikemagg22-hash.github.io/Prioridades-encharcamientos-CDMX/",
  "hoy": {
-  "fecha": "2026-12-30",
+  "fecha": "2026-12-31",
   "nivel_max": 0,
   "por_alcaldia": [
    {
@@ -142,7 +142,7 @@
   "avenidas": []
  },
  "manana": {
-  "fecha": "2026-12-31",
+  "fecha": "2027-01-01",
   "nivel_max": 0,
   "por_alcaldia": [
    {
