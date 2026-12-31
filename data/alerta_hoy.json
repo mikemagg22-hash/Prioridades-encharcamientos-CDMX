@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-30T13:26-06:00",
+ "generado": "2026-12-30T18:57-06:00",
  "fuente": "Open-Meteo (pronóstico)",
  "sitio": "https://mikemagg22-hash.github.io/Prioridades-encharcamientos-CDMX/",
  "hoy": {
@@ -173,7 +173,7 @@
     "alcaldia": "Cuajimalpa de Morelos",
     "mm": 0,
     "mm_hora_max": 0,
-    "prob": 4,
+    "prob": 0,
     "nivel": 0,
     "hora_pico": null
    },
@@ -213,7 +213,7 @@
     "alcaldia": "La Magdalena Contreras",
     "mm": 0,
     "mm_hora_max": 0,
-    "prob": 4,
+    "prob": 0,
     "nivel": 0,
     "hora_pico": null
    },
@@ -237,7 +237,7 @@
     "alcaldia": "Tlalpan",
     "mm": 0,
     "mm_hora_max": 0,
-    "prob": 4,
+    "prob": 0,
     "nivel": 0,
     "hora_pico": null
    },
@@ -269,7 +269,7 @@
     "alcaldia": "Álvaro Obregón",
     "mm": 0,
     "mm_hora_max": 0,
-    "prob": 4,
+    "prob": 0,
     "nivel": 0,
     "hora_pico": null
    }
